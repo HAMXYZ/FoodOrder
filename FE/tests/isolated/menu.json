@@ -1,0 +1,4 @@
+[
+  {"id":"694606b5-7fe6-4f9d-a37a-86ad4e187325","category_id":1,"category_name":"Cơm","name":"Cơm kiểm thử","description":"Dữ liệu cô lập","base_price":30000,"calories":400,"spiciness_level":0,"is_vegetarian":false,"image_url":"/images/com-tam.png","is_available":true},
+  {"id":"bc6df33d-a92b-4998-8213-c35d2800cd9f","category_id":1,"category_name":"Cơm","name":"Món kiểm thử thứ hai","description":"Dữ liệu cô lập","base_price":40000,"calories":500,"spiciness_level":1,"is_vegetarian":false,"image_url":"/images/bun-bo.png","is_available":true}
+]

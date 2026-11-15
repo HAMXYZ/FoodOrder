@@ -23,7 +23,7 @@ function LocationSelector() {
         <MapPin className="size-5 shrink-0 text-primary" aria-hidden="true" />
         <span className="flex min-w-0 flex-col leading-tight">
           <span className="text-xs text-muted-foreground">Giao đến...</span>
-          <span className="truncate text-sm font-semibold">{address}</span>
+          <span className="truncate text-sm font-semibold">{address || "Nhập địa chỉ nhận hàng"}</span>
         </span>
         <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       </button>

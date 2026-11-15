@@ -81,7 +81,7 @@ function safe(title: string, work: (page: Page) => Promise<void>) {
   })
 }
 
-safe("demo checkout never sends purchase or creates a real completed order", async page => {
+safe("recipient validation never sends purchase or creates an order or clears the cart", async page => {
   await login(page)
   const forbiddenRequests: string[] = []
   page.on("request", request => {
@@ -94,13 +94,13 @@ safe("demo checkout never sends purchase or creates a real completed order", asy
   await accepted
   await page.getByRole("button", { name: "Giỏ hàng, 1 món", exact: true }).click()
   const cart = page.getByRole("dialog", { name: /^Giỏ hàng/ })
-  await cart.getByRole("button", { name: /^Đặt hàng ngay/ }).click()
-  const tracking = page.getByRole("dialog", { name: "Theo dõi đơn hàng", exact: true })
-  await expect(tracking).toBeVisible()
-  await expect(tracking.getByText(/Đặt hàng hiện là bản demo/)).toBeVisible()
-  await expect(tracking.getByTestId("order-status")).toHaveCount(0)
-  await page.getByRole("button", { name: "Đóng theo dõi đơn hàng", exact: true }).click()
-  await expect(page.getByRole("button", { name: "Giỏ hàng, 0 món", exact: true })).toBeVisible()
+  await cart.getByLabel("Họ và tên người nhận", { exact: false }).fill("Khách kiểm thử")
+  await cart.getByLabel("Số điện thoại người nhận", { exact: false }).fill("0901234567")
+  await cart.getByLabel("Địa chỉ giao hàng chi tiết", { exact: false }).fill("12 Đường kiểm thử, Thành phố kiểm thử")
+  await cart.getByRole("button", { name: "Kiểm tra thông tin nhận hàng", exact: true }).click()
+  await expect(cart.getByText(/Thông tin nhận hàng hợp lệ/)).toBeVisible()
+  await expect(page.getByRole("dialog", { name: "Theo dõi đơn hàng", exact: true })).toHaveCount(0)
+  await expect(page.getByRole("button", { name: "Giỏ hàng, 1 món", exact: true })).toBeVisible()
   expect(forbiddenRequests).toHaveLength(0)
   expect(audit()).toEqual(initial)
 })

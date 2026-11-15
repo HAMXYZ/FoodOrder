@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
+import re
 from typing import Any, Literal
 from uuid import UUID
 
@@ -114,6 +115,43 @@ class ViewInteractionResponse(InteractionResponse):
 
 class AddToCartInteractionResponse(InteractionResponse):
     event_type: Literal["add_to_cart"]
+
+
+class DeliveryRecipient(BaseModel):
+    """US3.4 delivery input only; never a public OrderCreate or a DB write.
+
+    Checkout must later obtain the customer from JWT and price/status from the server.
+    This DTO is an order delivery snapshot, not a UserAddress persistence mapping.
+    """
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    recipient_name: str = Field(min_length=1, max_length=100)
+    recipient_phone: str = Field(min_length=10, max_length=32,
+                                description="Số Việt Nam, nhận 0/+84 và dấu phân cách; chuẩn hóa về 10 hoặc 11 chữ số đầu 0.")
+    delivery_address: str = Field(min_length=5, max_length=1000)
+    delivery_note: str = Field(default="", max_length=500)
+
+    @field_validator("recipient_name", "recipient_phone", "delivery_address", "delivery_note", mode="before")
+    @classmethod
+    def trim_delivery_text(cls, value: str, info):
+        if not isinstance(value, str):
+            raise ValueError("Thông tin phải là văn bản.")
+        # Match the TypeScript trim set; do not silently coerce numbers into phones.
+        spaces = "\t\n\v\f\r \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
+        value = value.replace("\r\n", "\n").replace("\r", "\n").strip(spaces)
+        controls = r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]" if info.field_name in ("delivery_address", "delivery_note") else r"[\x00-\x1f\x7f]"
+        if re.search(controls, value):
+            raise ValueError("Thông tin chứa ký tự điều khiển không hợp lệ.")
+        if info.field_name == "recipient_phone":
+            if len(value) > 32:
+                raise ValueError("Số điện thoại tối đa 32 ký tự trước khi chuẩn hóa.")
+            value = re.sub(r"[ .()\-]", "", value)
+            if value.startswith("+84"):
+                value = "0" + value[3:]
+            if not re.fullmatch(r"(?:0[35789][0-9]{8}|02[0-9]{9})", value):
+                raise ValueError("Số điện thoại Việt Nam không hợp lệ.")
+        return value
 
 
 class OrderBase(BaseModel):

@@ -1,0 +1,30 @@
+{
+  "valid": {"recipient_name":"Nguyễn An","recipient_phone":"0901234567","delivery_address":"12 Nguyễn Trãi, Phường Bến Thành, TP.HCM","delivery_note":""},
+  "cases": [
+    {"name":"trimmed Vietnamese name","patch":{"recipient_name":"  Nguyễn An  "},"expected":{"recipient_name":"Nguyễn An"}},
+    {"name":"international mobile","patch":{"recipient_phone":" +84 901 234 567 "},"expected":{"recipient_phone":"0901234567"}},
+    {"name":"formatted domestic mobile","patch":{"recipient_phone":"(090) 123-45.67"},"expected":{"recipient_phone":"0901234567"}},
+    {"name":"landline","patch":{"recipient_phone":"+84 (28) 1234 5678"},"expected":{"recipient_phone":"02812345678"}},
+    {"name":"notes and CRLF","patch":{"delivery_note":"  Gọi trước\r\nGiao ở cổng  "},"expected":{"delivery_note":"Gọi trước\nGiao ở cổng"}},
+    {"name":"blank optional note","patch":{"delivery_note":" \n\t "},"expected":{"delivery_note":""}},
+    {"name":"Unicode edge spaces","patch":{"recipient_name":"\ufeff\u00a0Nguyễn An\u0085"},"expected":{"recipient_name":"Nguyễn An"}},
+    {"name":"empty name","patch":{"recipient_name":""},"error":"recipient_name"},
+    {"name":"whitespace name","patch":{"recipient_name":" \t\n "},"error":"recipient_name"},
+    {"name":"empty phone","patch":{"recipient_phone":""},"error":"recipient_phone"},
+    {"name":"whitespace phone","patch":{"recipient_phone":"   "},"error":"recipient_phone"},
+    {"name":"alphabetic phone","patch":{"recipient_phone":"090abc4567"},"error":"recipient_phone"},
+    {"name":"short phone","patch":{"recipient_phone":"090123456"},"error":"recipient_phone"},
+    {"name":"long mobile","patch":{"recipient_phone":"09012345678"},"error":"recipient_phone"},
+    {"name":"foreign country","patch":{"recipient_phone":"+1 901234567"},"error":"recipient_phone"},
+    {"name":"double trunk prefix","patch":{"recipient_phone":"+840901234567"},"error":"recipient_phone"},
+    {"name":"unsupported prefix","patch":{"recipient_phone":"0101234567"},"error":"recipient_phone"},
+    {"name":"Unicode digits","patch":{"recipient_phone":"０９０１２３４５６７"},"error":"recipient_phone"},
+    {"name":"phone is not a number","patch":{"recipient_phone":901234567},"error":"recipient_phone"},
+    {"name":"empty address","patch":{"delivery_address":""},"error":"delivery_address"},
+    {"name":"whitespace address","patch":{"delivery_address":"  \n "},"error":"delivery_address"},
+    {"name":"short address","patch":{"delivery_address":"1234"},"error":"delivery_address"},
+    {"name":"null note","patch":{"delivery_note":null},"error":"delivery_note"},
+    {"name":"control character","patch":{"delivery_address":"12 đường\u0000 A"},"error":"delivery_address"},
+    {"name":"multiline name","patch":{"recipient_name":"Nguyễn\nAn"},"error":"recipient_name"}
+  ]
+}

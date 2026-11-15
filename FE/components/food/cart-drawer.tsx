@@ -2,10 +2,10 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { Banknote, CheckCircle2, MapPin, ShoppingBag, Smartphone, Ticket, Trash2, Wallet, X } from "lucide-react"
+import { Banknote, ShoppingBag, Smartphone, Ticket, Trash2, Wallet, X } from "lucide-react"
 import { SHIPPING_FEE, VOUCHERS, formatVND } from "@/lib/menu-data"
 import { CART_LINE_LIMIT } from "@/lib/cart"
-import type { OrderTrackingDetails } from "@/components/food/order-tracking-modal"
+import { DeliveryRecipientForm, DELIVERY_FORM_ID } from "./delivery-recipient-form"
 import { cn } from "@/lib/utils"
 import { useApp } from "./app-state"
 import { QuantityStepper } from "./food-detail-modal"
@@ -19,11 +19,7 @@ const PAYMENT_METHODS = [
 
 type PaymentId = (typeof PAYMENT_METHODS)[number]["id"]
 
-export function CartDrawer({
-  onOrderPlaced,
-}: {
-  onOrderPlaced?: (order: OrderTrackingDetails) => void
-}) {
+export function CartDrawer() {
   const { cartOpen, setCartOpen } = useApp()
   const close = () => setCartOpen(false)
   useOverlay(cartOpen, close)
@@ -38,25 +34,18 @@ export function CartDrawer({
         aria-labelledby="cart-title"
         className="relative flex h-full w-full max-w-md animate-in slide-in-from-right flex-col bg-background shadow-2xl duration-300"
       >
-        <CartContent onClose={close} onOrderPlaced={onOrderPlaced} />
+        <CartContent onClose={close} />
       </aside>
     </div>
   )
 }
 
-function CartContent({
-  onClose,
-  onOrderPlaced,
-}: {
-  onClose: () => void
-  onOrderPlaced?: (order: OrderTrackingDetails) => void
-}) {
-  const { cart, subtotal, updateQuantity, stepQuantity, removeItem, clearCart, address, setAddress, cartCount } = useApp()
+function CartContent({ onClose }: { onClose: () => void }) {
+  const { cart, subtotal, updateQuantity, stepQuantity, removeItem, recipient, setRecipient, cartCount } = useApp()
   const [voucherInput, setVoucherInput] = useState("")
   const [voucherCode, setVoucherCode] = useState<string | null>(null)
   const [voucherError, setVoucherError] = useState("")
   const [payment, setPayment] = useState<PaymentId>("cod")
-  const [placedOrder, setPlacedOrder] = useState<{ total: number; payment: string } | null>(null)
 
   const voucher = voucherCode ? VOUCHERS[voucherCode] : null
   const freeShipByAmount = subtotal >= 150000
@@ -75,52 +64,6 @@ function CartContent({
       setVoucherCode(null)
       setVoucherError("Mã không hợp lệ. Thử FOODAI20 hoặc FREESHIP.")
     }
-  }
-
-  const placeOrder = () => {
-    if (!address.trim() || cart.length === 0) return
-    const order: OrderTrackingDetails = {
-      orderId: `HD-${Date.now().toString().slice(-5)}`,
-      address: address.trim(),
-      items: cart.map((item) => ({
-        name: `${item.food.name} · Size ${item.size.id}${
-          item.toppings.length > 0 ? ` · ${item.toppings.map((topping) => topping.name).join(", ")}` : ""
-        }`,
-        quantity: item.quantity,
-        unitPrice: item.unitPrice,
-      })),
-      total,
-    }
-    setPlacedOrder({ total, payment: PAYMENT_METHODS.find((p) => p.id === payment)?.name ?? "" })
-    clearCart()
-    if (onOrderPlaced) {
-      onClose()
-      onOrderPlaced(order)
-    }
-  }
-
-  if (placedOrder) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-        <span className="flex size-20 items-center justify-center rounded-full bg-success/15">
-          <CheckCircle2 className="size-10 text-success" aria-hidden="true" />
-        </span>
-        <h2 id="cart-title" className="text-2xl font-extrabold">
-          Bản xem thử đặt hàng
-        </h2>
-        <p className="text-pretty text-sm text-muted-foreground">
-          Bản demo {formatVND(placedOrder.total)} với phương thức {placedOrder.payment}, địa chỉ{" "}
-          <strong className="text-foreground">{address}</strong>. Chưa lưu đơn hàng trên hệ thống.
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-2 h-12 rounded-full bg-primary px-8 font-bold text-primary-foreground"
-        >
-          Tiếp tục đặt món
-        </button>
-      </div>
-    )
   }
 
   return (
@@ -203,20 +146,7 @@ function CartContent({
               ))}
             </section>
 
-            <section className="flex flex-col gap-2">
-              <label htmlFor="delivery-address" className="flex items-center gap-2 text-sm font-bold">
-                <MapPin className="size-4 text-primary" aria-hidden="true" />
-                Địa chỉ giao hàng
-              </label>
-              <input
-                id="delivery-address"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="Số nhà, đường, phường, quận..."
-                className="h-11 rounded-xl border bg-card px-3 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
-              />
-              {!address.trim() && <p className="text-xs text-destructive">Vui lòng nhập địa chỉ giao hàng.</p>}
-            </section>
+            <DeliveryRecipientForm value={recipient} onChange={setRecipient} />
 
             <section className="flex flex-col gap-2">
               <label htmlFor="voucher" className="flex items-center gap-2 text-sm font-bold">
@@ -333,13 +263,13 @@ function CartContent({
                 <dd className="text-primary">{formatVND(total)}</dd>
               </div>
             </dl>
+            <p className="text-xs text-muted-foreground">Chưa tạo đơn hàng hoặc thực hiện thanh toán.</p>
             <button
-              type="button"
-              onClick={placeOrder}
-              disabled={!address.trim()}
+              type="submit"
+              form={DELIVERY_FORM_ID}
               className="h-12 rounded-full bg-primary font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:scale-[1.01] disabled:opacity-50"
             >
-              Đặt hàng ngay · {formatVND(total)}
+              Kiểm tra thông tin nhận hàng
             </button>
           </div>
         </>

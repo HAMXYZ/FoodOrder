@@ -33,7 +33,6 @@ function FoodAppContent({ foods, categories, menuError }: FoodAppProps) {
   const [isAuthOpen, setIsAuthOpen] = useState(false)
   const [isTrackingOpen, setIsTrackingOpen] = useState(false)
   const [isAccountOpen, setIsAccountOpen] = useState(false)
-  const [demoCheckout, setDemoCheckout] = useState(false)
 
   useEffect(() => { if (!currentUser) setIsAccountOpen(false) }, [currentUser])
 
@@ -42,15 +41,10 @@ function FoodAppContent({ foods, categories, menuError }: FoodAppProps) {
       foods={foods} categories={categories} menuError={menuError}>
       <SiteHeader onAuthClick={() => currentUser ? setIsAccountOpen(true) : setIsAuthOpen(true)}
         currentUser={currentUser} authLoading={authLoading}
-        onTrackClick={() => { setDemoCheckout(false); setIsTrackingOpen(true) }} />
+        onTrackClick={() => setIsTrackingOpen(true)} />
       <HomeContent />
       <FoodDetailModal />
-      <CartDrawer
-        onOrderPlaced={() => {
-          setDemoCheckout(true)
-          setIsTrackingOpen(true)
-        }}
-      />
+      <CartDrawer />
       <AiChatWidget />
       <Toast />
       <AuthModal
@@ -61,7 +55,6 @@ function FoodAppContent({ foods, categories, menuError }: FoodAppProps) {
       <OrderTrackingModal
         isOpen={isTrackingOpen}
         onClose={() => setIsTrackingOpen(false)}
-        demoCheckout={demoCheckout}
         onRequestLogin={() => { setIsTrackingOpen(false); setIsAuthOpen(true) }}
       />
     </AppProvider>

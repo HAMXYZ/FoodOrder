@@ -4,8 +4,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { fetchDish, MenuApiError, type MenuCategory } from "@/lib/menu-api"
 import { recordDishView, recordDishAddToCart, type DishInteractionEvent } from "@/lib/interactions-api"
 import { useAuth } from "./auth-state"
-import { ADDRESSES, TOPPINGS, type Food } from "@/lib/menu-data"
+import { TOPPINGS, type Food } from "@/lib/menu-data"
 import { addCartItem, updateCartItemQuantity, stepCartItemQuantity, removeCartItem, cartItemKey, prepareCartSelection, CartAddError, CART_LINE_LIMIT, type CartItem, type AddOptions, type CartSelection } from "@/lib/cart"
+import { EMPTY_RECIPIENT, type DeliveryRecipient } from "@/lib/delivery-recipient"
 export { computeUnitPrice } from "@/lib/cart"
 export type { CartItem } from "@/lib/cart"
 
@@ -29,6 +30,8 @@ type AppState = {
   closeFood: () => void
   cartOpen: boolean
   setCartOpen: (open: boolean) => void
+  recipient: DeliveryRecipient
+  setRecipient: (recipient: DeliveryRecipient) => void
   address: string
   setAddress: (address: string) => void
   search: string
@@ -67,7 +70,12 @@ export function AppProvider({
   const mounted = useRef(true)
   const isAdding = useCallback((dishId: string) => (adding[dishId] ?? 0) > 0, [adding])
   const [cartOpen, setCartOpen] = useState(false)
-  const [address, setAddress] = useState(ADDRESSES[0])
+  // Keep raw input across drawer remounts, without storage or network side effects.
+  const [recipient, setRecipient] = useState<DeliveryRecipient>(() => ({ ...EMPTY_RECIPIENT }))
+  const address = recipient.delivery_address
+  const setAddress = useCallback((delivery_address: string) => {
+    setRecipient(previous => ({ ...previous, delivery_address }))
+  }, [])
   const [search, setSearch] = useState("")
   const [toast, setToast] = useState<string | null>(null)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -242,6 +250,8 @@ export function AppProvider({
       closeFood,
       cartOpen,
       setCartOpen,
+      recipient,
+      setRecipient,
       address,
       setAddress,
       search,
@@ -260,6 +270,8 @@ export function AppProvider({
       selectedFood,
       onSelectedFoodChange,
       cartOpen,
+      recipient,
+      setAddress,
       address,
       search,
       toast,

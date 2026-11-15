@@ -263,7 +263,7 @@ scenario("removing the last line at quantity 99 shows an empty cart and allows a
   await expect(drawer.getByRole("heading")).toContainText("(0)")
   await expect(badge(page, 0)).toBeVisible()
   await expect(drawer.getByText("Tổng cộng", { exact: true })).toHaveCount(0)
-  await expect(drawer.getByRole("button", { name: /Đặt hàng ngay/ })).toHaveCount(0)
+  await expect(drawer.getByRole("button", { name: "Kiểm tra thông tin nhận hàng", exact: true })).toHaveCount(0)
   await drawer.getByRole("button", { name: "Khám phá món ăn", exact: true }).click()
   await add(page, dishes[1], 1)
   const reopened = await cart(page, 1)
