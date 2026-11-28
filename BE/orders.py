@@ -35,7 +35,7 @@ async def get_customer_order(db: AsyncSession, user: models.User, order_id: UUID
             # Order currently has no cancellation-reason column. Its note is NOT that reason.
             cancellation_reason=None,
             items=[CustomerOrderItemResponse(
-                id=item.id, dish_id=item.dish_id, dish_name=item.dish.name,
+                id=item.id, dish_id=item.dish_id, dish_name=item.options_selected.get("dish_name", item.dish.name),
                 quantity=item.quantity, unit_price=item.unit_price, subtotal=item.subtotal,
                 options_selected=item.options_selected,
             ) for item in sorted(order.items, key=lambda item: str(item.id))],

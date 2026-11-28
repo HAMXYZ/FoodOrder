@@ -1,7 +1,7 @@
 """US9.2: shared linear UCB mathematics, with no event/reward ingestion or DB IO.
 
-Serving models are read-only. Explicit mathematical updates are available only
-on simulation models until a separately reviewed production reward policy exists.
+Serving models are read-only. Mathematical updates require an explicit simulation
+or learner purpose; verified feedback and deduplication belong to US9.5.
 """
 
 from __future__ import annotations
@@ -111,7 +111,7 @@ class SharedLinUCB:
         regularization = finite_number(regularization, "regularization")
         if alpha < 0 or regularization <= 0:
             raise LinUCBError("alpha must be >= 0 and regularization > 0")
-        if purpose not in ("serving", "simulation"):
+        if purpose not in ("serving", "simulation", "learner"):
             raise LinUCBError("Unknown model purpose")
         self._dimension, self._schema_id = dimension, schema_id
         self._alpha, self._regularization, self._purpose = alpha, regularization, purpose
@@ -212,8 +212,8 @@ class SharedLinUCB:
             return scored if top_k is None else scored[:top_k]
 
     def update(self, context: DecisionContext, reward: float) -> None:
-        if self.purpose != "simulation":
-            raise LinUCBError("Serving updates are disabled in US9.2")
+        if self.purpose not in ("simulation", "learner"):
+            raise LinUCBError("Serving updates are disabled")
         x, reward = self._vector(context), finite_number(reward, "reward")
         with self._lock:
             try:

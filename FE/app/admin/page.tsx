@@ -84,7 +84,7 @@ const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
   "Đang giao": "bg-emerald-100 text-emerald-800",
 }
 
-export default function AdminPage() {
+function LegacyAdminPage() {
   const [section, setSection] = useState<AdminSection>("dashboard")
   const [foods, setFoods] = useState<Food[]>(() => [...FOODS])
   const [inStock, setInStock] = useState<Record<string, boolean>>(
@@ -756,3 +756,5 @@ function categoryToToppingGroup(category: CategoryId): Food["toppingGroup"] {
       return "rice"
   }
 }
+
+export { default } from "@/components/food/admin-availability"

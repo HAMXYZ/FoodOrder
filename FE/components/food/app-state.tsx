@@ -10,7 +10,17 @@ import { EMPTY_RECIPIENT, type DeliveryRecipient } from "@/lib/delivery-recipien
 export { computeUnitPrice } from "@/lib/cart"
 export type { CartItem } from "@/lib/cart"
 
+export type CheckoutAttempt = { body: string; owner: string }
+export type CheckoutReceipt = { id: string; order_code: string; final_amount: string; owner: string }
+
 type AppState = {
+  checkoutAttempt: React.MutableRefObject<CheckoutAttempt | null>
+  beginCheckout: () => boolean
+  finishCheckout: (attempt: CheckoutAttempt, receipt?: CheckoutReceipt) => void
+  checkoutReceipt: CheckoutReceipt | null
+  checkoutSending: React.MutableRefObject<boolean>
+  checkoutBusy: boolean
+  setCheckoutBusy: (busy: boolean) => void
   foods: Food[]
   categories: MenuCategory[]
   menuError: string | null
@@ -56,6 +66,11 @@ export function AppProvider({
   categories: MenuCategory[]
   menuError: string | null
 }) {
+  const checkoutAttempt = useRef<CheckoutAttempt | null>(null)
+  const checkoutSending = useRef(false)
+  const [checkoutBusy, setCheckoutBusy] = useState(false)
+  const [checkoutReceipt, setCheckoutReceipt] = useState<CheckoutReceipt | null>(null)
+  const checkoutLocked = useRef(false)
   const [cart, setCart] = useState<CartItem[]>([])
   // All cart actions share this synchronous snapshot, including rapid clicks.
   // Side effects never run inside a React state updater that Strict Mode may replay.
@@ -123,13 +138,13 @@ export function AppProvider({
     const { user, loading } = currentAuth.current
     const viewerId = !loading && user?.role === "customer" ? user.id : null
     // One ID per user action, never per render, detail refresh, or retry.
-    const event = viewerId ? { event_id: crypto.randomUUID(), dish_id: food.id } : null
+    const event = viewerId ? { event_id: crypto.randomUUID(), dish_id: food.id, decision_id: food.recommendationDecisionId } : null
     onSelectedFoodChange(food)
     setDetailLoading(true)
     setDetailError(null)
     fetchDish(food.id, controller.signal).then((dish) => {
       if (controller.signal.aborted) return
-      onSelectedFoodChange(dish)
+      onSelectedFoodChange({ ...dish, recommendationDecisionId: food.recommendationDecisionId })
       if (event && viewerId) sendInteraction("view", event, viewerId)
     }).catch(() => {
       if (!controller.signal.aborted) setDetailError("Không thể tải chi tiết món. Vui lòng đóng và thử lại.")
@@ -153,6 +168,7 @@ export function AppProvider({
 
   const addToCart = useCallback(
     async (food: Food, options: AddOptions = {}): Promise<boolean> => {
+      if (checkoutLocked.current) return false
       let selection: CartSelection
       try {
         selection = prepareCartSelection(options)
@@ -181,7 +197,7 @@ export function AppProvider({
         showToast(`Đã thêm ${result.added} × ${freshFood.name}${priceNotice}`)
         if (customerId) {
           try {
-            sendInteraction("add_to_cart", { event_id: crypto.randomUUID(), dish_id: freshFood.id }, customerId)
+            sendInteraction("add_to_cart", { event_id: crypto.randomUUID(), dish_id: freshFood.id, decision_id: food.recommendationDecisionId }, customerId)
           } catch { /* Telemetry setup never undoes or retries a successful local add. */ }
         }
         return true
@@ -205,16 +221,19 @@ export function AppProvider({
   )
 
   const updateQuantity = useCallback((key: string, quantity: number) => {
+    if (checkoutLocked.current) return
     const next = updateCartItemQuantity(currentCart.current, key, quantity)
     if (next !== currentCart.current) commitCart(next)
   }, [commitCart])
 
   const stepQuantity = useCallback((key: string, step: -1 | 1) => {
+    if (checkoutLocked.current) return
     const next = stepCartItemQuantity(currentCart.current, key, step)
     if (next !== currentCart.current) commitCart(next)
   }, [commitCart])
 
   const removeItem = useCallback((key: string) => {
+    if (checkoutLocked.current) return
     const previous = currentCart.current
     const item = previous.find(line => line.key === key)
     if (!item) return
@@ -227,10 +246,23 @@ export function AppProvider({
     showToast(`Đã xóa ${item.food.name} khỏi giỏ hàng`)
   }, [commitCart, showToast])
 
-  const clearCart = useCallback(() => commitCart([]), [commitCart])
+  const clearCart = useCallback(() => { if (!checkoutLocked.current) commitCart([]) }, [commitCart])
 
+  const beginCheckout = useCallback(() => {
+    if (checkoutLocked.current || pendingAdds.current.size) return false
+    checkoutLocked.current = true
+    return true
+  }, [])
+  const finishCheckout = useCallback((attempt: CheckoutAttempt, receipt?: CheckoutReceipt) => {
+    // Ignore stale responses after a request has already settled.
+    if (checkoutAttempt.current !== attempt) return
+    if (receipt) { commitCart([]); setCheckoutReceipt(receipt) }
+    checkoutLocked.current = false
+    checkoutAttempt.current = null
+  }, [commitCart])
   const value = useMemo<AppState>(
     () => ({
+      checkoutAttempt, beginCheckout, finishCheckout, checkoutReceipt, checkoutSending, checkoutBusy, setCheckoutBusy,
       foods,
       categories,
       menuError,
@@ -259,7 +291,7 @@ export function AppProvider({
       toast,
     }),
     [
-      foods, categories, menuError, detailLoading, detailError, openFood, closeFood,
+      beginCheckout, finishCheckout, checkoutReceipt, checkoutBusy, foods, categories, menuError, detailLoading, detailError, openFood, closeFood,
       cart,
       addToCart,
       isAdding,

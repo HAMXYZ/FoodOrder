@@ -13,6 +13,7 @@ import { CartDrawer } from "./cart-drawer"
 import { CategoryGrid } from "./category-grid"
 import { HeroBanner } from "./hero-banner"
 import { PopularDishes } from "./popular-dishes"
+import { RecommendationsSection } from "./recommendations-section"
 import { ReorderRow } from "./reorder-row"
 import { SiteHeader } from "./site-header"
 import { AuthProvider, useAuth } from "./auth-state"
@@ -79,6 +80,7 @@ function HomeContent() {
           <button type="button" onClick={() => window.location.reload()} className="mt-2 font-semibold underline">Thử lại</button>
         </div>
       )}
+      <RecommendationsSection />
       <ReorderRow />
       <CategoryGrid active={category} onChange={setCategory} />
       <PopularDishes category={category} onClearCategory={() => setCategory(null)} />

@@ -3,6 +3,7 @@ export type CategoryId = string
 export type ToppingGroup = "rice" | "noodle" | "bread" | "drink" | "veg"
 
 export type Food = {
+  recommendationDecisionId?: string
   id: string
   name: string
   description: string

@@ -519,3 +519,102 @@ async def change_password(
     return {
         "message": "Doi mat khau thanh cong"
     }
+
+
+# US3.5: owner comes exclusively from get_current_user.
+from checkout import CheckoutRequest, create_order
+
+@app.post("/api/orders", response_model=CustomerOrderResponse, status_code=201)
+async def checkout_order(payload: CheckoutRequest, response: Response,
+                         user: models.User = Depends(get_current_user),
+                         db: AsyncSession = Depends(get_db)):
+    response.headers["Cache-Control"] = "private, no-store"
+    return await create_order(db, user, payload)
+
+
+# US9.1: read-only authenticated recommendations; independent of checkout.
+from fastapi import Query, Request
+from database import AsyncSessionLocal
+from linucb import LinUCBError
+from linucb_candidates import CandidateReadError
+from recommendations import HEADERS as RECOMMENDATION_HEADERS, RecommendationResponse, get_serving_ranker, recommend_for_customer
+
+
+def recommendation_sessions():
+    return AsyncSessionLocal
+
+
+async def recommendation_user(credentials=Depends(bearer_scheme), db=Depends(get_db)):
+    try:
+        return await get_current_user(credentials, db)
+    except SQLAlchemyError:
+        raise HTTPException(503, "Chưa thể xác minh tài khoản.", headers=RECOMMENDATION_HEADERS) from None
+
+
+@app.get("/api/recommendations", response_model=RecommendationResponse)
+async def get_recommendations(request: Request, response: Response,
+                              top_k: int = Query(default=6, ge=1, le=20),
+                              user=Depends(recommendation_user),
+                              sessions=Depends(recommendation_sessions)):
+    if user.role != models.UserRole.CUSTOMER:
+        raise HTTPException(403, "Chỉ khách hàng được sử dụng gợi ý.", headers=RECOMMENDATION_HEADERS)
+    if set(request.query_params) - {"top_k"} or len(request.query_params.getlist("top_k")) > 1:
+        raise HTTPException(422, "Chỉ chấp nhận một tham số top_k.", headers=RECOMMENDATION_HEADERS)
+    try:
+        from recommendations import online_learning_enabled
+        from linucb_learning import load_published
+        ranker = await load_published(sessions) if online_learning_enabled() else get_serving_ranker()
+        result = await recommend_for_customer(sessions, user.id, ranker, top_k)
+    except (SQLAlchemyError, CandidateReadError, LinUCBError, LearningError, ValueError, TypeError):
+        raise HTTPException(503, "Chưa thể tải gợi ý. Vui lòng thử lại.", headers=RECOMMENDATION_HEADERS) from None
+    response.headers.update(RECOMMENDATION_HEADERS)
+    return result
+
+
+# US9.5: optional attribution of already-persisted events, never a reward API.
+from linucb_learning import LearningError, InvalidFeedback, bind_feedback
+
+class RecommendationFeedbackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    decision_id: UUID
+    event_id: UUID
+
+@app.post("/api/recommendations/attributions")
+async def recommendation_feedback(payload: RecommendationFeedbackRequest, response: Response,
+                                  user=Depends(recommendation_user),
+                                  sessions=Depends(recommendation_sessions)):
+    from recommendations import online_learning_enabled
+    response.headers.update(RECOMMENDATION_HEADERS)
+    if not online_learning_enabled():
+        raise HTTPException(503, "Liên kết phản hồi chưa được kích hoạt.", headers=RECOMMENDATION_HEADERS)
+    if user.role != models.UserRole.CUSTOMER:
+        raise HTTPException(403, "Cần tài khoản khách hàng.", headers=RECOMMENDATION_HEADERS)
+    try:
+        created = await bind_feedback(sessions, user.id, payload.decision_id,
+            str(payload.event_id), enabled=True)
+        return {"linked": True, "duplicate": not created}
+    except InvalidFeedback:
+        raise HTTPException(409, "Không có phản hồi hợp lệ cho quyết định này.", headers=RECOMMENDATION_HEADERS) from None
+    except LearningError:
+        raise HTTPException(503, "Chưa thể liên kết phản hồi.", headers=RECOMMENDATION_HEADERS) from None
+
+
+# US6.3: role is read from the authenticated database user.
+from admin_availability import AvailabilityInput, set_availability
+
+async def require_admin(user=Depends(get_current_user)):
+    if user.role != models.UserRole.ADMIN:
+        raise HTTPException(403, "Chỉ quản trị viên được thực hiện thao tác này.")
+    return user
+
+@app.get("/api/admin/dishes", response_model=list[MenuDishResponse])
+async def admin_dishes(response: Response, user=Depends(require_admin), db=Depends(get_db)):
+    response.headers["Cache-Control"] = "no-store"
+    rows = await db.scalars(select(models.Dish).options(selectinload(models.Dish.category)).order_by(models.Dish.name, models.Dish.id))
+    return [dish_to_dict(dish) for dish in rows]
+
+@app.patch("/api/admin/dishes/{dish_id}/availability")
+async def admin_availability(dish_id: UUID, payload: AvailabilityInput, response: Response,
+                             user=Depends(require_admin), db=Depends(get_db)):
+    response.headers["Cache-Control"] = "no-store"
+    return await set_availability(db, dish_id, payload.is_available)

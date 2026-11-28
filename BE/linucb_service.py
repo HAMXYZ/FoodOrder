@@ -42,6 +42,8 @@ class LinUCBRanker:
         return self.model.rank(contexts, top_k=top_k)
 
     def update_simulation(self, decision: ScoredArm, *, reward: float) -> None:
+        if self.model.purpose != "simulation":
+            raise LinUCBError("update_simulation requires a simulation model")
         if not isinstance(decision, ScoredArm):
             raise LinUCBError("Use a scored decision with its original context snapshot")
         self.model.update(decision.context, reward)

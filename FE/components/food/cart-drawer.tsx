@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Banknote, ShoppingBag, Smartphone, Ticket, Trash2, Wallet, X } from "lucide-react"
 import { SHIPPING_FEE, VOUCHERS, formatVND } from "@/lib/menu-data"
 import { CART_LINE_LIMIT } from "@/lib/cart"
+import { CheckoutButton } from "./checkout-button"
 import { DeliveryRecipientForm, DELIVERY_FORM_ID } from "./delivery-recipient-form"
 import { cn } from "@/lib/utils"
 import { useApp } from "./app-state"
@@ -263,7 +264,7 @@ function CartContent({ onClose }: { onClose: () => void }) {
                 <dd className="text-primary">{formatVND(total)}</dd>
               </div>
             </dl>
-            <p className="text-xs text-muted-foreground">Chưa tạo đơn hàng hoặc thực hiện thanh toán.</p>
+            <p className="text-xs text-muted-foreground">Checkout thật chỉ hỗ trợ COD, size S không topping; chưa áp dụng voucher. Giá được tính lại tại cửa hàng.</p>
             <button
               type="submit"
               form={DELIVERY_FORM_ID}
@@ -274,6 +275,7 @@ function CartContent({ onClose }: { onClose: () => void }) {
           </div>
         </>
       )}
+      <div className="px-5 pb-3"><CheckoutButton payment={payment} voucher={voucherCode} /></div>
     </>
   )
 }
