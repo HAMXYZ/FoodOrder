@@ -1,0 +1,1 @@
+invalid type: string "Nhà hàng: Café Giảng\n\nĐịa chỉ: 39 Nguyễn Hữu Huân, Phường Lý Thái Tổ, Quận Hoàn Kiếm, Hà Nội\n\nGiờ hoạt động: 07:00 - 22:00\n\nMã món: CG-05\n\nThông tin món:\nĐậu Xanh Trứng Đậu xanh đánh nhuyễn quện cùng\nkem trứng thơm bùi, ngọt thanh.\n\nGiá: 35,000 VNĐ", expected f640 VNĐ", expected a boolean������������
