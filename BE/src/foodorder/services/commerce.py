@@ -175,7 +175,7 @@ async def order_dict(db, order):
         rejection_reason=details.rejection_reason if details else None,
         total_amount=float(order.total_amount), shipping_fee=float(order.shipping_fee),
         discount_amount=float(order.discount_amount), final_amount=float(order.final_amount),
-        payment_method=order.payment_method.value, created_at=order.created_at.isoformat(),
+        payment_method=order.payment_method.value, payment_status=order.payment_status.value, created_at=order.created_at.isoformat(),
         items=[dict(id=str(i.id), dish_id=str(i.dish_id), name=i.options_selected.get("dish_name", "Món ăn"),
             quantity=i.quantity, unit_price=float(i.unit_price), subtotal=float(i.subtotal),
             options={key:value for key,value in i.options_selected.items() if not key.startswith("_linucb_")}) for i in items])

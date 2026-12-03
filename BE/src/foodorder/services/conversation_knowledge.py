@@ -13,7 +13,8 @@ def price(value):
 
 DETAIL_HINTS = (
     "vi the nao", "huong vi", "mo ta", "gioi thieu", "ngon khong",
-    "co ngon", "gom gi", "gom nhung gi", "thanh phan", "an kem",
+    "co ngon", "gom gi", "gom nhung gi", "thanh phan", "nguyen lieu",
+    "lam tu gi", "co gi ben trong", "an kem",
     "con khong", "con ban", "het chua", "size", "topping", "phan lon",
     "bao nhieu phan", "du an", "bao nhieu nguoi", "it duong", "it da",
     "khong hanh", "bo hanh", "nuoc cham", "bao nhieu", "mac khong",

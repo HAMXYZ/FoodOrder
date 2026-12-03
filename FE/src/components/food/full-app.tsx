@@ -267,6 +267,11 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
   const [quantity, setQuantity] = useState(1);
   const [itemNote, setItemNote] = useState("");
   const [preview, setPreview] = useState<Cart | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<"COD" | "VNPAY" | "MOMO" | "BANK_TRANSFER">("COD");
+  const [paymentConfig, setPaymentConfig] = useState<{
+    methods: Record<string, { enabled: boolean; reason?: string }>;
+    bank_transfer: { bank_name: string; account_number: string; account_name: string; branch: string } | null;
+  } | null>(null);
   const [recipient, setRecipient] = useState({
     recipient_name: "",
     phone_number: "",
@@ -357,6 +362,12 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
     setReady(true);
     request<typeof CATEGORIES>("/api/categories", "")
       .then(setCategories)
+    request<{
+      methods: Record<string, { enabled: boolean; reason?: string }>;
+      bank_transfer: { bank_name: string; account_number: string; account_name: string; branch: string } | null;
+    }>("/api/payments/config", "")
+      .then(setPaymentConfig)
+      .catch(() => setPaymentConfig(null))
       .catch(() => {});
     request<{ ingredients: string[] }>("/api/catalog/summary", "")
       .then((data) => setIngredients(data.ingredients))
@@ -561,7 +572,7 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
       const o = await request<Order>("/api/orders", token, "POST", {
         ...recipient,
         request_key: checkoutKey.current,
-        payment_method: "COD",
+        payment_method: paymentMethod,
         expected_total: preview?.final_amount,
       });
       checkoutKey.current = "";
@@ -1868,10 +1879,43 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
                     <span>Phí giao hàng</span>
                     <strong>Miễn phí</strong>
                     <span>Thanh toán</span>
-                    <strong>Tiền mặt khi nhận hàng (COD)</strong>
+                    <strong>{paymentMethod === "COD" ? "Tiền mặt khi nhận hàng" : paymentMethod === "VNPAY" ? "VNPay Sandbox" : paymentMethod === "MOMO" ? "MoMo Sandbox" : "Chuyển khoản ngân hàng"}</strong>
                     <b>Tổng cộng</b>
                     <b>{money(cart.final_amount)}</b>
                   </div>
+                  <label className="fo-field">
+                    <span>Phương thức thanh toán</span>
+                    <select
+                      value={paymentMethod}
+                      onChange={(e) => {
+                        setPaymentMethod(e.target.value as typeof paymentMethod);
+                        setPreview(null);
+                      }}
+                    >
+                      <option value="COD">COD – Tiền mặt khi nhận hàng</option>
+                      <option value="VNPAY" disabled>VNPay – Chưa kích hoạt Sandbox</option>
+                      <option value="MOMO" disabled>MoMo – Chưa kích hoạt Sandbox</option>
+                      <option value="BANK_TRANSFER" disabled={!paymentConfig?.methods.BANK_TRANSFER?.enabled}>Chuyển khoản ngân hàng{paymentConfig?.methods.BANK_TRANSFER?.enabled ? "" : " – Chưa cấu hình"}</option>
+                    </select>
+                  </label>
+                  {paymentMethod === "BANK_TRANSFER" && (
+                    <>
+                      <p className="fo-muted">Đơn chuyển khoản chỉ được tạo khi cửa hàng đã cấu hình thông tin ngân hàng. Đơn sẽ ở trạng thái chưa thanh toán cho đến khi Admin đối chiếu giao dịch và xác nhận.</p>
+                      {paymentConfig?.bank_transfer && (
+                        <div className="fo-address">
+                          <strong>{paymentConfig.bank_transfer.bank_name}</strong>
+                          <p>Số tài khoản: {paymentConfig.bank_transfer.account_number}<br />Chủ tài khoản: {paymentConfig.bank_transfer.account_name}{paymentConfig.bank_transfer.branch ? <><br />Chi nhánh: {paymentConfig.bank_transfer.branch}</> : null}</p>
+                          <p className="fo-muted">Nội dung chuyển khoản: mã đơn hàng sẽ được cung cấp sau khi đặt hàng.</p>
+                        </div>
+                      )}
+                    </>
+                  )}
+                  {paymentMethod === "VNPAY" && (
+                    <p className="fo-muted">VNPay Sandbox hiện chưa được kích hoạt. Hệ thống chỉ bật sau khi hoàn thiện tạo giao dịch và xác minh callback phía máy chủ.</p>
+                  )}
+                  {paymentMethod === "MOMO" && (
+                    <p className="fo-muted">MoMo Sandbox hiện chưa được kích hoạt. Hệ thống chỉ bật sau khi hoàn thiện tạo giao dịch và xác minh callback phía máy chủ.</p>
+                  )}
                   <button
                     className="fo-secondary"
                     disabled={busy || !cart.can_checkout}
@@ -2024,11 +2068,28 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
               ))}
             </div>
             <div className="fo-between fo-order-total">
-              <strong>Tổng thanh toán (COD)</strong>
+              <strong>Phương thức: {orderDetail.payment_method === "COD" ? "Tiền mặt khi nhận hàng" : orderDetail.payment_method === "BANK_TRANSFER" ? "Chuyển khoản ngân hàng" : orderDetail.payment_method}</strong>
               <strong>{money(orderDetail.final_amount)}</strong>
             </div>
+            <p className="fo-muted">Trạng thái thanh toán: {orderDetail.payment_status === "paid" ? "Đã thanh toán" : orderDetail.payment_status === "refunded" ? "Đã hoàn tiền" : "Chưa thanh toán"}</p>
+            {!admin && orderDetail.payment_method === "BANK_TRANSFER" && orderDetail.payment_status === "unpaid" && paymentConfig?.bank_transfer && (
+              <div className="fo-address">
+                <h3>Thông tin chuyển khoản</h3>
+                <strong>{paymentConfig.bank_transfer.bank_name}</strong>
+                <p>Số tài khoản: {paymentConfig.bank_transfer.account_number}<br />Chủ tài khoản: {paymentConfig.bank_transfer.account_name}{paymentConfig.bank_transfer.branch ? <><br />Chi nhánh: {paymentConfig.bank_transfer.branch}</> : null}<br />Nội dung: {orderDetail.order_code}</p>
+                <p className="fo-muted">Đơn chỉ được đánh dấu đã thanh toán sau khi cửa hàng đối chiếu giao dịch thực tế.</p>
+              </div>
+            )}
             {admin && user?.role === "admin" && (
               <div className="fo-admin-order-actions">
+                {orderDetail.payment_status === "unpaid" && orderDetail.status !== "cancelled" && (orderDetail.payment_method === "BANK_TRANSFER" || (orderDetail.payment_method === "COD" && orderDetail.status === "completed")) && (
+                  <button className="fo-secondary" disabled={busy} onClick={() => void run(async () => {
+                    const updated = await request<Order>(`/api/admin/orders/${orderDetail.id}/payment`, token, "PATCH");
+                    setOrderDetail(updated);
+                    if (user) await loadPrivate(token, user);
+                    setNotice("Đã xác nhận thanh toán sau khi đối chiếu.");
+                  })}>Xác nhận đã nhận tiền</button>
+                )}
                 {orderDetail.status === "pending" && (
                   <>
                     <button

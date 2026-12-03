@@ -101,7 +101,7 @@ class Recipient(Input):
 
 class Checkout(Recipient):
     request_key: str = Field(min_length=8, max_length=80)
-    payment_method: Literal["COD"] = "COD"
+    payment_method: Literal["COD", "VNPAY", "MOMO", "BANK_TRANSFER"] = "COD"
     expected_total: Decimal | None = Field(default=None, ge=0)
 
 class StatusChange(Input):

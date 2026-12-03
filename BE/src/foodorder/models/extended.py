@@ -1,7 +1,8 @@
 """Additive schema: existing tables and records are preserved by create_all."""
 import uuid
 from datetime import datetime
-from sqlalchemy import ForeignKey, String, Text, Integer, Float, DateTime, JSON, UniqueConstraint, func
+from decimal import Decimal
+from sqlalchemy import ForeignKey, String, Text, Integer, Float, DateTime, JSON, UniqueConstraint, CheckConstraint, Numeric, func
 from sqlalchemy.orm import Mapped, mapped_column
 from foodorder.core.database import Base
 from foodorder.models.entities import UUIDChar
@@ -87,3 +88,32 @@ class DatasetImport(Base):
     checksum: Mapped[str] = mapped_column(String(64))
     summary: Mapped[dict] = mapped_column(JSON)
     imported_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class PaymentTransaction(Base):
+    """Additive audit record for gateway attempts; never stores secrets or raw callbacks."""
+    __tablename__ = "payment_transactions"
+    __table_args__ = (
+        UniqueConstraint("provider", "request_id", name="uq_payment_provider_request"),
+        UniqueConstraint("provider", "provider_order_id", name="uq_payment_provider_order"),
+        CheckConstraint("provider IN ('vnpay', 'momo')", name="ck_payment_provider"),
+        CheckConstraint("status IN ('pending', 'succeeded', 'failed', 'expired')", name="ck_payment_status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUIDChar(), primary_key=True, default=uuid.uuid4)
+    order_id: Mapped[uuid.UUID] = mapped_column(
+        UUIDChar(), ForeignKey("orders.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    provider: Mapped[str] = mapped_column(String(20), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="pending")
+    amount: Mapped[Decimal] = mapped_column(Numeric(12, 0), nullable=False)
+    currency: Mapped[str] = mapped_column(String(3), nullable=False, default="VND")
+    request_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    provider_order_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    provider_transaction_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    checkout_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    failure_code: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    failure_message: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

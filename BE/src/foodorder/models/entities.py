@@ -54,6 +54,7 @@ class PaymentMethod(str, Enum):
     COD = "COD"
     VNPAY = "VNPAY"
     MOMO = "MOMO"
+    BANK_TRANSFER = "BANK_TRANSFER"
 
 
 class PaymentStatus(str, Enum):

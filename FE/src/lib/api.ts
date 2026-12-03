@@ -65,6 +65,8 @@ export type Cart = {
   items: CartItem[];
   total_amount: number;
   final_amount: number;
+  payment_method?: "COD" | "VNPAY" | "MOMO" | "BANK_TRANSFER";
+  payment_status?: "unpaid" | "paid" | "refunded";
   shipping_fee: number;
   discount_amount: number;
   can_checkout: boolean;
@@ -87,6 +89,8 @@ export type Order = {
   note: string;
   status: string;
   rejection_reason: string | null;
+  payment_method: "COD" | "VNPAY" | "MOMO" | "BANK_TRANSFER";
+  payment_status: "unpaid" | "paid" | "refunded";
   total_amount: number;
   final_amount: number;
   shipping_fee: number;

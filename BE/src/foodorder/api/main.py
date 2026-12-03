@@ -16,7 +16,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from pwdlib import PasswordHash
 from foodorder.core.database import AsyncSessionLocal, engine, get_db, init_db, ping_db
 from foodorder.models.entities import User, UserRole, UserStatus, Category, Dish, Order, OrderItem, OrderStatus, PaymentMethod, PaymentStatus
-from foodorder.models.extended import Session, CartItem, DishMetadata, OrderDetails, Review, Interaction, CatalogFacts, DatasetImport
+from foodorder.models.extended import Session, CartItem, DishMetadata, OrderDetails, Review, Interaction, CatalogFacts, DatasetImport, PaymentTransaction
 from foodorder.validators.contracts import Register, Login, Profile, Password, DishInput, Availability, AdminUserUpdate, CartAdd, Quantity, Checkout, Recipient, StatusChange, Rating, View, ChatRequest
 from foodorder.services.commerce import (
     LINUCB_DECISION_IDS,
@@ -93,8 +93,24 @@ def learning_storage_http_error(error):
     logger.error("Online recommendation learning storage failed: %s", error, exc_info=True)
     return HTTPException(503, "Online recommendation learning is unavailable")
 
+def is_production() -> bool:
+    return os.getenv("APP_ENV", "development").strip().lower() == "production"
+
+def validate_runtime_config() -> None:
+    if not is_production():
+        return
+    from foodorder.core.database import DATABASE_URL
+    if DATABASE_URL.startswith("sqlite"):
+        raise RuntimeError("Production requires a persistent PostgreSQL database; SQLite is for local development only.")
+    if os.getenv("SEED_MENU", "1").strip() not in {"0", "1"}:
+        raise RuntimeError("SEED_MENU must be 0 or 1")
+    origins = [item.strip() for item in os.getenv("CORS_ORIGINS", "").split(",") if item.strip()]
+    if "*" in origins:
+        raise RuntimeError("Wildcard CORS is not allowed in production")
+
 @asynccontextmanager
 async def lifespan(app):
+    validate_runtime_config()
     await init_db()
     async with AsyncSessionLocal() as db:
         if os.getenv('SEED_MENU', '1') == '1':
@@ -104,19 +120,42 @@ async def lifespan(app):
     yield
     await engine.dispose()
 
-app = FastAPI(title='FoodOrder API', version='2.0.0', lifespan=lifespan)
+app = FastAPI(
+    title='FoodOrder API', version='2.0.0', lifespan=lifespan,
+    docs_url=None if is_production() else '/docs',
+    redoc_url=None if is_production() else '/redoc',
+    openapi_url=None if is_production() else '/openapi.json',
+)
 app.add_middleware(CORSMiddleware,
-    allow_origins=os.getenv('CORS_ORIGINS','http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:3001,http://localhost:3001').split(','),
+    allow_origins=[origin.strip() for origin in os.getenv('CORS_ORIGINS','http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:3001,http://localhost:3001').split(',') if origin.strip()],
     allow_methods=['GET','POST','PUT','PATCH','DELETE','OPTIONS'], allow_headers=['Authorization','Content-Type'])
 
 @app.get('/')
 async def root():
-    return {'message':'FoodOrder API', 'docs':'/docs'}
+    return {'message':'FoodOrder API', 'docs':None if is_production() else '/docs'}
 
 @app.get('/api/health')
 async def health():
     await ping_db()
     return {'status':'ok', 'version':'2.0.0'}
+
+@app.get('/api/payments/config')
+async def payment_config():
+    # Online gateways stay disabled until signed create-payment and callback flows are implemented.
+    return {
+        'methods': {
+            'COD': {'enabled': True},
+            'BANK_TRANSFER': {'enabled': bool(os.getenv('BANK_ACCOUNT_NUMBER') and os.getenv('BANK_ACCOUNT_NAME') and os.getenv('BANK_NAME'))},
+            'VNPAY': {'enabled': False, 'reason': 'Chưa cấu hình và xác minh luồng Sandbox phía máy chủ.'},
+            'MOMO': {'enabled': False, 'reason': 'Chưa cấu hình và xác minh luồng Sandbox phía máy chủ.'},
+        },
+        'bank_transfer': {
+            'bank_name': os.getenv('BANK_NAME', ''),
+            'account_number': os.getenv('BANK_ACCOUNT_NUMBER', ''),
+            'account_name': os.getenv('BANK_ACCOUNT_NAME', ''),
+            'branch': os.getenv('BANK_BRANCH', ''),
+        } if os.getenv('BANK_ACCOUNT_NUMBER') and os.getenv('BANK_ACCOUNT_NAME') and os.getenv('BANK_NAME') else None,
+    }
 
 @app.post('/api/auth/register', status_code=201)
 async def register(data: Register, db=DB):
@@ -433,6 +472,10 @@ async def preview(data: Recipient, user=USER, db=DB):
 
 @app.post('/api/orders',status_code=201)
 async def checkout(data: Checkout,user=USER,db=DB):
+    if data.payment_method in {'VNPAY', 'MOMO'}:
+        raise HTTPException(503, 'Cổng thanh toán trực tuyến hiện chưa được kích hoạt. Chỉ mở khi cấu hình Sandbox và xác minh callback phía máy chủ hoàn tất.')
+    if data.payment_method == 'BANK_TRANSFER' and not (os.getenv('BANK_NAME') and os.getenv('BANK_ACCOUNT_NUMBER') and os.getenv('BANK_ACCOUNT_NAME')):
+        raise HTTPException(503, 'Cửa hàng chưa cấu hình đầy đủ thông tin nhận chuyển khoản.')
     await lock_customer(db,user.id)
     previous = await db.scalar(select(OrderDetails).where(OrderDetails.user_id == user.id,OrderDetails.request_key == data.request_key))
     if previous:
@@ -444,7 +487,7 @@ async def checkout(data: Checkout,user=USER,db=DB):
         raise HTTPException(409,'Giá món đã thay đổi. Vui lòng kiểm tra lại thông tin đặt hàng.')
     order = Order(order_code='FD'+utcnow().strftime('%y%m%d')+secrets.token_hex(5).upper(), customer_id=user.id,
         delivery_address=data.delivery_address, total_amount=cart['total_amount'], shipping_fee=0,discount_amount=0,
-        final_amount=cart['final_amount'],order_status=OrderStatus.PENDING,payment_method=PaymentMethod.COD,
+        final_amount=cart['final_amount'],order_status=OrderStatus.PENDING,payment_method=PaymentMethod(data.payment_method),
         payment_status=PaymentStatus.UNPAID,note=data.note)
     db.add(order)
     await db.flush()
@@ -539,6 +582,28 @@ async def change_status(order_id: UUID,data: StatusChange,user=ADMIN,db=DB):
     await db.commit()
     await db.refresh(order)
     return await order_dict(db,order)
+
+@app.patch('/api/admin/orders/{order_id}/payment')
+async def confirm_payment(order_id: UUID, user=ADMIN, db=DB):
+    order = await db.scalar(select(Order).where(Order.id == order_id).with_for_update())
+    if not order:
+        raise HTTPException(404, 'Không tìm thấy đơn hàng')
+    if order.payment_status == PaymentStatus.PAID:
+        return await order_dict(db, order)
+    if order.payment_status != PaymentStatus.UNPAID:
+        raise HTTPException(409, 'Trạng thái thanh toán hiện tại không thể xác nhận')
+    if order.order_status == OrderStatus.CANCELLED:
+        raise HTTPException(409, 'Không thể xác nhận thanh toán cho đơn đã hủy')
+    if order.payment_method == PaymentMethod.VNPAY or order.payment_method == PaymentMethod.MOMO:
+        raise HTTPException(409, 'Không được xác nhận thủ công giao dịch cổng thanh toán trực tuyến')
+    if order.payment_method == PaymentMethod.COD and order.order_status != OrderStatus.COMPLETED:
+        raise HTTPException(409, 'Chỉ xác nhận đã thu tiền COD khi đơn hàng hoàn thành')
+    if order.payment_method == PaymentMethod.BANK_TRANSFER and not (os.getenv('BANK_NAME') and os.getenv('BANK_ACCOUNT_NUMBER') and os.getenv('BANK_ACCOUNT_NAME')):
+        raise HTTPException(409, 'Chưa cấu hình thông tin ngân hàng để đối chiếu chuyển khoản')
+    order.payment_status = PaymentStatus.PAID
+    await db.commit()
+    await db.refresh(order)
+    return await order_dict(db, order)
 
 @app.get('/api/admin/orders/{order_id}')
 async def admin_order_detail(order_id: UUID,user=ADMIN,db=DB):

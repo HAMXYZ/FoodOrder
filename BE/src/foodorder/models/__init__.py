@@ -24,4 +24,5 @@ from foodorder.models.extended import (
     OrderDetails,
     Review,
     Session,
+    PaymentTransaction,
 )

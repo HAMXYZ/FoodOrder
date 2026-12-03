@@ -103,10 +103,25 @@ async def chat(db, user_id, data):
         stats,mean=training_statistics()
         menu=sorted([d for d in all_menu if d["is_available"]],key=lambda d:(-stats.get(d.get("source_dish_id"),{}).get("weighted",mean),normalize(d["name"])))
     named=named_dishes(data.message,all_menu)
-    if not named and any(t in normalize(data.message) for t in ["mon do","mon nay","no co","gia no","con no","loai do","vay con","the con","co cay khong","co chay khong","co topping","bao nhieu calo","vi the nao","con khong"]):
+    # Resolve short follow-up questions against the most recent dish mentioned
+    # in the conversation. Keep this deliberately menu-grounded: only names
+    # that exist in the live catalogue can be carried into the next turn.
+    follow_up_hints = (
+        "mon do", "mon nay", "mon vua goi y", "mon vua nhac",
+        "mon vua chon", "mon vua noi", "mon o tren", "mon do la",
+        "no co", "gia no", "con no", "loai do", "vay con", "the con",
+        "nguyen lieu", "thanh phan", "gom nhung gi", "gom gi",
+        "lam tu gi", "co gi ben trong", "co cay khong", "co chay khong",
+        "co topping", "bao nhieu calo", "vi the nao", "huong vi",
+        "con khong", "con ban", "het chua", "bao nhieu tien",
+    )
+    if not named and any(hint in normalize(data.message) for hint in follow_up_hints):
+        # Prefer the latest assistant answer (which usually contains the
+        # suggested dish names), then fall back to earlier user turns.
         for previous in reversed(data.history):
-            named=named_dishes(previous.content,all_menu)
-            if named:break
+            named = named_dishes(previous.content, all_menu)
+            if named:
+                break
     candidates=ordered([d for d in menu if eligible(d,filters)],filters)[:80]
     _,_,_,enabled=settings()
     q=normalize(data.message)
@@ -121,7 +136,12 @@ async def chat(db, user_id, data):
             factual=(factual[0]+"\n\n"+extra[0],extra[1])
         elif not factual:
             factual=extra
-    ambiguous = len(named)>1 and not named_dishes(data.message,all_menu) and (is_dish_question(q) or any(t in q for t in ["mon do","mon nay","no co","gia no","con khong"]))
+    ambiguous = len(named)>1 and not named_dishes(data.message,all_menu) and (
+        is_dish_question(q) or any(t in q for t in [
+            "mon do", "mon nay", "mon vua goi y", "mon vua nhac",
+            "mon vua chon", "no co", "gia no", "con khong",
+        ])
+    )
     if order_reply:
         reply=order_reply;items=[]
     elif ambiguous and not sensitive:

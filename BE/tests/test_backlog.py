@@ -776,7 +776,13 @@ def test_conversation_followup_and_ambiguous_dish(client,monkeypatch):
     history=[{'role':'user','content':'Giới thiệu phở bò tái nạm'}, {'role':'assistant','content':first['reply'][:1500]}]
     follow=ok(client.post('/api/assistant/chat',json={'message':'Món đó có topping gì?','history':history}))
     assert 'Trứng ốp la' in follow['reply']
-    unclear=ok(client.post('/api/assistant/chat',json={'message':'Món đó còn không?','history':[{'role':'assistant','content':'Phở gà và Phở bò đang còn bán.'}]}))
+    ingredients=ok(client.post('/api/assistant/chat',json={
+        'message':'Món vừa gợi ý có những nguyên liệu gì?',
+        'history':history,
+    }))
+    assert 'Nguyên liệu chính:' in ingredients['reply'], ingredients['reply']
+    assert 'chưa phải danh sách thành phần đầy đủ' in ingredients['reply'], ingredients['reply']
+    unclear=ok(client.post('/api/assistant/chat',json={'message':'Món vừa gợi ý gồm những nguyên liệu gì?','history':[{'role':'assistant','content':'Phở gà và Phở bò đang còn bán.'}]}))
     assert 'món nào' in unclear['reply'] and unclear['items']==[]
     allergy=ok(client.post('/api/assistant/chat',json={'message':'Phở gà có thành phần gì, tôi dị ứng tôm ăn an toàn không?'}))
     assert 'không thể xác nhận' in allergy['reply']
