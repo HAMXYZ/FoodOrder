@@ -232,6 +232,7 @@ function DishCard({
 
 export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
   const storageKey = sharedStorageKey;
+  const [activeNav, setActiveNav] = useState<"home" | "menu">("home");
   const [token, setToken] = useState("");
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -453,6 +454,28 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
     }, 10000);
     return () => clearInterval(timer);
   }, [loadDishes, loadPrivate, loadAdmin, token, user, admin]);
+  useEffect(() => {
+    const menu = document.getElementById("thuc-don");
+    if (!menu) return;
+
+    const updateActiveNav = () => {
+      const headerHeight =
+        document.querySelector<HTMLElement>(".fo-header")?.offsetHeight || 88;
+      setActiveNav(
+        menu.getBoundingClientRect().top <= headerHeight + 48
+          ? "menu"
+          : "home",
+      );
+    };
+
+    updateActiveNav();
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+    return () => {
+      window.removeEventListener("scroll", updateActiveNav);
+      window.removeEventListener("resize", updateActiveNav);
+    };
+  }, []);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 5000);
@@ -692,7 +715,7 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
 
   return (
     <Feedback.Provider value={{ error, notice }}>
-      <div className="fo-app">
+      <div id="top" className="fo-app">
         <header className="fo-header">
           <div className="fo-shell fo-header-inner">
             <a href="/" className="fo-brand">
@@ -705,7 +728,30 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
               </div>
             </a>
             <nav aria-label="Điều hướng chính">
-              <a href="/">
+              <a
+                href={admin ? "/" : "#top"}
+                aria-current={!admin && activeNav === "home" ? "page" : undefined}
+                onClick={(event) => {
+                  if (admin) return;
+                  event.preventDefault();
+                  setActiveNav("home");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              >
+                Trang chủ
+              </a>
+              <a
+                href={admin ? "/" : "#thuc-don"}
+                aria-current={!admin && activeNav === "menu" ? "page" : undefined}
+                onClick={(event) => {
+                  if (admin) return;
+                  event.preventDefault();
+                  setActiveNav("menu");
+                  document
+                    .getElementById("thuc-don")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
                 {admin && user?.role === "admin" ? "Đặt món" : "Thực đơn"}
               </a>
               {user?.role === "admin" && (
@@ -1320,18 +1366,21 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
                   </div>
                   <button
                     className="fo-secondary"
+                    disabled={busy}
+                    aria-busy={busy}
                     onClick={() =>
-                      void run(async () =>
+                      void run(async () => {
                         setSuggestions(
                           await request<Suggestions>(
                             "/api/recommendations",
                             token,
                           ),
-                        ),
-                      )
+                        );
+                        setNotice("Đã làm mới gợi ý");
+                      })
                     }
                   >
-                    Làm mới gợi ý
+                    {busy ? "Đang làm mới..." : "Làm mới gợi ý"}
                   </button>
                 </div>
                 {suggestions.items.length ? (

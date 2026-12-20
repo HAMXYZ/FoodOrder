@@ -86,6 +86,15 @@
   text-decoration: none;
   color: inherit;
 }
+.fo-header nav a[aria-current="page"],
+.fo-header nav button[aria-current="page"] {
+  background: #e85d04;
+  color: #fff;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(232, 93, 4, 0.22);
+}
 .fo-account {
   font-size: 13px;
   gap: 12px;
