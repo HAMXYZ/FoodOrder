@@ -1,16 +1,17 @@
 # FoodOrder — kế hoạch phát hành đang chờ dữ liệu Render
 
 Ngày 21/12/2026. **Trạng thái: NO-GO, chưa xin xác nhận deploy.**
-Chỉ cho phép kiểm tra chỉ đọc theo phạm vi hiện tại. Chưa đổi env/plan/service,
-restart, chạy learner, push hoặc migration/deploy production.
+Production chỉ được kiểm tra chỉ đọc. Không đổi env/plan/service, restart, chạy learner hoặc migration/deploy production.
+Nhánh QA đã được công bố theo xác nhận riêng; việc đó không cho phép merge main hoặc triển khai.
 
 ## 1. Những gì đã xác minh
 
 - Manifest nghiệm thu 61 file khớp; code sản phẩm/LinUCB và kết quả nghiên cứu giữ nguyên.
   Kết quả 151 backend/thuật toán  + 6 E2E chức năng  + 2 online được tái sử dụng.
 - GitHub `main` hiện trỏ `a8e3f3505c5d89461396eacdef2c00afb7b16e3a`.
-  Nhánh `fix/full-project-qa-20261220` chưa được publish; bản vá vẫn ở worktree.
-  Không thể deploy riêng HEAD này rồi gọi đó là phiên bản đã nghiệm thu.
+  Bản vá đã nghiệm thu được publish trên `fix/full-project-qa-20261220` tại
+  `dee46debbe27e049b56a2f318d896ee6f41c8e43`; không merge vào main.
+  Commit dọn metadata/tài liệu của PR giữ nguyên mã sản phẩm. Trước deploy phải chốt SHA đích cụ thể.
 - Một GET công khai lúc `2026-12-21 04:42:00 UTC` vẫn nhận HTTP 429,
   `x-render-routing: hibernate-rate-limited`, body `Too Many Requests`.
   Request ID `f8a45933-df14-420c`; không retry, redirect hoặc gửi auth/cookie.
@@ -35,7 +36,7 @@ Chủ dự án đã chọn kết nối Render chỉ đọc. Việc chọn đó c
 | Learner | Lịch/process, cùng DB, heartbeat/generation age, lỗi publish | Chưa xác minh |
 | HTTP 429 | Events/log/metrics/usage quanh thời điểm/request ID trên | Đã tái hiện, chưa xác định nguyên nhân tài khoản |
 | Backup/rollback | Snapshot đã kiểm tra/restore riêng, from_generation, owner/RPO/RTO | Mới có bằng chứng fixture local |
-| Release cụ thể | Commit chứa đúng bản vá, kiểm soát auto-deploy, artifact hash | Chưa commit/publish |
+| Release cụ thể | Bản vá tại `dee46de`, review head PR và kiểm soát auto-deploy | Đã publish QA; chưa duyệt deploy |
 
 Đọc env chỉ báo giá trị công khai hoặc metadata đã che; không lưu password/key/full
 DATABASE_URL vào report/chat. Chỉ đọc service FoodOrder, không truy vấn dữ liệu dự án khác.
@@ -123,14 +124,15 @@ Không sửa LinUCB để che lỗi hạ tầng.
 ## 7. Kế hoạch cutover sẽ trình xác nhận sau khi đủ gate
 
 1. Chốt ID FE/BE, DB/mount, deployed SHA và lỗi 429; điền hết giá trị thật còn thiếu ở trên.
-2. Xác nhận auto-deploy trước publish. Chưa push trong khi push có thể tự deploy.
+2. Nhánh QA đã publish. PR nháp và commit dọn metadata dùng `[skip render]` để tránh preview/auto-deploy.
+   Xác nhận cấu hình auto-deploy thực tế trước merge hoặc bất kỳ bước phát hành nào.
    Render có `autoDeployTrigger: off`; nếu cần đổi, đó là thao tác phải được duyệt,
    không cấu hình sẵn qua Blueprint tự động. [Spec](https://render.com/docs/blueprint-spec).
 3. Trước thay đổi có thể restart/cutover: tạo backup nhất quán đã được cho phép, SHA256,
    quyền hạn chế, bản ngoài instance; ghi counts/IDs kiểm chứng nội bộ và current generation.
    Restore vào DB riêng, chạy probe, full migration/learner/restart và đối chiếu dữ liệu.
-4. Tạo commit release chứa đúng bản vá đã duyệt, giữ nguyên lịch sử khác; review staged diff,
-   loại env/database/secrets/cache. Publish commit chỉ sau xác nhận và khi đã kiểm soát auto-deploy.
+4. Review bản vá `dee46de` và commit dọn metadata, giữ nguyên lịch sử khác; chốt SHA release cuối.
+   Source/CSV/biểu đồ đã nghiệm thu giữ nguyên. Mọi merge/deploy cần xác nhận riêng sau khi đóng các gate.
 5. Lập maintenance window, owner, RPO/RTO và ngưỡng rollback. Dừng writer/learner theo kế hoạch;
    giữ DB gốc. Thực hiện đúng tác vụ migration đã diễn tập nếu version thực cần upgrade.
 6. Deploy backend release SHA được duyệt, kiểm tra schema/generation/health/ownership;
@@ -151,3 +153,11 @@ Không sửa LinUCB để che lỗi hạ tầng.
 
 Hiện chưa có production backup hoặc from_generation được kiểm chứng, nên chưa điền giá trị giả.
 Runbook local chi tiết: [LINUCB_ONLINE_V2_MIGRATION.md](LINUCB_ONLINE_V2_MIGRATION.md).
+
+## 9. Review PR trước triển khai
+
+PR được chuẩn bị ở trạng thái Draft với `[skip render]`; không bật auto-merge, không gọi deploy hook.
+Dấu skip được giữ vì Render PR preview có thể sao chép env của dịch vụ gốc, kể cả DB connection.
+[Service previews](https://render.com/docs/service-previews), [skip auto-deploy](https://render.com/docs/deploys#skipping-an-auto-deploy).
+Giữ nguyên giới hạn: kết quả local không xác nhận schema, volume, backup, learner hoặc lỗi429 của production.
+Không chạy lại các thực nghiệm đã hoàn thành để làm review.

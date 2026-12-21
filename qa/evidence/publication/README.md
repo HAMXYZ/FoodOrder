@@ -17,6 +17,14 @@ Their strict checks may therefore identify these three diagnostics as changed.
 clear these are pre-publication acceptance snapshots. It does not approve any
 application, algorithm, dependency, dataset or metric changes.
 
+During PR preparation, three transient Playwright `.last-run.json` caches were
+omitted and a precise ignore rule was added. Authoritative E2E reports, traces,
+logs, scientific CSVs and figures are retained. `PR_CLEANUP.json` records the
+exact removed-file hashes and the `.gitignore` change; historical manifests
+remain unchanged. The verifier permits only these three explicit removals.
+The release plan now records the already-published QA commit and draft PR
+safety gates; production deployment remains blocked pending actual evidence.
+
 Verify the accepted files with these explicit publication exceptions:
 
 ```bash
