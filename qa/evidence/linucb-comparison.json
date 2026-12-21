@@ -1,0 +1,259 @@
+{
+  "seed": 42,
+  "alpha": 0.25,
+  "regularization": 1.0,
+  "features": 57,
+  "training_rows": 366,
+  "holdout_rows": 108,
+  "validation": {
+    "dishes": 25,
+    "ratings_all": 474,
+    "train": 366,
+    "test": 108,
+    "source_users": 40,
+    "overlap": 0,
+    "invalid_rows": 0,
+    "errors": []
+  },
+  "users_evaluated": 29,
+  "users_with_train_after_test": 40,
+  "dataset_sha256": {
+    "dishes.csv": "0d12d3248014262bf1f0a87bfe7a5e3115b3d31db19be5e9c6be4a654b8350dd",
+    "ratings_all.csv": "3f21fa9939eee22a8ee8ca893d136c2f5289a9fb3d7d6155060b2d55a82978e2",
+    "ratings_train.csv": "348cb66a1ca9d22fc46c6abc3a8c9e108226cf66a68f1311e2a79b5791b9f74a",
+    "ratings_test.csv": "b0bca404497c63e98f49120920c804db8dd0222e3cd4c57f0a0cbb8af5eb4aa3",
+    "test_cases.csv": "39a8d54d35fe905ac50e063ad7ad082364a64229a90ebdb98875b6371760a219"
+  },
+  "metrics": {
+    "full_unseen_catalog": {
+      "Random": {
+        "ndcg_at_5": 0.239615,
+        "recall_at_5": 0.390805,
+        "precision_at_5": 0.103448
+      },
+      "Popularity": {
+        "ndcg_at_5": 0.222034,
+        "recall_at_5": 0.304598,
+        "precision_at_5": 0.103448
+      },
+      "Greedy": {
+        "ndcg_at_5": 0.204045,
+        "recall_at_5": 0.33908,
+        "precision_at_5": 0.103448
+      },
+      "LinUCB": {
+        "ndcg_at_5": 0.247222,
+        "recall_at_5": 0.390805,
+        "precision_at_5": 0.117241
+      }
+    },
+    "judged_holdout_only": {
+      "Random": {
+        "ndcg_at_5": 0.825525,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      },
+      "Popularity": {
+        "ndcg_at_5": 0.793402,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      },
+      "Greedy": {
+        "ndcg_at_5": 0.837954,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      },
+      "LinUCB": {
+        "ndcg_at_5": 0.835799,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      }
+    }
+  },
+  "users": [
+    {
+      "user_id": "1",
+      "training_rows": 11,
+      "positive_holdout": 2,
+      "model_revision": 11
+    },
+    {
+      "user_id": "12",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "13",
+      "training_rows": 9,
+      "positive_holdout": 3,
+      "model_revision": 9
+    },
+    {
+      "user_id": "14",
+      "training_rows": 9,
+      "positive_holdout": 1,
+      "model_revision": 9
+    },
+    {
+      "user_id": "15",
+      "training_rows": 9,
+      "positive_holdout": 1,
+      "model_revision": 9
+    },
+    {
+      "user_id": "16",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "17",
+      "training_rows": 11,
+      "positive_holdout": 1,
+      "model_revision": 11
+    },
+    {
+      "user_id": "18",
+      "training_rows": 9,
+      "positive_holdout": 1,
+      "model_revision": 9
+    },
+    {
+      "user_id": "19",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "2",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "21",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "22",
+      "training_rows": 9,
+      "positive_holdout": 2,
+      "model_revision": 9
+    },
+    {
+      "user_id": "25",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "27",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "28",
+      "training_rows": 9,
+      "positive_holdout": 2,
+      "model_revision": 9
+    },
+    {
+      "user_id": "29",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "3",
+      "training_rows": 12,
+      "positive_holdout": 2,
+      "model_revision": 12
+    },
+    {
+      "user_id": "30",
+      "training_rows": 12,
+      "positive_holdout": 1,
+      "model_revision": 12
+    },
+    {
+      "user_id": "32",
+      "training_rows": 12,
+      "positive_holdout": 2,
+      "model_revision": 12
+    },
+    {
+      "user_id": "33",
+      "training_rows": 9,
+      "positive_holdout": 1,
+      "model_revision": 9
+    },
+    {
+      "user_id": "34",
+      "training_rows": 11,
+      "positive_holdout": 3,
+      "model_revision": 11
+    },
+    {
+      "user_id": "35",
+      "training_rows": 9,
+      "positive_holdout": 2,
+      "model_revision": 9
+    },
+    {
+      "user_id": "36",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "39",
+      "training_rows": 11,
+      "positive_holdout": 1,
+      "model_revision": 11
+    },
+    {
+      "user_id": "4",
+      "training_rows": 10,
+      "positive_holdout": 2,
+      "model_revision": 10
+    },
+    {
+      "user_id": "40",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "6",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    },
+    {
+      "user_id": "7",
+      "training_rows": 8,
+      "positive_holdout": 3,
+      "model_revision": 8
+    },
+    {
+      "user_id": "9",
+      "training_rows": 8,
+      "positive_holdout": 1,
+      "model_revision": 8
+    }
+  ],
+  "protocol": "Same split, features, train-only per-user replay, candidates and k=5. Greedy is alpha=0; Greedy/LinUCB share the serving popularity prior.",
+  "limitations": [
+    "The provided split is not chronological for all users; results are a static holdout comparison, not a time-forward validation.",
+    "Fixed-policy offline ranking only. No logged propensities: cannot estimate causal CTR, regret or online exploration value.",
+    "Full-catalog evaluation counts missing labels as nonrelevant; judged-only analysis excludes unlabelled dishes and often has fewer than five candidates.",
+    "Small supplied dataset is not evidence of performance on real production users.",
+    "CSV ratings use normalized stars; no implicit view/cart/purchase rewards exist in this dataset.",
+    "Matches default per-user history replay; does not measure the optional shared published online model.",
+    "Random has one reproducible seed, not a confidence interval. No claim of statistical superiority."
+  ]
+}

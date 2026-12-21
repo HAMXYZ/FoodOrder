@@ -1,0 +1,60 @@
+{
+  "audited_utc": "2026-12-20T15:56:54.335432+00:00",
+  "protected_existing_files": 58,
+  "changed_protected_files": [],
+  "original_split_overlap": [
+    {
+      "original_role": "train",
+      "new_temporal_role": "train",
+      "rows": 211
+    },
+    {
+      "original_role": "test",
+      "new_temporal_role": "train",
+      "rows": 74
+    },
+    {
+      "original_role": "train",
+      "new_temporal_role": "validation",
+      "rows": 80
+    },
+    {
+      "original_role": "test",
+      "new_temporal_role": "validation",
+      "rows": 16
+    },
+    {
+      "original_role": "train",
+      "new_temporal_role": "test",
+      "rows": 75
+    },
+    {
+      "original_role": "test",
+      "new_temporal_role": "test",
+      "rows": 18
+    }
+  ],
+  "metadata_correction": {
+    "file": "data-diagnostics.json",
+    "removed_key": "original_test_used_for_tuning",
+    "old_value": false,
+    "replacement": "new_temporal_test_used_for_tuning=False; original_split_roles_reassigned=True",
+    "reason": "The earlier key was ambiguous: old split rows were pooled and reassigned chronologically. Only the NEW temporal test was excluded from tuning.",
+    "before_sha256": "54c3bfa7d643bbcff9db28275373152ff0f5623abf687a4c5b96ce43b1e71063",
+    "after_sha256": "854a734ba80fe762ab88c38ab3d5d0e8cdb724993e1a72f1d9a6079b2fab95bd",
+    "model_scores_selection_and_test_metrics_unchanged": true
+  },
+  "frozen_result_hashes": {
+    "protocol.json": "16990aafdc404d93fb534f74f6b8d7e20b2ff50d71338d3a10f88ad1748dec77",
+    "selection.json": "3d4e4400e63d95c30c193b7d6135af0c6d0089429d8b28474e7a10538f34ae79",
+    "test-summary.json": "67ac2080b9c9d4d43991420e4431d866952f86d437cd371af559172d97e8ada8",
+    "test-metrics.csv": "7c5c3d853ff48693f812039d0e7e235a52d2dc29ad8d6bb6e4be17bca77bab09",
+    "validation-search.csv": "d2229081df51c06e7ea14045c49fb29cdf5461d85261fb3d2e159ebb1e1c026f",
+    "user-metrics.csv": "63eafd8188325a06a7e5ac5d8f94b76856b5fefb6e0447d4d53c33149b063aae",
+    "rankings.csv": "8855eea9d8ea0ea708e32b7b10eda107cd8f6cbc140794c6973aafccef9f9e43"
+  },
+  "previous_v2_inventory_check": {
+    "files": 89,
+    "changed": []
+  }
+}

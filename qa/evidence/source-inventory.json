@@ -1,0 +1,631 @@
+{
+  "base_commit": "a8e3f3505c5d89461396eacdef2c00afb7b16e3a",
+  "branch": "fix/full-project-qa-20261220",
+  "tracked_files_at_start": 173,
+  "source_files": [
+    {
+      "path": "BE/data/dish_images.json",
+      "lines": 368,
+      "sha256": "25570b671b64e75f3b6137529bd8b735fd3b8326eb35a15ed73cb25b80cb75b5"
+    },
+    {
+      "path": "BE/legacy/README.md",
+      "lines": 5,
+      "sha256": "135b8ad8d9b57ad18d0d89b8386f6edf2ef52c6920e592e6e755c94279c175a6"
+    },
+    {
+      "path": "BE/legacy/fix_models.py",
+      "lines": 64,
+      "sha256": "7b2d1b429124143ffc26a702c9976c9d690331f7abdb7bf2911235f99f8a729f"
+    },
+    {
+      "path": "BE/legacy/models_backup.py",
+      "lines": 274,
+      "sha256": "216b6e8c0abd0baeac0ca9c5c99ece5d421b256e3c06a725285e067d6e09e334"
+    },
+    {
+      "path": "BE/menu_seed.json",
+      "lines": 244,
+      "sha256": "1bae946bdaa7c54579f26cbc143af6391efd0b294b9dfaaf4916ffbe95e77298"
+    },
+    {
+      "path": "BE/requirements-lock.txt",
+      "lines": 35,
+      "sha256": "de1f17e7b778f8d72bf4996442978fee4085f567411d2cf645422e2ee34404b1"
+    },
+    {
+      "path": "BE/requirements.txt",
+      "lines": 11,
+      "sha256": "75bd6cc661288a70d807f5f48f47ad6cd9b2b566907b4b99cf31e9394cd111d3"
+    },
+    {
+      "path": "BE/scripts/_bootstrap.py",
+      "lines": 6,
+      "sha256": "0cbbe4d61340ea06adc28033b169b16764eab2c3f756a6735ffbad8b31fb412c"
+    },
+    {
+      "path": "BE/scripts/compare_linucb.py",
+      "lines": 119,
+      "sha256": "fe9155b522b318bcc66b5c4a7f0a6f4444370f885b89f052791656908de85f03"
+    },
+    {
+      "path": "BE/scripts/create_admin.py",
+      "lines": 29,
+      "sha256": "1921e13d2257305a93311f7bcfcbfc98733b3cca9c8218d77e825970b9b0f587"
+    },
+    {
+      "path": "BE/scripts/evaluate_dataset.py",
+      "lines": 49,
+      "sha256": "f8ac323779a61ef8d0fbaff485c79b9708def8ce1799b1c731efee1293c52141"
+    },
+    {
+      "path": "BE/scripts/init_database.py",
+      "lines": 12,
+      "sha256": "26f228e68fbca9608f9ee55f8ca2bb9c3693dce95e3c34171628deb658b91053"
+    },
+    {
+      "path": "BE/scripts/learn_linucb.py",
+      "lines": 31,
+      "sha256": "1fa98a22538a7ea4ed092d8933c8f8c6e99793151820d5015e4b123ef137f028"
+    },
+    {
+      "path": "BE/scripts/migrate_linucb_learning.py",
+      "lines": 78,
+      "sha256": "af5b55536a0f1bce3834427a7d0eb501f5df0eb00cfb72953d070210d2444556"
+    },
+    {
+      "path": "BE/scripts/setup_demo_accounts.py",
+      "lines": 58,
+      "sha256": "43bca1cb2ce87650b6ad163d00295e81591a09d7a1190924ec355eb2791dac71"
+    },
+    {
+      "path": "BE/src/foodorder/__init__.py",
+      "lines": 1,
+      "sha256": "a5bd04c384ecc158cdde6645cbb85bc8312b64f69c0ade9851f059bb70cc5945"
+    },
+    {
+      "path": "BE/src/foodorder/api/__init__.py",
+      "lines": 1,
+      "sha256": "2ef9dfd287abe06ed9c5dfec18498cb8aa0031f6397da0fb4820a9b62ca33785"
+    },
+    {
+      "path": "BE/src/foodorder/api/main.py",
+      "lines": 636,
+      "sha256": "ce356f7543b42854d2ce1059d19f99da148dc52d7a5898a4a1158880587a2364"
+    },
+    {
+      "path": "BE/src/foodorder/config/__init__.py",
+      "lines": 1,
+      "sha256": "8865bd709d7599eb4f349ca08f6f4b37938da54a46a58aeafc28f6a689d4f92f"
+    },
+    {
+      "path": "BE/src/foodorder/config/catalog.py",
+      "lines": 21,
+      "sha256": "c0a2e2f109c06fd3a5fcf20ce9e9acd4b7acf09724e91595ed86620023a825f1"
+    },
+    {
+      "path": "BE/src/foodorder/core/__init__.py",
+      "lines": 1,
+      "sha256": "5da84b3524a6200039d346f87603c2f4aca14fe51e3e2d9b24910a847e34aac2"
+    },
+    {
+      "path": "BE/src/foodorder/core/database.py",
+      "lines": 38,
+      "sha256": "cfa85e987cda2ffe7c7a8588e1675a2daa03e66643d0a8e3d8b4a6b3ff9498ba"
+    },
+    {
+      "path": "BE/src/foodorder/models/__init__.py",
+      "lines": 27,
+      "sha256": "f9b2b704d5fce63302010ff9dbe13d8563b06cd883033ac01b2b0d3299fd2de7"
+    },
+    {
+      "path": "BE/src/foodorder/models/entities.py",
+      "lines": 292,
+      "sha256": "65cc3944de9929b0494cb75acf612c27e45bdc0eb22f6dfa537f305f69231cc7"
+    },
+    {
+      "path": "BE/src/foodorder/models/extended.py",
+      "lines": 89,
+      "sha256": "a1bfdef1b9c3b6e083b81ba8364080a60c67b63fd2c7d0956a0716d606faeebd"
+    },
+    {
+      "path": "BE/src/foodorder/models/linucb_learning_store.py",
+      "lines": 101,
+      "sha256": "ed07671cca0e374ecf933dd45cb0484bc3279e3eda4fef78c92ac7093c8d99ef"
+    },
+    {
+      "path": "BE/src/foodorder/schemas/__init__.py",
+      "lines": 1,
+      "sha256": "468e6d6aef1be9a69aa4e6c04cb8454bd9cf125f6af59bc4b63cc2972d273a87"
+    },
+    {
+      "path": "BE/src/foodorder/schemas/api.py",
+      "lines": 120,
+      "sha256": "0c3f6272e5a7924e0de1e01dccc129b11bc556c58619f4a798194eb554c11053"
+    },
+    {
+      "path": "BE/src/foodorder/services/__init__.py",
+      "lines": 1,
+      "sha256": "5ee368b8b403ddb926e38792d6c660d7a6ec88ea5bd628ded82a91e52931d2f1"
+    },
+    {
+      "path": "BE/src/foodorder/services/assistant_logic.py",
+      "lines": 189,
+      "sha256": "3528ebbab46bf249fcdf2e4b7304ef8cd5a8b0d01b9603869eee1cee5ddafcc2"
+    },
+    {
+      "path": "BE/src/foodorder/services/catalog_photos.py",
+      "lines": 37,
+      "sha256": "b7a56692ad77a99249dd259657f5afa78997c95e96eaa0369a46a341472899af"
+    },
+    {
+      "path": "BE/src/foodorder/services/chat.py",
+      "lines": 168,
+      "sha256": "33888360a1f7fc66cf2d5a9c5debc545b281bbd26c1da395bddaeac7c88dd2c8"
+    },
+    {
+      "path": "BE/src/foodorder/services/commerce.py",
+      "lines": 326,
+      "sha256": "90c4c6de6ca0eb68fb35ab0e0d1aea56724a93e189e5d7c9be16bc405efd0418"
+    },
+    {
+      "path": "BE/src/foodorder/services/conversation_knowledge.py",
+      "lines": 86,
+      "sha256": "144d4e7999a685052d765a5ab6ddf25e92b784ccf11d941ad16ab460088c8da2"
+    },
+    {
+      "path": "BE/src/foodorder/services/dataset_loader.py",
+      "lines": 97,
+      "sha256": "df6f48e41f9d0b416c76842c0a5728ea09b00890f08b2b145f5cb848eec1812b"
+    },
+    {
+      "path": "BE/src/foodorder/services/demo_ratings.py",
+      "lines": 35,
+      "sha256": "8cf56c2dd2b43fcd882a032522abfbb61fb16a26008a34c86574960ca8731b53"
+    },
+    {
+      "path": "BE/src/foodorder/services/linucb_core.py",
+      "lines": 263,
+      "sha256": "e7c0e5313015cfe6c7ff6de91e52ad6046a1f077b3014e47887b8aa1b1154cb5"
+    },
+    {
+      "path": "BE/src/foodorder/services/linucb_learning.py",
+      "lines": 616,
+      "sha256": "c76ba66883bc4caf1b514f42aef23b1c50ee3f76e26552b1c129325863676091"
+    },
+    {
+      "path": "BE/src/foodorder/services/recommendation_model.py",
+      "lines": 105,
+      "sha256": "c25623a21f482426a578c93f1bdc690715d47f3bb7abbccd8abceac21e9d9978"
+    },
+    {
+      "path": "BE/src/foodorder/utils/__init__.py",
+      "lines": 1,
+      "sha256": "d440b067320ec4d2abf10515ed28751867ebb6954ce534b302095952a3be1f3a"
+    },
+    {
+      "path": "BE/src/foodorder/utils/time.py",
+      "lines": 5,
+      "sha256": "3f1faeacb391f2b285a2b204b37b14414f8ae512445b44104cfb4275c9eeffe4"
+    },
+    {
+      "path": "BE/src/foodorder/validators/__init__.py",
+      "lines": 1,
+      "sha256": "27e21517bb840f86cc93e0046ac0f84c77e455dd6f2f34c4c4df28fd46c85c7c"
+    },
+    {
+      "path": "BE/src/foodorder/validators/contracts.py",
+      "lines": 129,
+      "sha256": "e7b5111873cb96ee9d49a31e6efe30998c1ccda72b3b47d3ac8afd8f0ae13ae5"
+    },
+    {
+      "path": "BE/tests/conftest.py",
+      "lines": 6,
+      "sha256": "0cbbe4d61340ea06adc28033b169b16764eab2c3f756a6735ffbad8b31fb412c"
+    },
+    {
+      "path": "BE/tests/test_backlog.py",
+      "lines": 1013,
+      "sha256": "699f0bdcc6796328cfe4c6515ab72186d04bd4def1611ba04bef2461c2cbaf3c"
+    },
+    {
+      "path": "BE/tests/test_linucb_core.py",
+      "lines": 99,
+      "sha256": "302d490c67527264b4fab1e7b2cb2a99dd33fcd43ea82d63cbf7e2ce3d65e55b"
+    },
+    {
+      "path": "BE/tests/test_linucb_learning.py",
+      "lines": 232,
+      "sha256": "89b9b6c641c3da229c71e3ddb18461292912800b9d9d4e3bead418add8e567ca"
+    },
+    {
+      "path": "BE/tests/test_qa_units.py",
+      "lines": 89,
+      "sha256": "14180a644398e82e4b1044ed02b165c902582e02696efa7ff9d1e42c52ea91cd"
+    },
+    {
+      "path": "CAI-DAT.cmd",
+      "lines": 26,
+      "sha256": "6f0561aa938fd6a0673b77c66a8c23211cc7a19197e3aa75910ec34b521b91f4"
+    },
+    {
+      "path": "CHAY-BACKEND.cmd",
+      "lines": 5,
+      "sha256": "d5fb7961d3d1991d42e552a2a4e38ae0ae6e428fd0c889708021e8b4defdec41"
+    },
+    {
+      "path": "CHAY-DU-AN.cmd",
+      "lines": 8,
+      "sha256": "451ea9f5260a61d3f5fdf1a27907fad2208d61340eccf260de6e7149bc40dfed"
+    },
+    {
+      "path": "CHAY-FRONTEND.cmd",
+      "lines": 5,
+      "sha256": "6774b4bec094bc10814476282f269418b4160998c32101f37bdfed5c55ccbb27"
+    },
+    {
+      "path": "FE/.vscode/tasks.json",
+      "lines": 18,
+      "sha256": "d6ea95f953d2f97f5014a160dd4f6f11c270fb7d71c31dcccf30ff66e167cb38"
+    },
+    {
+      "path": "FE/AGENTS.md",
+      "lines": 9,
+      "sha256": "63f2c50380ed6303237cce215ce27af1d620d094c215e28d1b1538a3c070e3bb"
+    },
+    {
+      "path": "FE/CLAUDE.md",
+      "lines": 1,
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    {
+      "path": "FE/components.json",
+      "lines": 21,
+      "sha256": "ba51d65a3543712ac6781c2693e4e4403158ce117d0d1d1c46ccda5eb74cd5af"
+    },
+    {
+      "path": "FE/next-env.d.ts",
+      "lines": 7,
+      "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+    },
+    {
+      "path": "FE/next.config.mjs",
+      "lines": 6,
+      "sha256": "d4d201624cf37e98b1eca7ae3a62268f03df8c61468d5279237d0c8653fff3fa"
+    },
+    {
+      "path": "FE/package.json",
+      "lines": 35,
+      "sha256": "e13bdd608f02d666a536598ae34ccebeb556b97e6f796e62d9f135214d77d0c8"
+    },
+    {
+      "path": "FE/playwright.config.ts",
+      "lines": 20,
+      "sha256": "e9bc313d81aa293b5eb6becfafe40fbdf7a682fd1bb8ae954a317b5e0da49da8"
+    },
+    {
+      "path": "FE/pnpm-workspace.yaml",
+      "lines": 5,
+      "sha256": "4a22f988a70a4c4ff26c2dd604f2c02eb97ee1775124f350a8188f037d1f8187"
+    },
+    {
+      "path": "FE/postcss.config.mjs",
+      "lines": 8,
+      "sha256": "54b5708e687b8c9ecc8dbeebf29801dbec1213f890c5e018d7ca9c1541a6f7e3"
+    },
+    {
+      "path": "FE/src/app/admin/page.tsx",
+      "lines": 4,
+      "sha256": "b564672953413a1f77964c622b005039a1c507fdbdb8c339e3487f4ddec4ed40"
+    },
+    {
+      "path": "FE/src/app/foodorder.css",
+      "lines": 1496,
+      "sha256": "701bfee16503e13cd1dda95399a936a3c76cc7af98081a0e1c9567485394e1b1"
+    },
+    {
+      "path": "FE/src/app/globals.css",
+      "lines": 69,
+      "sha256": "202f841b44463da0838c87571c33479078fbcdd42dea7d4233d8431d48ffe2c5"
+    },
+    {
+      "path": "FE/src/app/layout.tsx",
+      "lines": 34,
+      "sha256": "1dccc553844753ca8ba80dc8eca9a0780536d0900dbeb4e814e781b348d61f44"
+    },
+    {
+      "path": "FE/src/app/page.tsx",
+      "lines": 4,
+      "sha256": "70c7893683696a77c9c788a0f8d63b03a90913cbfda0c4f211596de9d22b842c"
+    },
+    {
+      "path": "FE/src/components/food/chat-widget.tsx",
+      "lines": 258,
+      "sha256": "de4734cba756e9dba3e35901df222ff07cea876a33196b2d2d00f6f85c577884"
+    },
+    {
+      "path": "FE/src/components/food/full-app.tsx",
+      "lines": 2371,
+      "sha256": "5cbdf9bd55036efb96d467ac912b733296da676073ac5232942910c74be46580"
+    },
+    {
+      "path": "FE/src/components/food/use-overlay.ts",
+      "lines": 19,
+      "sha256": "7c4d223bc7f050f9c57f4ee5d454c0ad02308531279eed9f132769d43a8d5ff0"
+    },
+    {
+      "path": "FE/src/components/ui/button.tsx",
+      "lines": 58,
+      "sha256": "4e679215c9c8480ea8b876cf74d77c1225da544adaf6acba43634a434275a69d"
+    },
+    {
+      "path": "FE/src/lib/api.ts",
+      "lines": 186,
+      "sha256": "9393199863fa1444799809ae15281db6614227d14658f64b5e07efcbddbb5e56"
+    },
+    {
+      "path": "FE/src/lib/menu-data.ts",
+      "lines": 44,
+      "sha256": "15392a574cad40f576c71b5a3f0a37fb9fde134e6bd86dcf5d483ff5488e14a4"
+    },
+    {
+      "path": "FE/src/lib/utils.ts",
+      "lines": 6,
+      "sha256": "e46429536f43f5910f5b2b0c50bb2769b510a4558bb4b5d20a3b0a9091dbf7c3"
+    },
+    {
+      "path": "FE/tests/e2e/foodorder.spec.ts",
+      "lines": 180,
+      "sha256": "c3ed04c5384be6e82bb4f965d814c1d821cd442a69322865814903500f9175d2"
+    },
+    {
+      "path": "FE/tsconfig.json",
+      "lines": 33,
+      "sha256": "dc523edf8158c25c54d8a08c795100ab8c91a2a9a8ca5343839111f42697514c"
+    },
+    {
+      "path": "README.md",
+      "lines": 161,
+      "sha256": "d353153ed341788aa9e28a3390152c1d72e81895b28e04b0e0fd591535d3760d"
+    },
+    {
+      "path": "TAO-ADMIN.cmd",
+      "lines": 5,
+      "sha256": "3d0c6673f9e2b1a9b4528fdc66d5ac35aa1c9f167f5a9bb21ac1d89a9b70bfcf"
+    },
+    {
+      "path": "TAO-TAI-KHOAN-THU.cmd",
+      "lines": 8,
+      "sha256": "d286126f66c34383af15694428afc37f1a982f69a7fc1c8ca4cf41d29b65c62d"
+    },
+    {
+      "path": "qa/serve_test_backend.py",
+      "lines": 29,
+      "sha256": "2ff7ec52aa536e282dd561278180404e23bdf51e337bac6de22424ef1baff48b"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "handler": "root",
+      "line": 113
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "handler": "health",
+      "line": 117
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "handler": "register",
+      "line": 122
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "handler": "login",
+      "line": 155
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/auth/login",
+      "handler": "login_admin",
+      "line": 159
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "handler": "logout",
+      "line": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "handler": "me",
+      "line": 169
+    },
+    {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "handler": "profile",
+      "line": 173
+    },
+    {
+      "method": "PUT",
+      "path": "/api/users/me/change-password",
+      "handler": "change_password",
+      "line": 179
+    },
+    {
+      "method": "GET",
+      "path": "/api/categories",
+      "handler": "categories",
+      "line": 188
+    },
+    {
+      "method": "GET",
+      "path": "/api/dishes",
+      "handler": "dishes",
+      "line": 192
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog/summary",
+      "handler": "catalog_summary",
+      "line": 215
+    },
+    {
+      "method": "GET",
+      "path": "/api/dishes/{dish_id}",
+      "handler": "detail",
+      "line": 223
+    },
+    {
+      "method": "POST",
+      "path": "/api/dishes/{dish_id}/views",
+      "handler": "view",
+      "line": 227
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/dishes",
+      "handler": "create_dish",
+      "line": 285
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/dishes/{dish_id}",
+      "handler": "edit_dish",
+      "line": 289
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/dishes/{dish_id}/availability",
+      "handler": "availability",
+      "line": 293
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/overview",
+      "handler": "admin_overview",
+      "line": 300
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "handler": "admin_users",
+      "line": 321
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/users/{user_id}",
+      "handler": "admin_update_user",
+      "line": 329
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/categories",
+      "handler": "admin_categories",
+      "line": 343
+    },
+    {
+      "method": "GET",
+      "path": "/api/cart",
+      "handler": "cart",
+      "line": 351
+    },
+    {
+      "method": "POST",
+      "path": "/api/cart/items",
+      "handler": "add_cart",
+      "line": 359
+    },
+    {
+      "method": "PUT",
+      "path": "/api/cart/items/{item_id}",
+      "handler": "quantity",
+      "line": 422
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/cart/items/{item_id}",
+      "handler": "remove_cart",
+      "line": 432
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders/preview",
+      "handler": "preview",
+      "line": 438
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "handler": "checkout",
+      "line": 445
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders",
+      "handler": "orders",
+      "line": 480
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders/{order_id}",
+      "handler": "own_order",
+      "line": 485
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "handler": "admin_orders",
+      "line": 492
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/orders/{order_id}/status",
+      "handler": "change_status",
+      "line": 497
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/orders/{order_id}",
+      "handler": "admin_order_detail",
+      "line": 559
+    },
+    {
+      "method": "GET",
+      "path": "/api/dishes/{dish_id}/reviews",
+      "handler": "reviews",
+      "line": 566
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dishes/{dish_id}/reviews",
+      "handler": "rate",
+      "line": 573
+    },
+    {
+      "method": "GET",
+      "path": "/api/recommendations",
+      "handler": "suggest",
+      "line": 612
+    },
+    {
+      "method": "GET",
+      "path": "/api/assistant/status",
+      "handler": "assistant_status",
+      "line": 628
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/chat",
+      "handler": "assistant_chat",
+      "line": 632
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "seed": 42,
+  "alpha": 0.25,
+  "regularization": 1.0,
+  "reward_policy": {
+    "version": "conservative-v1",
+    "view": 0.0,
+    "add_to_cart": 0.15,
+    "purchase": 0.6,
+    "rating_rewards": [
+      -0.5,
+      -0.25,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "view_window": 1800,
+    "cart_window": 86400,
+    "purchase_window": 604800,
+    "rating_window": 2592000
+  },
+  "features": {
+    "shared_v1": 57,
+    "personalized_v2": 91
+  },
+  "forgetting_factor": 0.9,
+  "max_observations": 64,
+  "train_rows": 366,
+  "holdout_rows": 108,
+  "users_evaluated": 29,
+  "validation": {
+    "dishes": 25,
+    "ratings_all": 474,
+    "train": 366,
+    "test": 108,
+    "source_users": 40,
+    "overlap": 0,
+    "invalid_rows": 0,
+    "errors": []
+  },
+  "users_with_train_after_test": 40,
+  "dataset_sha256": {
+    "dishes.csv": "0d12d3248014262bf1f0a87bfe7a5e3115b3d31db19be5e9c6be4a654b8350dd",
+    "ratings_all.csv": "3f21fa9939eee22a8ee8ca893d136c2f5289a9fb3d7d6155060b2d55a82978e2",
+    "ratings_train.csv": "348cb66a1ca9d22fc46c6abc3a8c9e108226cf66a68f1311e2a79b5791b9f74a",
+    "ratings_test.csv": "b0bca404497c63e98f49120920c804db8dd0222e3cd4c57f0a0cbb8af5eb4aa3",
+    "test_cases.csv": "39a8d54d35fe905ac50e063ad7ad082364a64229a90ebdb98875b6371760a219"
+  },
+  "metrics": {
+    "shared_v1": {
+      "full_unseen_catalog": {
+        "Random": {
+          "ndcg_at_5": 0.239615,
+          "recall_at_5": 0.390805,
+          "precision_at_5": 0.103448
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.222034,
+          "recall_at_5": 0.304598,
+          "precision_at_5": 0.103448
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.219355,
+          "recall_at_5": 0.321839,
+          "precision_at_5": 0.103448
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.219355,
+          "recall_at_5": 0.321839,
+          "precision_at_5": 0.103448
+        }
+      },
+      "judged_holdout_only": {
+        "Random": {
+          "ndcg_at_5": 0.825525,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.793402,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.80336,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.806129,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        }
+      }
+    },
+    "personalized_v2": {
+      "full_unseen_catalog": {
+        "Random": {
+          "ndcg_at_5": 0.239615,
+          "recall_at_5": 0.390805,
+          "precision_at_5": 0.103448
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.222034,
+          "recall_at_5": 0.304598,
+          "precision_at_5": 0.103448
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.216606,
+          "recall_at_5": 0.362069,
+          "precision_at_5": 0.103448
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.214066,
+          "recall_at_5": 0.327586,
+          "precision_at_5": 0.096552
+        }
+      },
+      "judged_holdout_only": {
+        "Random": {
+          "ndcg_at_5": 0.825525,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.793402,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.83251,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.827587,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        }
+      }
+    }
+  },
+  "protocol": "Same original split, rewards, causal train-context construction, candidates, popularity prior and seed. V1 pools A/b; V2 uses per-user A/b and recent-feedback weights. Greedy differs from LinUCB only by alpha=0.",
+  "limitations": [
+    "Original train/test split is not time-forward; evaluation is static offline ranking, not an unbiased online policy-value estimate.",
+    "Full catalog treats unobserved holdout labels as nonrelevant. Judged-only candidates are too few for meaningful Recall@5.",
+    "One seed, 29 positive-holdout users, no confidence interval; no statistical-superiority or production CTR claim.",
+    "No implicit-feedback labels or logging propensities. Ratings are converted by the actual online RewardPolicy.",
+    "V2 simulates a worker publication after each observed train rating; production learning cadence may differ.",
+    "Prior phase default per-user replay benchmark used another reward/context protocol; compare V1 and V2 within this file."
+  ]
+}

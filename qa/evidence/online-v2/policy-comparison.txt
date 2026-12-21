@@ -1,0 +1,99 @@
+{
+  "train_rows": 366,
+  "holdout_rows": 108,
+  "users_evaluated": 29,
+  "metrics": {
+    "shared_v1": {
+      "full_unseen_catalog": {
+        "Random": {
+          "ndcg_at_5": 0.239615,
+          "recall_at_5": 0.390805,
+          "precision_at_5": 0.103448
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.222034,
+          "recall_at_5": 0.304598,
+          "precision_at_5": 0.103448
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.219355,
+          "recall_at_5": 0.321839,
+          "precision_at_5": 0.103448
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.219355,
+          "recall_at_5": 0.321839,
+          "precision_at_5": 0.103448
+        }
+      },
+      "judged_holdout_only": {
+        "Random": {
+          "ndcg_at_5": 0.825525,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.793402,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.80336,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.806129,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        }
+      }
+    },
+    "personalized_v2": {
+      "full_unseen_catalog": {
+        "Random": {
+          "ndcg_at_5": 0.239615,
+          "recall_at_5": 0.390805,
+          "precision_at_5": 0.103448
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.222034,
+          "recall_at_5": 0.304598,
+          "precision_at_5": 0.103448
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.216606,
+          "recall_at_5": 0.362069,
+          "precision_at_5": 0.103448
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.214066,
+          "recall_at_5": 0.327586,
+          "precision_at_5": 0.096552
+        }
+      },
+      "judged_holdout_only": {
+        "Random": {
+          "ndcg_at_5": 0.825525,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Popularity": {
+          "ndcg_at_5": 0.793402,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "Greedy": {
+          "ndcg_at_5": 0.83251,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        },
+        "LinUCB": {
+          "ndcg_at_5": 0.827587,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.517241
+        }
+      }
+    }
+  }
+}

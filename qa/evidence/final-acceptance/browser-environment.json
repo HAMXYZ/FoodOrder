@@ -1,0 +1,21 @@
+{
+  "method": "Unpack official Ubuntu packages in user cache; no sudo/system install",
+  "library_path": "/home/giang/.cache/foodorder-qa/browser-deps/root/usr/lib/x86_64-linux-gnu",
+  "packages": [
+    {
+      "package": "libasound2t64_1.2.15.3-1ubuntu1_amd64.deb",
+      "sha256": "bf19fe95f14e25c770fcdbe5e70e7d44bb4a9b1bedf58f239e86d4c677b7d10a"
+    },
+    {
+      "package": "libnspr4_2%3a4.38.2-1ubuntu1_amd64.deb",
+      "sha256": "2f28284b35765aaccad1785ab017425e1ca378c395256331f9c662d04335d43f"
+    },
+    {
+      "package": "libnss3_2%3a3.120-1ubuntu2.2_amd64.deb",
+      "sha256": "7c5843f5e49c10c267893ae7f13af6032ed1b96e7c1ae586a5f44435f804dd85"
+    }
+  ],
+  "missing_libraries_after": [],
+  "initial_blocker": "libnspr4.so/libnss3.so/libnssutil3.so/libasound.so.2 missing",
+  "apt_note": "Cached libasound2t64 update URL returned404; downloaded available version1.2.15.3-1ubuntu1 from base repository"
+}

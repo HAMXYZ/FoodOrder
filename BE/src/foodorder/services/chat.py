@@ -66,17 +66,19 @@ async def provider_reply(message, history, menu, personal):
         if response.status_code != 200:
             raise HTTPException(503,"Dịch vụ AI chưa sẵn sàng. Bạn vẫn có thể chọn món trên thực đơn.")
         data=response.json()
+        if not isinstance(data, dict):
+            raise ValueError("Invalid provider envelope")
         if provider == "openai":
             output="".join(c.get("text","") for o in data.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text")
         else:
             output="".join(p.get("text","") for c in data.get("candidates",[])[:1] for p in c.get("content",{}).get("parts",[]) if not p.get("thought"))
         parsed=json.loads(output)
-        if not isinstance(parsed.get("reply"),str) or not parsed["reply"].strip() or not isinstance(parsed.get("dish_ids"),list):
+        if not isinstance(parsed, dict) or not isinstance(parsed.get("reply"),str) or not parsed["reply"].strip() or not isinstance(parsed.get("dish_ids"),list):
             raise ValueError("Invalid model response")
         return parsed
     except HTTPException:
         raise
-    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         raise HTTPException(503,"Chưa nhận được trả lời hợp lệ từ AI. Vui lòng thử lại.")
 
 async def own_orders_reply(db,user_id,query):
@@ -158,7 +160,7 @@ async def chat(db, user_id, data):
             reply="Chưa có món còn bán khớp các điều kiện đã biết. Dữ liệu CSV chưa xác nhận độ cay, món chay và calo nên mình không suy đoán các thuộc tính này. Bạn có thể tăng ngân sách hoặc nhắn ‘bỏ lọc’ để chọn lại."
         else:
             reply="Mình gợi ý: "+"; ".join(d["name"]+" — "+money(d["base_price"]) for d in items)+". "
-            if filters.get("sort")=="rating":reply+="Thứ tự theo điểm và lượt đánh giá mẫu; đánh giá thật sau mua hàng được lưu riêng. "
+            if filters.get("sort")=="rating":reply+="Thứ tự theo đánh giá mua hàng và điểm tham khảo trong tập học, nếu có. "
             elif personal:reply+="Thứ tự kết hợp tương tác của riêng bạn. "
             else:reply+="Gợi ý ban đầu dựa trên mức phổ biến trong tập học. "
             if filters.get("excluded_ingredients"):reply+="Bộ lọc chỉ kiểm tra nguyên liệu chính đã biết, không bảo đảm loại trừ toàn bộ thành phần hoặc dị ứng. "

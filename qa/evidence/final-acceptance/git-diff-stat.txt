@@ -1,0 +1,21 @@
+ BE/.env.example                              |   2 +-
+ BE/requirements-lock.txt                     |  10 +-
+ BE/requirements.txt                          |   1 -
+ BE/scripts/migrate_linucb_learning.py        |   4 +-
+ BE/src/foodorder/api/main.py                 |  17 +-
+ BE/src/foodorder/core/database.py            |   5 +-
+ BE/src/foodorder/services/assistant_logic.py |   4 +-
+ BE/src/foodorder/services/chat.py            |   8 +-
+ BE/src/foodorder/services/commerce.py        |  55 ++-
+ BE/src/foodorder/services/demo_ratings.py    |   2 +-
+ BE/src/foodorder/services/linucb_core.py     |   9 +-
+ BE/src/foodorder/services/linucb_learning.py | 348 +++++++++-------
+ BE/src/foodorder/validators/contracts.py     |  19 +-
+ BE/tests/test_backlog.py                     | 276 ++++++++++++-
+ FE/package-lock.json                         | 593 ++++++++++++++++++---------
+ FE/package.json                              |   7 +-
+ FE/src/app/foodorder.css                     |   1 +
+ FE/src/components/food/full-app.tsx          |  51 ++-
+ FE/src/lib/api.ts                            |  24 +-
+ README.md                                    | 246 ++++++-----
+ 20 files changed, 1167 insertions(+), 515 deletions(-)

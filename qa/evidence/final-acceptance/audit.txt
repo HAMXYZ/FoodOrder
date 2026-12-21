@@ -1,0 +1,19 @@
+{
+  "branch": "fix/full-project-qa-20261220",
+  "baseline_files": 354,
+  "authorized_existing_changes": [
+    "QA_REPORT.md",
+    "README.md"
+  ],
+  "earlier_evidence_files_unchanged": 153,
+  "independent_ci_rows_verified": 1050,
+  "backend": {
+    "total": 151,
+    "failures": [],
+    "skipped": []
+  },
+  "forbidden_publication_paths": [],
+  "sensitive_pattern_findings": [],
+  "missing_ignore_rules": [],
+  "broken_document_links": []
+}

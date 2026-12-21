@@ -59,6 +59,8 @@ async def migrate() -> None:
         required=True,
         help="Must exactly match the configured database name/path",
     )
+    parser.add_argument("--schema-version", type=int, choices=[1, 2], default=2,
+                        help="Initial bundle version; existing state is never upgraded implicitly")
     args = parser.parse_args()
     if args.confirm_database != database_name:
         raise RuntimeError(
@@ -70,7 +72,7 @@ async def migrate() -> None:
             bind=connection, join_transaction_mode="create_savepoint"
         ) as db:
             async with db.begin():
-                await provision_state(db, RewardPolicy())
+                await provision_state(db, RewardPolicy(), version=args.schema_version)
     print("LinUCB learning tables provisioned additively.")
 
 

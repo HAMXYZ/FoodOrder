@@ -1,0 +1,17 @@
+{
+  "matplotlib": "3.11.2",
+  "files": {
+    "figures/capacity-and-data.png": "a280c6ea5a19825855bfc4c86c172421e02b4a8d44968c367869a5701ce45b33",
+    "figures/capacity-and-data.svg": "1cdf4beeb5d9a0ff36e5a7412c7a129f0dcb8827e0fa2f4b40b7cc427d378b2a",
+    "figures/core-latency.png": "8815605ea6ebaaad1a5d3041f9fefd63f358494c5d78985e5f6189eb34d7ea8c",
+    "figures/core-latency.svg": "4193c580a308987ec34e55a99abafe5ebed0502a4245520b42982867fc11be2e",
+    "figures/reward-and-label-coverage.png": "293c3e57a868da1d096117a49523d7f0a9d900ef4a2924abd420b5c58c072684",
+    "figures/reward-and-label-coverage.svg": "c7afd29e509d5438096acc37aaab1374e706f59249b33b939eb5806ee213cc8b",
+    "figures/test-ndcg.png": "2490dd9db863d5ad3c37ecc2a6259073808fe590c7f7bac38bb1392a55e3c431",
+    "figures/test-ndcg.svg": "f2f71d6e8c49192c00e657c4e22f745115635b4bab88528d476516ee4b6173e2",
+    "figures/validation-alpha-lambda.png": "98af8182ce751fb1b56a440f2d926d35a4f70c96fef1b4c79837ae3cdb0346b1",
+    "figures/validation-alpha-lambda.svg": "c5047e288f97a6f5e34264bacd3e72043db53a33eb5340d0e0f819124baf4f2f",
+    "figures/validation-learning-curve.png": "cc4242b64b725354e712546b3b571c57b84c015022d70a6baf41e0ec743ce716",
+    "figures/validation-learning-curve.svg": "7fe55b5c9282760f71a86b8e65779cfa43a5f6c1e00780f6d43b6db2d7cfc93a"
+  }
+}

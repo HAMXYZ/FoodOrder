@@ -1,0 +1,28 @@
+{
+  "checked_date_local": "2026-12-21",
+  "actual_dashboard_access": false,
+  "render_plugin_installed": false,
+  "plugin_already_suggested_utc": "2026-12-20T15:29:31.617693Z",
+  "resuggestion_performed": false,
+  "repository_render_yaml_present": false,
+  "configuration_applied": false,
+  "production_http_requests": 0,
+  "prior_429_evidence_reused": "qa/evidence/production-readonly.txt",
+  "local_smoke": "qa/evidence/final-acceptance/render-config-local-smoke.json",
+  "unverified": [
+    "deployed SHA/branch",
+    "actual environment values",
+    "compute plan and quota",
+    "persistent mount and backup",
+    "production learner scheduling",
+    "account-specific cause of429"
+  ],
+  "official_sources": [
+    "https://render.com/docs/deploy-fastapi",
+    "https://render.com/docs/deploy-nextjs-app",
+    "https://render.com/docs/monorepo-support",
+    "https://render.com/docs/disks",
+    "https://render.com/docs/free",
+    "https://render.com/docs/health-checks"
+  ]
+}

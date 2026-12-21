@@ -1,0 +1,17 @@
+{
+  "matplotlib": "3.11.2",
+  "files": {
+    "figures/adaptation.png": "e707ad34cfb6f0dc8a1ba4ce2019c481d75626813861463a6e19bb4ea8f1e4c4",
+    "figures/adaptation.svg": "c5d5c35d96494e27b669101c4282279a8b1ef80e81afa2e476e20ea035e38e12",
+    "figures/average-reward.png": "fbbfcf79c00cb8ffbf9a0a0432ab6c74ba750e0b4d26e275d94b113e3eea8d7c",
+    "figures/average-reward.svg": "7c1c2bbf896addd1cd39d97930fd996258417bc382b75ecb19f765c78a393144",
+    "figures/cold-start.png": "97587d80486100b9e008086c0d3e6008100c7f38b2e1dc560582e662600eb1fe",
+    "figures/cold-start.svg": "3c1e1a3c8966c86f5c4ad0ca3afb11e92378394c270dac01b162e7e88d23f821",
+    "figures/cumulative-regret.png": "3cbfd93a609fa71680316c12208f6cb3700a7d783c80d9a98a6561a24e3149dc",
+    "figures/cumulative-regret.svg": "3feed9bee8f01b0f648674ebd047ab24d248617982cc0759bcf498e4c04d80c5",
+    "figures/cumulative-reward.png": "71200f957330175ad032f0d34e0107d9a96a1b946525964d6fb884dbc953aa55",
+    "figures/cumulative-reward.svg": "dcb4bc8beb14c05caa7e9b78d712c9081c7ed2bb4b5f30090cd33cc9c7228b90",
+    "figures/processing-time.png": "411ae26b23baeabca10563c4ab6ce817d31852cfb9df103f0498b9932c68d615",
+    "figures/processing-time.svg": "09df8fa3b20fdc4f70e96616ce3d3823e5f3d2eff83d5f1b431ff614736000f6"
+  }
+}

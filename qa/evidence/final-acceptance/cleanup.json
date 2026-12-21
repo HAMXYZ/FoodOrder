@@ -1,0 +1,31 @@
+{
+  "removed_regenerable_cache_directories": [
+    "BE/src/foodorder/services/__pycache__",
+    "BE/src/foodorder/config/__pycache__",
+    "BE/src/foodorder/utils/__pycache__",
+    "BE/src/foodorder/core/__pycache__",
+    "BE/src/foodorder/api/__pycache__",
+    "BE/src/foodorder/validators/__pycache__",
+    "BE/src/foodorder/models/__pycache__",
+    "BE/src/foodorder/schemas/__pycache__",
+    "BE/src/foodorder/__pycache__",
+    "BE/scripts/__pycache__",
+    "BE/tests/__pycache__",
+    "BE/experiments/__pycache__",
+    "qa/evidence/bandit-simulation/__pycache__",
+    "qa/__pycache__",
+    ".pytest_cache"
+  ],
+  "quarantined": [
+    {
+      "from": "FE/test-results",
+      "to": "/home/giang/.cache/foodorder-qa/cleanup-20261221T041534Z/previous-test-results",
+      "reason": "ignored generated metadata; preserved outside source"
+    }
+  ],
+  "active_temporary_playwright_configs": [],
+  "databases_and_backups_deleted": false,
+  "earlier_evidence_deleted": false,
+  "ignored_build_and_virtualenv_retained": true,
+  "browser_libraries_outside_source": true
+}

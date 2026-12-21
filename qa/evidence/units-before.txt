@@ -1,0 +1,27 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+________________ test_rating_edit_outside_window_is_not_learned ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ca1871bcd60>
+
+    def test_rating_edit_outside_window_is_not_learned(monkeypatch):
+        now = utcnow()
+        interaction = SimpleNamespace(kind='rating', user_id=uuid.uuid4(), dish_id=uuid.uuid4())
+        review = SimpleNamespace(updated_at=now, stars=5)
+        async def verified(*_):
+            return review
+        class DB:
+            async def get(self, *_):
+                return interaction
+        monkeypatch.setattr(learning, '_verified_rating', verified)
+        binding = dict(source_id=str(uuid.uuid4()), kind='rating')
+        decision = dict(user_id=interaction.user_id, dish_id=interaction.dish_id,
+                        created_at=now - timedelta(days=31))
+        reward, _, status = asyncio.run(learning._current_reward(DB(), binding, decision, learning.RewardPolicy()))
+>       assert reward is None and status == 'expired'
+E       assert ((3, 1.0) is None)
+
+BE/tests/test_qa_units.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED BE/tests/test_qa_units.py::test_rating_edit_outside_window_is_not_learned
+1 failed, 2 passed in 0.49s

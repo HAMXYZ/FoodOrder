@@ -1,0 +1,11 @@
+{
+  "qa/check_sqlite_release.py": "ff14ccff29d7d24a1e3fa405a9674ded223de2bf874e492ec5ce5547c79d91da",
+  "qa/tests/test_sqlite_release.py": "e076c07faa9c4e54d1c7b0f4118a466b0c60e488b49740867c37a457406f5a25",
+  "docs/RENDER_RELEASE_PLAN.md": "1506972d6944e1f3a06632dc118f6c6515e2ea6290e29db77e6da286f20e09af",
+  "qa/evidence/release-readiness/STATUS.json": "523ada9b66e6586375e5b1f98f26dfec3f3981e743d729aa68ecb9a274e8556d",
+  "qa/evidence/release-readiness/before-inventory.json": "11eb3f24445f7bbbd04af3f7fc1e544d9c4b32b8de1bbc8e397099ea74bb746b",
+  "qa/evidence/release-readiness/preflight-junit.xml": "d1c3aecc8155004363aba6168820e813dc833cd936c4015ea2edb7d5b1bd570a",
+  "qa/evidence/release-readiness/preflight-tests.txt": "64bddb2abe017c4cba447f022c69ecd745b06c7ecf04b67b652b3e9ce3dd4b61",
+  "qa/evidence/release-readiness/public-frontend-once.json": "c76630a712e2e1bc651407eb8609269f997c8becd9e43244c5cc77538e06df0f",
+  "qa/evidence/release-readiness/published-source.json": "5a6ea07639800e0aa85829ca2f9ab10823429f7a59604c741fa6c245bddda575"
+}

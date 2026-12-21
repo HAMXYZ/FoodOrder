@@ -1,0 +1,34 @@
+{
+  "completed_utc": "2026-12-21T04:16:55.765009+00:00",
+  "branch": "fix/full-project-qa-20261220",
+  "head": "a8e3f3505c5d89461396eacdef2c00afb7b16e3a",
+  "local_acceptance": "passed within documented scope",
+  "production_acceptance": "not approved; operational gates open",
+  "backend_tests_passed": 151,
+  "e2e_existing_passed": 6,
+  "e2e_online_passed": 2,
+  "frontend_unit_suite": "not present",
+  "frontend_typecheck_exit_code": 0,
+  "frontend_build_exit_code": 0,
+  "backend_compile_exit_code": 0,
+  "earlier_evidence_files_unchanged": 153,
+  "existing_files_changed": [
+    "QA_REPORT.md",
+    "README.md"
+  ],
+  "product_and_algorithm_sources_changed": false,
+  "tuning_or_simulation_rerun": false,
+  "initial_browser_environment_failure_retained": true,
+  "npm_audit_vulnerabilities": 0,
+  "production_http_requests": 0,
+  "commit_push_deploy_migration_performed": false,
+  "remaining_gates": [
+    "actual Render settings/logs/429 cause",
+    "persistent DB and real backup restore",
+    "production learner scheduling",
+    "staging smoke/security/load checks",
+    "real-data recommendation quality"
+  ],
+  "report": "QA_REPORT.md section15",
+  "checklist": "docs/DEPLOYMENT_CHECKLIST.md"
+}

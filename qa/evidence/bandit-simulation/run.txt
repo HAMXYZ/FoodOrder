@@ -1,0 +1,36 @@
+Completed 5/150 scenario/seed runs; 3.5s
+Completed 10/150 scenario/seed runs; 5.4s
+Completed 15/150 scenario/seed runs; 7.8s
+Completed 20/150 scenario/seed runs; 9.6s
+Completed 25/150 scenario/seed runs; 13.5s
+Completed 30/150 scenario/seed runs; 15.2s
+Completed 35/150 scenario/seed runs; 17.0s
+Completed 40/150 scenario/seed runs; 18.9s
+Completed 45/150 scenario/seed runs; 22.2s
+Completed 50/150 scenario/seed runs; 24.0s
+Completed 55/150 scenario/seed runs; 25.8s
+Completed 60/150 scenario/seed runs; 27.6s
+Completed 65/150 scenario/seed runs; 30.9s
+Completed 70/150 scenario/seed runs; 32.7s
+Completed 75/150 scenario/seed runs; 34.7s
+Completed 80/150 scenario/seed runs; 36.5s
+Completed 85/150 scenario/seed runs; 39.6s
+Completed 90/150 scenario/seed runs; 41.5s
+Completed 95/150 scenario/seed runs; 43.3s
+Completed 100/150 scenario/seed runs; 45.3s
+Completed 105/150 scenario/seed runs; 48.6s
+Completed 110/150 scenario/seed runs; 50.5s
+Completed 115/150 scenario/seed runs; 52.4s
+Completed 120/150 scenario/seed runs; 54.4s
+Completed 125/150 scenario/seed runs; 57.4s
+Completed 130/150 scenario/seed runs; 59.4s
+Completed 135/150 scenario/seed runs; 61.3s
+Completed 140/150 scenario/seed runs; 63.2s
+Completed 145/150 scenario/seed runs; 66.2s
+Completed 150/150 scenario/seed runs; 67.8s
+{
+  "status": "complete",
+  "seconds": 69.26,
+  "scenario_seeds": 150,
+  "policy_episodes": 1050
+}

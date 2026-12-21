@@ -73,3 +73,6 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
+
+# Transient Playwright runner state inside retained QA evidence
+qa/evidence/**/.last-run.json

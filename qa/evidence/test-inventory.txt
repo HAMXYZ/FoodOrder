@@ -1,0 +1,137 @@
+BE/tests/test_backlog.py::test_US1_1_registration
+BE/tests/test_backlog.py::test_US1_2_login
+BE/tests/test_backlog.py::test_US1_3_logout_revokes_old_session
+BE/tests/test_backlog.py::test_US2_1_catalogue_has_sold_out
+BE/tests/test_backlog.py::test_US2_2_exact_detail_and_unavailable
+BE/tests/test_backlog.py::test_US2_3_search_name_only
+BE/tests/test_backlog.py::test_US3_1_persistent_cart_and_server_prices
+BE/tests/test_backlog.py::test_US3_2_positive_integer_quantity_and_owner
+BE/tests/test_backlog.py::test_US3_3_remove_cart_item
+BE/tests/test_backlog.py::test_US3_4_recipient_validation
+BE/tests/test_backlog.py::test_US3_5_atomic_checkout_and_idempotency
+BE/tests/test_backlog.py::test_US4_1_status_and_ownership
+BE/tests/test_backlog.py::test_US4_2_history_isolation
+BE/tests/test_backlog.py::test_US5_1_reviews_only_owned_completed_purchase
+BE/tests/test_backlog.py::test_US5_2_review_average_and_isolation
+BE/tests/test_backlog.py::test_US6_1_admin_create_and_zero_price
+BE/tests/test_backlog.py::test_US6_2_atomic_edit
+BE/tests/test_backlog.py::test_US6_3_availability_rechecked_at_checkout
+BE/tests/test_backlog.py::test_US7_1_admin_orders_and_details
+BE/tests/test_backlog.py::test_US7_2_confirm_pending_only
+BE/tests/test_backlog.py::test_US7_3_reject_with_reason
+BE/tests/test_backlog.py::test_US7_4_complete_only_preparing
+BE/tests/test_backlog.py::test_US8_1_view_record_and_dedup
+BE/tests/test_backlog.py::test_US8_2_cart_event_valid_only
+BE/tests/test_backlog.py::test_US8_3_purchase_completed_only_no_duplicates
+BE/tests/test_backlog.py::test_US8_4_rating_feedback_updates_not_duplicates
+BE/tests/test_backlog.py::test_US9_1_personalized_recommendation_cards
+BE/tests/test_backlog.py::test_US9_2_scores_sorted_and_user_isolation
+BE/tests/test_backlog.py::test_US9_3_cold_start_and_transition
+BE/tests/test_backlog.py::test_US9_4_no_unavailable_recommendations
+BE/tests/test_backlog.py::test_US9_5_fresh_interactions_update_ranking
+BE/tests/test_backlog.py::test_US9_5_online_decisions_bind_verified_view_and_cart_feedback
+BE/tests/test_backlog.py::test_checkout_price_changes_require_confirmation
+BE/tests/test_backlog.py::test_parallel_checkout_cannot_spend_same_cart_twice
+BE/tests/test_backlog.py::test_profile_password_revokes_all_sessions
+BE/tests/test_backlog.py::test_cors_preflight
+BE/tests/test_backlog.py::test_data_survives_application_restart
+BE/tests/test_backlog.py::test_empty_catalogue_is_valid_response
+BE/tests/test_backlog.py::test_expired_session_rejected
+BE/tests/test_backlog.py::test_decimal_price_confirmation
+BE/tests/test_backlog.py::test_chat_local_mode_is_explicit_no_api_key
+BE/tests/test_backlog.py::test_chat_follow_up_keeps_budget_and_handles_no_results
+BE/tests/test_backlog.py::test_chat_never_places_orders_or_makes_allergy_claims
+BE/tests/test_backlog.py::test_chat_uses_only_current_users_preferences
+BE/tests/test_backlog.py::test_chat_discards_unknown_model_ids_and_rechecks_availability
+BE/tests/test_backlog.py::test_chat_provider_protocol_with_mock_http[openai]
+BE/tests/test_backlog.py::test_chat_provider_protocol_with_mock_http[gemini]
+BE/tests/test_backlog.py::test_chat_provider_failure_does_not_fake_success
+BE/tests/test_backlog.py::test_csv_validation_split_and_provenance
+BE/tests/test_backlog.py::test_csv_all_25_items_exact_prices_unknown_facts
+BE/tests/test_backlog.py::test_csv_filters_and_sort
+BE/tests/test_backlog.py::test_csv_standard_portion_and_checkout
+BE/tests/test_backlog.py::test_csv_import_idempotent_preserves_edits
+BE/tests/test_backlog.py::test_chat_catalog_questions[Ph\u1edf g\xe0 gi\xe1 bao nhi\xeau?-40.000\u0111]
+BE/tests/test_backlog.py::test_chat_catalog_questions[Ph\u1edf b\xf2 l\xe0m t\u1eeb g\xec?-B\xf2]
+BE/tests/test_backlog.py::test_chat_catalog_questions[So s\xe1nh ph\u1edf b\xf2 v\u1edbi ph\u1edf g\xe0-40.000\u0111]
+BE/tests/test_backlog.py::test_chat_catalog_questions[Pizza ph\xf4 mai c\xf3 cay kh\xf4ng?-ch\u01b0a \u0111\u01b0\u1ee3c x\xe1c nh\u1eadn]
+BE/tests/test_backlog.py::test_chat_catalog_questions[Salad \u1ee9c g\xe0 bao nhi\xeau calo?-ch\u01b0a c\xf3 d\u1eef li\u1ec7u]
+BE/tests/test_backlog.py::test_chat_catalog_questions[Th\u1ef1c \u0111\u01a1n c\xf3 bao nhi\xeau m\xf3n?-25 m\xf3n t\u1eeb d\u1eef li\u1ec7u]
+BE/tests/test_backlog.py::test_chat_catalog_questions[C\xe1ch \u0111\u1eb7t h\xe0ng?-COD]
+BE/tests/test_backlog.py::test_chat_catalog_questions[C\xf3 m\xe3 gi\u1ea3m gi\xe1 kh\xf4ng?-ch\u01b0a c\xf3 m\xe3]
+BE/tests/test_backlog.py::test_chat_catalog_questions[C\xe1ch \u0111\xe1nh gi\xe1 m\xf3n \u0103n?-1 \u0111\u1ebfn 5]
+BE/tests/test_backlog.py::test_chat_catalog_questions[B\u1ea1n l\xe0m \u0111\u01b0\u1ee3c g\xec?-ch\u01b0a b\u1eadt m\xf4 h\xecnh]
+BE/tests/test_backlog.py::test_chat_catalog_questions[Ph\xed ship bao nhi\xeau?-0\u0111]
+BE/tests/test_backlog.py::test_chat_catalog_questions[\u0110\u01a1n c\u1ee7a t\xf4i \u0111ang \u1edf \u0111\xe2u?-\u0111\u0103ng nh\u1eadp]
+BE/tests/test_backlog.py::test_chat_combo_budget_range_and_ingredient
+BE/tests/test_backlog.py::test_chat_orders_only_belong_to_current_user
+BE/tests/test_backlog.py::test_csv_validator_rejects_invalid_input_before_import
+BE/tests/test_backlog.py::test_training_reactions_low_high_and_content_similarity
+BE/tests/test_backlog.py::test_training_statistics_never_reads_holdout
+BE/tests/test_backlog.py::test_all_valid_stars_update_single_purchase_review
+BE/tests/test_backlog.py::test_new_dish_without_source_ratings_uses_cold_start_fallback
+BE/tests/test_backlog.py::test_chat_follow_up_dish_reference_and_price_comparison
+BE/tests/test_backlog.py::test_all_csv_dishes_have_local_food_photos
+BE/tests/test_backlog.py::test_photo_upgrade_preserves_admin_images_and_prices
+BE/tests/test_backlog.py::test_admin_login_rejects_customer_without_issuing_session
+BE/tests/test_backlog.py::test_admin_portal_login_and_customer_edit_permissions
+BE/tests/test_backlog.py::test_admin_can_shop_and_review_only_own_completed_orders
+BE/tests/test_backlog.py::test_food_photographs_are_unique_across_available_menu
+BE/tests/test_backlog.py::test_sample_ratings_are_aggregates_and_do_not_create_fake_reviews
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Ch\xe0o shop \u01a1i-Ch\xe0o b\u1ea1n]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[C\u1ea3m \u01a1n b\u1ea1n nhi\u1ec1u nh\xe9-R\u1ea5t vui]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[T\u1ea1m bi\u1ec7t b\u1ea1n nh\xe9-T\u1ea1m bi\u1ec7t]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[B\u1ea1n c\xf3 ph\u1ea3i ng\u01b0\u1eddi th\u1eadt kh\xf4ng?-tr\u1ee3 l\xfd t\u1ef1 \u0111\u1ed9ng]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[M\xecnh ch\u01b0a hi\u1ec3u-hi\u1ec3u ch\u01b0a \u0111\xfang]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[M\xecnh \u0111ang \u0111\xf3i b\u1ee5ng-ng\xe2n s\xe1ch]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Gi\u1edbi thi\u1ec7u ph\u1edf b\xf2 t\xe1i n\u1ea1m-h\u1ea7m x\u01b0\u01a1ng 12 ti\u1ebfng]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Ph\u1edf g\xe0 g\u1ed3m nh\u1eefng g\xec?-Nguy\xean li\u1ec7u ch\xednh]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Ph\u1edf g\xe0 c\xf2n kh\xf4ng?-c\xf2n b\xe1n]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Ph\u1edf g\xe0 c\xf3 size l\u1edbn kh\xf4ng?-ph\u1ea7n ti\xeau chu\u1ea9n]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Tr\xe0 s\u1eefa tr\xe2n ch\xe2u \u0111\u01b0\u1eddng \u0111en c\xf3 topping g\xec?-Tr\xe2n ch\xe2u \u0111en]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[2 ph\u1ea7n ph\u1edf g\xe0 bao nhi\xeau ti\u1ec1n?-80.000\u0111]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[Ph\u1edf b\xf2 t\xe1i n\u1ea1m b\u1ecf h\xe0nh \u0111\u01b0\u1ee3c kh\xf4ng?-y\xeau c\u1ea7u g\u1eedi b\u1ebfp]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[L\u1ea9u g\xe0 l\xe1 \xe9 \u0111\u1ee7 \u0103n m\u1ea5y ng\u01b0\u1eddi?-ch\u01b0a x\xe1c nh\u1eadn kh\u1ed1i l\u01b0\u1ee3ng]
+BE/tests/test_backlog.py::test_expanded_conversation_and_dish_questions[H\xe3y gi\u1ea3i ph\u01b0\u01a1ng tr\xecnh x b\xecnh ph\u01b0\u01a1ng b\u1eb1ng 4-ch\u01b0a hi\u1ec3u r\xf5]
+BE/tests/test_backlog.py::test_conversation_followup_and_ambiguous_dish
+BE/tests/test_backlog.py::test_chat_knowledge_follows_admin_edits_and_covers_entire_menu
+BE/tests/test_backlog.py::test_admin_overview_accounts_categories_and_customer_access
+BE/tests/test_backlog.py::test_QA_cart_retry_is_idempotent
+BE/tests/test_backlog.py::test_QA_cart_retry_after_checkout_cannot_recreate_items
+BE/tests/test_backlog.py::test_QA_cod_completion_confirms_payment
+BE/tests/test_backlog.py::test_QA_catalog_change_changes_recommendation_revision
+BE/tests/test_backlog.py::test_QA_online_cod_purchase_and_rating_reach_learner
+BE/tests/test_backlog.py::test_QA_login_preserves_password_spaces
+BE/tests/test_backlog.py::test_QA_payment_requires_explicit_admin_confirmation
+BE/tests/test_backlog.py::test_QA_sample_ratings_disabled_by_default
+BE/tests/test_backlog.py::test_QA_opposite_preferences_produce_different_rankings
+BE/tests/test_backlog.py::test_QA_admin_option_changes_leave_cart_recoverable
+BE/tests/test_backlog.py::test_QA_shared_online_distinguishes_opposite_preferences
+BE/tests/test_linucb_core.py::test_shared_linucb_scores_and_updates_without_matrix_inverse
+BE/tests/test_linucb_core.py::test_linucb_rejects_mismatched_and_non_finite_contexts
+BE/tests/test_linucb_core.py::test_invalid_update_does_not_change_model_revision
+BE/tests/test_linucb_core.py::test_serving_model_rejects_learning_updates
+BE/tests/test_linucb_core.py::test_history_profile_adds_category_affinity_and_numeric_similarity
+BE/tests/test_linucb_core.py::test_history_profile_rejects_invalid_catalog_values
+BE/tests/test_linucb_learning.py::test_reward_policy_rejects_non_monotone_rewards_and_invalid_windows
+BE/tests/test_linucb_learning.py::test_online_learning_binds_once_and_replays_verified_feedback_idempotently
+BE/tests/test_qa_units.py::test_linucb_matches_direct_linear_solve_and_roundtrip
+BE/tests/test_qa_units.py::test_context_normalization_missing_values_and_new_food
+BE/tests/test_qa_units.py::test_rating_edit_outside_window_is_not_learned
+BE/tests/test_qa_units.py::test_invalid_ai_provider_payload_returns_controlled_error[payload0]
+BE/tests/test_qa_units.py::test_invalid_ai_provider_payload_returns_controlled_error[None]
+BE/tests/test_qa_units.py::test_invalid_ai_provider_payload_returns_controlled_error[payload2]
+BE/tests/test_qa_units.py::test_invalid_ai_provider_payload_returns_controlled_error[payload3]
+BE/tests/test_qa_units.py::test_assistant_rating_sort_uses_real_reviews
+
+=============================== warnings summary ===============================
+../../../tmp/foodorder-qa-clean-venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10
+  /tmp/foodorder-qa-clean-venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../tmp/foodorder-qa-clean-venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /tmp/foodorder-qa-clean-venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+125 tests collected in 0.48s

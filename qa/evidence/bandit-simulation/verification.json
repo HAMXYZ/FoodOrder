@@ -1,0 +1,14 @@
+{
+  "branch": "fix/full-project-qa-20261220",
+  "simulation_and_previous_quality_protocol_hashes_valid": true,
+  "frozen_csv_hashes_verified": 16,
+  "protected_existing_files_unchanged": 71,
+  "figure_hashes_verified": 12,
+  "policy_scenario_horizons_verified": 175,
+  "independently_recomputed_confidence_summary_rows": 1050,
+  "report_links_missing": [],
+  "experimental_tests_log": "16 passed in 1.11s",
+  "compile_exit_code": 0,
+  "git_diff_check_exit_code": 0,
+  "production_source_modified": false
+}

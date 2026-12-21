@@ -1,0 +1,13 @@
+{
+  "source_of_diagnostic": "Post-hoc deterministic replay; does not add a tuned policy or alter the study",
+  "measured_artifacts_verified": 16,
+  "protected_existing_files_verified": 71,
+  "original_chosen_action_interactions": 1050000,
+  "popularity_replays_matching_original_hash": 150,
+  "adaptation_users_with_complete_50_opportunities": 1680,
+  "files": {
+    "popularity-coverage.csv": "3bcd4f8f45169985a16fb0a4483db01ae90cfd65baa3464746c6f8b255f910aa",
+    "popularity-coverage-summary.csv": "e3bea446c3cd10ce8595105d081ef1c9d46ddb7fdf8bfc3831ae5491600edc32"
+  },
+  "audit_source_sha256": "d43b72729d80e04103c0e0a2b3b17c17fbccb933b0c167ecfa10336f023a87ab"
+}

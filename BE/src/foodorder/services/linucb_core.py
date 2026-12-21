@@ -176,16 +176,19 @@ class SharedLinUCB:
         scored.sort(key=lambda item: (-item.score, item.arm_id))
         return scored if top_k is None else scored[:top_k]
 
-    def update(self, context: DecisionContext, reward: float) -> None:
+    def update(self, context: DecisionContext, reward: float, *, weight: float = 1.0) -> None:
         if self._purpose not in ("simulation", "learner"):
             raise LinUCBError("Serving updates are disabled")
         vector = self._vector(context)
         reward = _finite(reward, "reward")
+        weight = _finite(weight, "weight")
+        if weight <= 0:
+            raise LinUCBError("weight must be positive")
         with self._lock:
             try:
                 with np.errstate(over="raise", invalid="raise"):
-                    a = self._a + np.outer(vector, vector)
-                    b = self._b + reward * vector
+                    a = self._a + weight * np.outer(vector, vector)
+                    b = self._b + weight * reward * vector
                 factor, theta = self._solve_state(a, b)
             except FloatingPointError as error:
                 raise LinUCBError("Update causes numeric overflow") from error
