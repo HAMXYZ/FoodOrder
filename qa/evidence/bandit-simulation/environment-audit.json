@@ -1,0 +1,3452 @@
+[
+  {
+    "scenario": "feature_drift",
+    "seed": 0,
+    "table_sha256": "fc61b83ac1ff13cc41ea886ef5fbf257b150382da463214e7b82f47dfce3631c",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 61,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.40293859722999525,
+    "max_expected_reward": 0.7541557862629876
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 1,
+    "table_sha256": "fa2ad4b66b71d4206daa9445a143047a23b34b0997112fd0af520d2ab3baa4eb",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3782655477651074,
+    "max_expected_reward": 0.7803952653162597
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 2,
+    "table_sha256": "fd2228f8861d76fe5dfc1781ae0a71b4e3da5d652ffd216f9dddbf5211135b66",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 155,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 61,
+      "3": 62
+    },
+    "min_expected_reward": -0.3939593664516675,
+    "max_expected_reward": 0.7810091040305028
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 3,
+    "table_sha256": "46b3ca8c0ab42052190646eb81dbb9001d6a399c683c7fd2417c266a4f98ecd5",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.383156898804121,
+    "max_expected_reward": 0.785428460336453
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 4,
+    "table_sha256": "fa23bc28e3c8b103ee3e3e785b616e1765533b6e9ad021fa0e3d24f080fbf371",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.3606564348325863,
+    "max_expected_reward": 0.7811736485255244
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 5,
+    "table_sha256": "94dc993aaae8e0aab9187b0a363c05cc8a129af0a97ece0a32c9dd58fe58dc8a",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.3668754255153862,
+    "max_expected_reward": 0.81367517631597
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 6,
+    "table_sha256": "f7948af26066ec834ccd159052e1bbe6a62ab155b6b7a40ddb7793ac672f2b37",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.3706539548982147,
+    "max_expected_reward": 0.8018763055321751
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 7,
+    "table_sha256": "a168284b839713f1b29a60cf3ae0cef0bc9abe7d927b866d7eed005097316bf7",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.3965751933547496,
+    "max_expected_reward": 0.7337150712325421
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 8,
+    "table_sha256": "e6473ebb825720364c4c106130f27ec300201ab675393ff4d7c900fa4c642481",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 61,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3741395558019722,
+    "max_expected_reward": 0.8097383767948969
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 9,
+    "table_sha256": "b4dc620c35746b738526e56a052a8fc88a416b485a336d09ea3ede00d132e5bf",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 62,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.37650137570851067,
+    "max_expected_reward": 0.7795634617837416
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 10,
+    "table_sha256": "ab4d88dbd407d8268162e1b7cfe8e209ba4ce2c3822edf7a456ec23ae196a7c4",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.3881934413085849,
+    "max_expected_reward": 0.7731655481571045
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 11,
+    "table_sha256": "f31116e44baead2a9c7cb387cf71577b4bfdf2a0f25a5fef9ec224ddb32f2d4e",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 61,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3892861152543552,
+    "max_expected_reward": 0.7584713121879681
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 12,
+    "table_sha256": "c41635591039dd83336752c07d701d4be935ccfbf52bec5341857c3e1706d45f",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 155,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 61,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.37447810088967937,
+    "max_expected_reward": 0.7637140823212181
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 13,
+    "table_sha256": "ceefd3a2a9b07080f1c4679512442bf771a0c7f18b330d1e6c72ec9c77b09bd3",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 62,
+      "3": 62
+    },
+    "min_expected_reward": -0.3775965038156483,
+    "max_expected_reward": 0.779619555863792
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 14,
+    "table_sha256": "118ce60b635fcadcfb440968c407f29937a83b7ff4e55bee30f301c84886cc88",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 61,
+      "3": 62
+    },
+    "min_expected_reward": -0.3723181791548749,
+    "max_expected_reward": 0.7744446915082499
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 15,
+    "table_sha256": "8fd131bbf44fa43b584f8a6a6dd008d633c947cc1468f47aa62cf5bcb3ec9e79",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.4001592212692575,
+    "max_expected_reward": 0.7820856729807122
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 16,
+    "table_sha256": "94c51375697029c685b224a2a660f59577d9e6a9c8c9a09799a3ffc551c03c26",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.37947651685402206,
+    "max_expected_reward": 0.7824870885404352
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 17,
+    "table_sha256": "085624fa37825374bde0132c22a6f824b27facd09b43b91f066728d7b1a5b724",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 61,
+      "2": 62,
+      "3": 62
+    },
+    "min_expected_reward": -0.4005463470061143,
+    "max_expected_reward": 0.7614804491837242
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 18,
+    "table_sha256": "15ac19777034b25ff54f32607aba57b1d8c4a8cd6d69a70544fbaf31818f6d66",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.36766278561469234,
+    "max_expected_reward": 0.7773159709760836
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 19,
+    "table_sha256": "0f033d0a542921b757fc3623293d4198c59ec1cd2ba766af85acaa76d0e7a031",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.38137684709526837,
+    "max_expected_reward": 0.7920199797756367
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 20,
+    "table_sha256": "df68a9fa263bc95a93e1af0272de040ee4afdbd52945c97fdbbcb27063a56751",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.4137525027418121,
+    "max_expected_reward": 0.8148622868531359
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 21,
+    "table_sha256": "d1829816fe9eec62178788d7ca638f881c766b038d5263779e3ef6b1c4efbbd9",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 155,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 62,
+      "3": 62
+    },
+    "min_expected_reward": -0.37850818289055616,
+    "max_expected_reward": 0.7902683982670983
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 22,
+    "table_sha256": "b594f53753453e524080b7c3524b85bafc8253aff1af651256442d5fe927cae4",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.38126056908403155,
+    "max_expected_reward": 0.7731725541780327
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 23,
+    "table_sha256": "7a532eb81971bf5a7bd1491cfcdc5b892cf8c53b7ee96f7fdc925c8164ad77f2",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.39657740516864054,
+    "max_expected_reward": 0.7805818902714405
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 24,
+    "table_sha256": "cb441975bc02b642f1520da43b1ff8d5ba7f4b1bad4f1e7f08230971cb843320",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.3858347067313104,
+    "max_expected_reward": 0.7613869877454229
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 25,
+    "table_sha256": "7ade1eb2998123b93ead625d76837b43299f11a75b686c96a3c5709f44f61dff",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 61,
+      "3": 63
+    },
+    "min_expected_reward": -0.40136934613822967,
+    "max_expected_reward": 0.7918418072022262
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 26,
+    "table_sha256": "f047a108fb1cf20ea29fc0bc5f7b3b33d484e7175055dd80e15f53bbd9f3bcad",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 61,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3755591571026488,
+    "max_expected_reward": 0.7342156073066763
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 27,
+    "table_sha256": "e0bddb877ac6c27de6f9d22c242552ec3b6cc61a92a0932fa164e53ae8a4162b",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3814052490753216,
+    "max_expected_reward": 0.7601862267014594
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 28,
+    "table_sha256": "6ac55f71dc137b7a453f5ee886562562997bb477d389be3e555ffc3c3df571cb",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.40222291304968166,
+    "max_expected_reward": 0.8049250201281472
+  },
+  {
+    "scenario": "feature_drift",
+    "seed": 29,
+    "table_sha256": "bd3f81009fad9bd68354726e482156431f477d3a1e74cf1d77997479567226b2",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.4057922263941872,
+    "max_expected_reward": 0.7780639335165949
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 0,
+    "table_sha256": "fbfd389edcd11d52c39b68334355712d793e5a1c546e6e1a271d719a0ceb771a",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40293859722999525,
+    "max_expected_reward": 0.7541557862629876
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 1,
+    "table_sha256": "c6d213687381678c7f1d42ee9bced9f06c8f69662c0d90c772229cf8183233ce",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3782655477651074,
+    "max_expected_reward": 0.7803952653162597
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 2,
+    "table_sha256": "92af3acfb4bf8fcc101bff99645dbc3fc0fa60585df9536c2eedcabc8a1ef411",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 155,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3939593664516675,
+    "max_expected_reward": 0.7810091040305028
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 3,
+    "table_sha256": "c39c85470dd24923545c6d0f30066bd24545916bf7b2a084312170c45b3d54ed",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.383156898804121,
+    "max_expected_reward": 0.785428460336453
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 4,
+    "table_sha256": "100b469caf095dbecc7b878d8cdc414d82e5b7a3352f04cfa1f489c1a793e433",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3606564348325863,
+    "max_expected_reward": 0.7811736485255244
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 5,
+    "table_sha256": "a62c0be83c84484b951cf1044be0beb574b8f2256dafb0f545de19ee718c29e0",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3668754255153862,
+    "max_expected_reward": 0.81367517631597
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 6,
+    "table_sha256": "e80b099aa7df676c86c517ef90a1afcffa426fe14e51e1d7c55fc2fe2524d734",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3706539548982147,
+    "max_expected_reward": 0.8018763055321751
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 7,
+    "table_sha256": "7535794cd8d1ce174c762b8a70ae53d0063e7ebc6c776eea33b3752aee45527b",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3965751933547496,
+    "max_expected_reward": 0.7337150712325421
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 8,
+    "table_sha256": "73c8598bcafcc0a8477732425f0b398403bf3c8f30e6d73e9bc1ac97562eed8b",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3741395558019722,
+    "max_expected_reward": 0.8097383767948969
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 9,
+    "table_sha256": "a94d95d33a34317d76e5368f25f5ebe6849ba23954ea1d3ba2aea08b422232bb",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37650137570851067,
+    "max_expected_reward": 0.7795634617837416
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 10,
+    "table_sha256": "f9e3545f3e7a56afa9e13f851c1ea48e5337674c62a7248e77b8fa732449d04c",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3881934413085849,
+    "max_expected_reward": 0.7731655481571045
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 11,
+    "table_sha256": "2c9a3b46922aee4367a347c4dd5e0644b71797211f373862dabf83c7d67a6081",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3892861152543552,
+    "max_expected_reward": 0.7584713121879681
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 12,
+    "table_sha256": "d0e1aff944873b3d743e0ed32bdde88306a37e50a0d10054a160963b20471040",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 155,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37447810088967937,
+    "max_expected_reward": 0.7637140823212181
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 13,
+    "table_sha256": "022e8c07a4fc52c6966381a9466cfce17b86d47eddcbdb03958d17192ae8e946",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3775965038156483,
+    "max_expected_reward": 0.779619555863792
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 14,
+    "table_sha256": "af8ac492c461c70942078e3d4bbffc9bf42ad643448a63dc8f8278ce24034d8f",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3723181791548749,
+    "max_expected_reward": 0.7744446915082499
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 15,
+    "table_sha256": "8abbfed5a95a1dd55b0f830f5393b589a2e3dd698785d7b55a952bca9b9965df",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.4001592212692575,
+    "max_expected_reward": 0.7820856729807122
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 16,
+    "table_sha256": "5ca3054220867927035c15562a28df27611a1e22a9e5f766e2152724ad221c85",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37947651685402206,
+    "max_expected_reward": 0.7824870885404352
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 17,
+    "table_sha256": "4f0a165463813092d0dfe425d1d7a3af996ea645e9cf2ea3b932f8b00200d7d3",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.4005463470061143,
+    "max_expected_reward": 0.7614804491837242
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 18,
+    "table_sha256": "544f71d02c195f667d89cadcde71e937a7ba6842144dd8e5ad06c81f4aef0794",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.36766278561469234,
+    "max_expected_reward": 0.7773159709760836
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 19,
+    "table_sha256": "59b5c2979e3402cd5a914e59ac4145d306248566f62295a2775f235eabecd84e",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.38137684709526837,
+    "max_expected_reward": 0.7920199797756367
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 20,
+    "table_sha256": "326643ac721a7c4500020f67a41261d0ed0b33c20cb51c5cb73efd231733c5d0",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.4137525027418121,
+    "max_expected_reward": 0.8148622868531359
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 21,
+    "table_sha256": "b14b108790edd855c42c62e1c7a78c5f8be2ce07c50a51d149637c45575ce408",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 155,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37850818289055616,
+    "max_expected_reward": 0.7902683982670983
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 22,
+    "table_sha256": "e65b2c93ac54ddce2bff60269db9eb82291133d022f8df9dd31d53210bb9474f",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.38126056908403155,
+    "max_expected_reward": 0.7731725541780327
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 23,
+    "table_sha256": "6a1023d63e1d77feef283a24567bdbb50e682789dc24e5c912786d38c200174c",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39657740516864054,
+    "max_expected_reward": 0.7805818902714405
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 24,
+    "table_sha256": "742e05b63581cc86a7c61183c78b04317f33e635fe08e32b2d4a6deafdddac75",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3858347067313104,
+    "max_expected_reward": 0.7613869877454229
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 25,
+    "table_sha256": "66e99e5cfb857afd018658059b1c936a4bc9f7518fd53b17100d5581ff4555dc",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40136934613822967,
+    "max_expected_reward": 0.7918418072022262
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 26,
+    "table_sha256": "6f192bf60bc0d04041b93e1747ecde16c531b7a747ba3c779f0f29ad3c7c1a62",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3755591571026488,
+    "max_expected_reward": 0.7342156073066763
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 27,
+    "table_sha256": "a7e50d8e52db0091ec40c69212905263d258407eada2cfe6dbf1966ecf69109b",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3814052490753216,
+    "max_expected_reward": 0.7601862267014594
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 28,
+    "table_sha256": "983902eca5f88d6e798cc4ac40e21ad81a80f856271b8d9550d0f6ee22cc9846",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40222291304968166,
+    "max_expected_reward": 0.8049250201281472
+  },
+  {
+    "scenario": "feature_stationary",
+    "seed": 29,
+    "table_sha256": "bf0596e80f9c16a9bd08f6eab9d72a0e3e2588cdbfb5b44c701b1b8bf01d663d",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.4057922263941872,
+    "max_expected_reward": 0.7780639335165949
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 0,
+    "table_sha256": "6f759ba9015d47cc4380f9f25ac71156027e4435572371facef8376c21ebc2ed",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 61,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.38265183096547145,
+    "max_expected_reward": 0.8162746201654779
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 1,
+    "table_sha256": "ce91c9f27958f925b4c5238ade7fe6ba70702d4406c9b002a778c5385086f707",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.37039329760683254,
+    "max_expected_reward": 0.8061886301692156
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 2,
+    "table_sha256": "1e028e120ed7c920e125630307f35e60bfa4bb15d92f6b9573cd63e7922ca428",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 155,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 61,
+      "3": 62
+    },
+    "min_expected_reward": -0.3789789221287527,
+    "max_expected_reward": 0.8091876071361508
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 3,
+    "table_sha256": "59df14bd2ccb094de7b126e51a94ae015af97303b0e650544af63d9cff3c329c",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.3905895641553115,
+    "max_expected_reward": 0.7950660625157833
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 4,
+    "table_sha256": "2e1805d2fdb066c0a231c092a8b11407f66f230da3208c2aac851656b0aa3a15",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.3988488949602122,
+    "max_expected_reward": 0.7924781785228234
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 5,
+    "table_sha256": "81713d68b721d15d5e9e52be202ad9ed452e6d79c91717c896d22d62bef7136a",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.40530755689845993,
+    "max_expected_reward": 0.7452106378663492
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 6,
+    "table_sha256": "8b6a2ae201a636a86d5b0d5e99f3be53c0a01388deb13bba5f17ad3adfe62f34",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.372892740303342,
+    "max_expected_reward": 0.7968133803558242
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 7,
+    "table_sha256": "affb74efbb781294953475ad37ea7c64bcf20b881032ccdff69576434a0e3542",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.39325157801574434,
+    "max_expected_reward": 0.7682430842534004
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 8,
+    "table_sha256": "6d09a27c782d5253febd0ff42f81e972d18b3f8be496d3e408c5fef129860f27",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 61,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.38698303959875063,
+    "max_expected_reward": 0.8029730030119386
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 9,
+    "table_sha256": "ebe5b283cb494d3e2c76e21f9c85b3ef06bd1f3dc2a803149fcde43f488861ce",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 62,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.3939502518583075,
+    "max_expected_reward": 0.7912370555103571
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 10,
+    "table_sha256": "509358ee9aed320c3d15011385c2e375286b200f7bd318842f294e02b9b0b5fa",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.3795461245382981,
+    "max_expected_reward": 0.7713525373746928
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 11,
+    "table_sha256": "de584b23c523ef34f3d8a4ebe388f2989a66e4aa823bcec447226e45fade7e3c",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 61,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.38476475560975665,
+    "max_expected_reward": 0.8041923453035753
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 12,
+    "table_sha256": "526c14255e76d3043ee356d6957024bfe501c52b469e6d485ab77850475b5970",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 155,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 61,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.37627451307130094,
+    "max_expected_reward": 0.7747752528655668
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 13,
+    "table_sha256": "c316c984682ef8922a9c022e008ac26a286a17890f1cb5714b088e0a9485286e",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 62,
+      "3": 62
+    },
+    "min_expected_reward": -0.39455969654221956,
+    "max_expected_reward": 0.7806485188286404
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 14,
+    "table_sha256": "a792da42c0fe834d7ae45a4f9c3b94166383c5b997bf2228120287ef666abb07",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 61,
+      "3": 62
+    },
+    "min_expected_reward": -0.39323252718757484,
+    "max_expected_reward": 0.754689699105596
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 15,
+    "table_sha256": "e17743b2cfed147247acbec4c835cd5920614b4bdd2f2edb770ae2db81bff7b0",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.37832612685403977,
+    "max_expected_reward": 0.7554035326130347
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 16,
+    "table_sha256": "9d5406bee69e932e9ab836faed739dd25195b63816b531adc38dff1d8b7e37d3",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.390766021632122,
+    "max_expected_reward": 0.7498246058324255
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 17,
+    "table_sha256": "93d93a536e151d9ed5af7b7001458ff050a54bc5a02992720ee6ccc2c0880708",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 61,
+      "2": 62,
+      "3": 62
+    },
+    "min_expected_reward": -0.3954851031218557,
+    "max_expected_reward": 0.7914663473496071
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 18,
+    "table_sha256": "06c97f60ef515d0f9979a3ec7811e1b158ee14523f43a7dbf54fb6fdee4f65d5",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 62,
+      "3": 63
+    },
+    "min_expected_reward": -0.38880338532800657,
+    "max_expected_reward": 0.8055568261151493
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 19,
+    "table_sha256": "02241c8d7f63187f3f0787efde1a1d0bfa77b92c30b72e33de1a5bf7925d7e66",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.4040431031442759,
+    "max_expected_reward": 0.7908600268967909
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 20,
+    "table_sha256": "7055835bbdd8524c92a84c7bcb44539e7a6e9b6fc9dbd616f90815ac4c027352",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3991696880110516,
+    "max_expected_reward": 0.7867943331169814
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 21,
+    "table_sha256": "7f06311a8b97d3d95233d0c157243f2b56b117ccf2376ce49c69e4bee826b0c9",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 155,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 62,
+      "3": 62
+    },
+    "min_expected_reward": -0.37421606360617043,
+    "max_expected_reward": 0.7463886989689786
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 22,
+    "table_sha256": "dbbc68b4d20a6832190ad2a8204a0284a2e760937f3d588f30f2784a07175649",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.39554474290515995,
+    "max_expected_reward": 0.783863374874912
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 23,
+    "table_sha256": "99d6aa9f1260886ce20c65ed8b1ad389e573482f819c35b1883537a445cda7d7",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.37487983198227715,
+    "max_expected_reward": 0.8127319000011172
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 24,
+    "table_sha256": "8f5fe005528b01ab230a930072173722527155c28ed809422ad714eea42899e3",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 62
+    },
+    "min_expected_reward": -0.386337397250187,
+    "max_expected_reward": 0.7496230175390493
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 25,
+    "table_sha256": "5081b2d9312b4424cee88d8adee9ce2b9b1652bfc81abf9e091fcb6563857907",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 61,
+      "3": 63
+    },
+    "min_expected_reward": -0.3715724913811661,
+    "max_expected_reward": 0.8047626608201685
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 26,
+    "table_sha256": "9b1b56db1dff0dbf573ad4c7b7d38f32f14502e0582ee8dde8a12f7fc143a621",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 61,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3753220554947074,
+    "max_expected_reward": 0.7746123580393214
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 27,
+    "table_sha256": "41913e34de13eb0017d5d0a14e5751cd578f5c8490f64e16c332556173d1f547",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 62,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.4087291581058626,
+    "max_expected_reward": 0.7959860659397382
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 28,
+    "table_sha256": "51f776dbd62d83de8853c8267b01d9bc2513bbdfd6872d8414cfb114f99fdb9d",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 63,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.3771400772991037,
+    "max_expected_reward": 0.7610455820695032
+  },
+  {
+    "scenario": "latent_drift",
+    "seed": 29,
+    "table_sha256": "0433ca8a1eb71800fe4f5759111c4df3c96bed37440c3763e9c8b0f0b52ae860",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 62,
+      "1": 63,
+      "2": 63,
+      "3": 63
+    },
+    "min_expected_reward": -0.36285146883978736,
+    "max_expected_reward": 0.7811367602437282
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 0,
+    "table_sha256": "66269c6799490a4585cc1d37609d77fe8326f413ec4f6b1ba5bb9c911d935e1b",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.38265183096547145,
+    "max_expected_reward": 0.8162746201654779
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 1,
+    "table_sha256": "4cf853dd7ddef49b12d23fc234a57670866a975e83e214299b75bd1a91f26042",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37039329760683254,
+    "max_expected_reward": 0.8061886301692156
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 2,
+    "table_sha256": "539e660dcce85be1401513042e0d4ad1e97d1e523e12401377204159ffbe8459",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 155,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3789789221287527,
+    "max_expected_reward": 0.8091876071361508
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 3,
+    "table_sha256": "112cc7bf29991f6fbb72f59d083c0b19f0b09fb73140a4048d91a5d5fc666cbb",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3905895641553115,
+    "max_expected_reward": 0.7950660625157833
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 4,
+    "table_sha256": "1d1d87326cacf0ee3ad9cbf2cec11fc760cb51c3e0991b48bad21fa471613a71",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3988488949602122,
+    "max_expected_reward": 0.7924781785228234
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 5,
+    "table_sha256": "86e0f2afca261d2a0d5569f6c5d1507f1271cf7f4d63150b17427252d9a41965",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40530755689845993,
+    "max_expected_reward": 0.7452106378663492
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 6,
+    "table_sha256": "88b3c2eaba722799eaba814a8d20f144bb514e7ce20dd67ee197bf64a2afe05e",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.372892740303342,
+    "max_expected_reward": 0.7968133803558242
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 7,
+    "table_sha256": "71aa20bbf17e349f2ab0436664ca9e58423219c1cc908c339e4f28bee3aa3e94",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39325157801574434,
+    "max_expected_reward": 0.7682430842534004
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 8,
+    "table_sha256": "598a6fc5077588f33d90a0b24755c98c9fccb70306237812fa472f7a51432ffe",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.38698303959875063,
+    "max_expected_reward": 0.8029730030119386
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 9,
+    "table_sha256": "8038df29c40f92a84aac4e2d93b106a6588178e0fca99277eb2f2864024ee2a3",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3939502518583075,
+    "max_expected_reward": 0.7912370555103571
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 10,
+    "table_sha256": "a7079895a0e088a2f0f55dbf62f4b4a8e2163596f178a2b59636557d3f92f7a2",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3795461245382981,
+    "max_expected_reward": 0.7713525373746928
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 11,
+    "table_sha256": "ea2948381081e7e614e68b88347cf3359bfdde7c215acca529817bf38a971ef5",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.38476475560975665,
+    "max_expected_reward": 0.8041923453035753
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 12,
+    "table_sha256": "fd42f64e07016f6d33176c5b71862d61c1ce1aa5bb084d471a767e05d76181ac",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 155,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37627451307130094,
+    "max_expected_reward": 0.7747752528655668
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 13,
+    "table_sha256": "0e17eabfd6df3de63de398ace3a46121af29741a5199c9acb84f0bf935634bba",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39455969654221956,
+    "max_expected_reward": 0.7806485188286404
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 14,
+    "table_sha256": "fd3e74b56aa52bf99820bca3df24498a46bf56292bc59af302b267e636c29d3c",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39323252718757484,
+    "max_expected_reward": 0.754689699105596
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 15,
+    "table_sha256": "31665f619ed4b1717e84d70bdd72dce7ce51dcc9bc69fdd38d2001f8286c1457",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37832612685403977,
+    "max_expected_reward": 0.7554035326130347
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 16,
+    "table_sha256": "666ce56824341858553633a939941978fee18dcbdab713447842b678e05f942f",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.390766021632122,
+    "max_expected_reward": 0.7498246058324255
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 17,
+    "table_sha256": "219e81be0e95eb949c48c1f1d1c0a048a82f2ae94a5da09cabdc71c251f84c0d",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3954851031218557,
+    "max_expected_reward": 0.7914663473496071
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 18,
+    "table_sha256": "1b474726bc09e690e8602649cd057ab10a527965b3fc7217d295045e1f59d63a",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.38880338532800657,
+    "max_expected_reward": 0.8055568261151493
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 19,
+    "table_sha256": "25c9f2b9d36ebb6b3aa38908a19b0efc0e7846d693efaf09876bf8ae519adbf0",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.4040431031442759,
+    "max_expected_reward": 0.7908600268967909
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 20,
+    "table_sha256": "d87626e8971c7401eeee52287c4dcd1d896568548108809754dafd0bc7e7163e",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3991696880110516,
+    "max_expected_reward": 0.7867943331169814
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 21,
+    "table_sha256": "71b6d08b1a9c8e5e2f0d72970b5f32a1f67d1a92b944333c98930d610dafef05",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 155,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37421606360617043,
+    "max_expected_reward": 0.7463886989689786
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 22,
+    "table_sha256": "060e6ce30dc0a86bcab21936751a2f2ebc00981554e98fc54529b9584f3b0f3d",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39554474290515995,
+    "max_expected_reward": 0.783863374874912
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 23,
+    "table_sha256": "26ab6379e9f16f7e2331198bec3206c32b7d213e915dc1a44bacc10d7322c5b1",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37487983198227715,
+    "max_expected_reward": 0.8127319000011172
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 24,
+    "table_sha256": "65172f2da01b37f7a937ff796a3aa081b357015a269d6d74ddb40ff8dff2838a",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.386337397250187,
+    "max_expected_reward": 0.7496230175390493
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 25,
+    "table_sha256": "efc549ae265cac0d1b06d8f855e77c269e061e24f66590663ab5c449a60f0f38",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3715724913811661,
+    "max_expected_reward": 0.8047626608201685
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 26,
+    "table_sha256": "d789b853a4c2fd8cc1470bb41ea032c9f4662a74e5620c16e9d8e5af6c64b33f",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3753220554947074,
+    "max_expected_reward": 0.7746123580393214
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 27,
+    "table_sha256": "68bb172686a5ca706d4e7d61a851bc0e6cc14ae0bc7fb2d527aa417e7c4b591d",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.4087291581058626,
+    "max_expected_reward": 0.7959860659397382
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 28,
+    "table_sha256": "1c808b78fa62f84ef9cadc6c3e51769b03b3ad82763cbebf44fec3c3f18d958c",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3771400772991037,
+    "max_expected_reward": 0.7610455820695032
+  },
+  {
+    "scenario": "latent_stationary",
+    "seed": 29,
+    "table_sha256": "11905ea3d2065dbc99ad1305135c7b6e3841171a3ec4e2004ace45738332e7e7",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.36285146883978736,
+    "max_expected_reward": 0.7811367602437282
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 0,
+    "table_sha256": "82559e9ff99e5063f8cd9ebcdd4d3e475365b93cb3092ccc7c7efb88be5f14f4",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40897049050767414,
+    "max_expected_reward": 0.6884670927258211
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 1,
+    "table_sha256": "9d2df26159b39f906347f70490fb8a9dcd2719b3525a772446d991eedeecbf4b",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37629054216222474,
+    "max_expected_reward": 0.7828776290791013
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 2,
+    "table_sha256": "0be0c41d2c6106b2e6a949ae28b2b43391b6769d072a231cc5bd6c4bfcd9d243",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 155,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3802995336431374,
+    "max_expected_reward": 0.6637646289616661
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 3,
+    "table_sha256": "867ccf36a42a51d5755f95671533ae6387a7223bb9095f29065095e1bfee2a36",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3804915398648246,
+    "max_expected_reward": 0.7241632285545023
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 4,
+    "table_sha256": "b9875376b407cc3549a4a3e98510935ef5adb799406610e440cdf3f5c77ebd72",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3196375409426087,
+    "max_expected_reward": 0.7728605090472234
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 5,
+    "table_sha256": "21dd064b9adafc9ecff7b4d2e716a95450618833fae8198305665dbc73d4eead",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3741143667872716,
+    "max_expected_reward": 0.7578441214241749
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 6,
+    "table_sha256": "e22c09b6b58d27fa9a890cd4676234ce462a14256ee774bfb4ee39e98a2460dc",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3551188167212068,
+    "max_expected_reward": 0.736129396277524
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 7,
+    "table_sha256": "3fa7da64441793e864c1bd5da5eb8601e2980f7b8b84cd65218b2c354abd664a",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.35350325607651006,
+    "max_expected_reward": 0.8036442477438763
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 8,
+    "table_sha256": "9662f99429eed75708c622f6f5bf9ed04d4baa9f13a873f48fa70b0c5a6a1a13",
+    "exposure_counts": {
+      "0": 157,
+      "1": 155,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.34301713242634624,
+    "max_expected_reward": 0.8030378283388712
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 9,
+    "table_sha256": "e9ef769dcf643a386056b6e69581255a7aeeab00cd61c7a96ee5b173dacf59de",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.371580893318348,
+    "max_expected_reward": 0.7198388884579092
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 10,
+    "table_sha256": "278501b5bc123354b2b23f9054e21afdf73817cd90540bc3b7b94e1e8ef9d866",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37246558489147163,
+    "max_expected_reward": 0.789944316455116
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 11,
+    "table_sha256": "3137c1b805461d8dffaf979234a009fe8e9bd855a1028018c723d13645acabe5",
+    "exposure_counts": {
+      "0": 155,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.36517059410918273,
+    "max_expected_reward": 0.7686463303967822
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 12,
+    "table_sha256": "859f8174d0ddbd63ca2be2ca32a1bbeb9f4116342def5c4aa2561ae8a769aa95",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 155,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3386261711104485,
+    "max_expected_reward": 0.7145840019622004
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 13,
+    "table_sha256": "83d4269ad8c6d68d781703575400361ecf71f89e4a720122429cf46a9d01974e",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40042271791635864,
+    "max_expected_reward": 0.7469823809027224
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 14,
+    "table_sha256": "bb50084cdb3114d67edd784f32c65133dc829c11dc8dfabe99c019f554272542",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40661554121056337,
+    "max_expected_reward": 0.7462540067874293
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 15,
+    "table_sha256": "93c105da6d44edcc7f9e3b505b335f0f340e1dd027b8f64d54206b49747f7bc9",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3903583102978426,
+    "max_expected_reward": 0.7404764409848202
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 16,
+    "table_sha256": "241bd4043207b7d05f673c58b97b09d6036f6f4e367541aa84af31f3de77eed3",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 157,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3995223979678601,
+    "max_expected_reward": 0.685875282731058
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 17,
+    "table_sha256": "347d050f25324834636177505bcc06d37cb5ae4847406101b6fc82d6f37f6cc5",
+    "exposure_counts": {
+      "0": 156,
+      "1": 155,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3800787101312262,
+    "max_expected_reward": 0.762306599171936
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 18,
+    "table_sha256": "ff29389abd12dfb30a5de56d835f625db54ac301f77f68033ba03cc649b370a9",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.400376940376115,
+    "max_expected_reward": 0.6734012591075739
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 19,
+    "table_sha256": "b3e1ba27cabb5f8653bb8e7550cd5c5e7c01b4700071488b811ebb818b06a263",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3943892992530565,
+    "max_expected_reward": 0.732573872011146
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 20,
+    "table_sha256": "782b3d152726650e714960eff6f69a67da4a275be5fe325500af7c742a035d02",
+    "exposure_counts": {
+      "0": 157,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.36376257072729606,
+    "max_expected_reward": 0.720250906491798
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 21,
+    "table_sha256": "8c2c29d1a59f76827d8cbd44aa1d0f3ea8ea5fa60535068319b6027a79c2388f",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 155,
+      "3": 157,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37084465924403043,
+    "max_expected_reward": 0.7080379438711144
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 22,
+    "table_sha256": "e0e07bdef9be3fd38e054c764e5c0afe4e8e805e97212d137dc70842893b066a",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 93
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3596839691678369,
+    "max_expected_reward": 0.7473934033010089
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 23,
+    "table_sha256": "03a7625b0108ee358d4cf4bf2eae9a0713ffc9aa06d0257c6c93687c1f0ac929",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39214493650122084,
+    "max_expected_reward": 0.7288956652490279
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 24,
+    "table_sha256": "b705bd174ebb83e24be1e55d2f0d431842d3fdee5c03251c84b7b625b9611003",
+    "exposure_counts": {
+      "0": 156,
+      "1": 157,
+      "2": 156,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.3301443278060815,
+    "max_expected_reward": 0.7464361298053134
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 25,
+    "table_sha256": "f6f9ca63d1a5fce8b7680c294ab8e1266f685bebe315a53eeff0a388b5a91deb",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 156,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39370552945280357,
+    "max_expected_reward": 0.7324567535846919
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 26,
+    "table_sha256": "55d82620b5ceeac4e06c0a6b7f56ed4e6f0e3affa1c6728602a2a10e9a5e0a1a",
+    "exposure_counts": {
+      "0": 156,
+      "1": 156,
+      "2": 157,
+      "3": 156,
+      "4": 94,
+      "5": 93,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.37552084204632247,
+    "max_expected_reward": 0.8081255117079534
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 27,
+    "table_sha256": "8c6f2e26edd34a678364e5a748e59a3f9ca4fb430407a935ed402006e3df060e",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 156,
+      "3": 157,
+      "4": 94,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.35087254770445475,
+    "max_expected_reward": 0.8033410657088305
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 28,
+    "table_sha256": "2e427f78d05f550cedec34e8ace31abde95126d1f14ba66d4cc931c49e7227cd",
+    "exposure_counts": {
+      "0": 157,
+      "1": 156,
+      "2": 156,
+      "3": 157,
+      "4": 93,
+      "5": 94,
+      "6": 93,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.40152686907612484,
+    "max_expected_reward": 0.7901742466960165
+  },
+  {
+    "scenario": "shared_stationary",
+    "seed": 29,
+    "table_sha256": "b5cb97976e0cf2e80f11cf6c97793f3d4abae231400afc85a376abf77c585d3e",
+    "exposure_counts": {
+      "0": 155,
+      "1": 157,
+      "2": 157,
+      "3": 156,
+      "4": 93,
+      "5": 94,
+      "6": 94,
+      "7": 94
+    },
+    "changed_user_opportunities": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "min_expected_reward": -0.39363151653348427,
+    "max_expected_reward": 0.7627830739089126
+  }
+]

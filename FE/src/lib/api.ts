@@ -1,7 +1,7 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8001";
-export const money = (n: number) =>
-  new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(
+export const money = (n: number | null) =>
+  n === null ? "Cần chọn lại món" : new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(
     n,
   );
 export const statuses: Record<string, string> = {
@@ -52,8 +52,9 @@ export type CartItem = {
   id: string;
   dish: Dish;
   quantity: number;
-  unit_price: number;
-  subtotal: number;
+  unit_price: number | null;
+  subtotal: number | null;
+  invalid_reason?: string | null;
   options: {
     size: string;
     toppings: string[];
@@ -63,8 +64,8 @@ export type CartItem = {
 };
 export type Cart = {
   items: CartItem[];
-  total_amount: number;
-  final_amount: number;
+  total_amount: number | null;
+  final_amount: number | null;
   shipping_fee: number;
   discount_amount: number;
   can_checkout: boolean;
@@ -86,6 +87,8 @@ export type Order = {
   delivery_address: string;
   note: string;
   status: string;
+  payment_method: string;
+  payment_status: string;
   rejection_reason: string | null;
   total_amount: number;
   final_amount: number;
@@ -142,6 +145,13 @@ export type Reviews = {
   }[];
 };
 
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
 export async function request<T>(
   path: string,
   token: string,
@@ -170,7 +180,7 @@ export async function request<T>(
           )
           .join("; ")
       : detail;
-    throw new Error(message || `Yêu cầu không thành công (${response.status})`);
+    throw new ApiError(message || `Yêu cầu không thành công (${response.status})`, response.status);
   }
   return data as T;
 }

@@ -1,0 +1,1055 @@
+{
+  "application": {
+    "categories": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "image_url",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "dataset_imports": [
+      {
+        "name": "name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "checksum",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "summary",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "imported_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "dataset_ratings": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "split",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "source_user_id",
+        "type": "VARCHAR(60)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "source_dish_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "stars",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "comment",
+        "type": "VARCHAR(1000)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "rated_at",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "users": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "full_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "password_hash",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "phone_number",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR(8)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "avatar_url",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(8)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "auth_sessions": [
+      {
+        "name": "token_hash",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "expires_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "dishes": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "category_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "categories.id"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "base_price",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "calories",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "spiciness_level",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_vegetarian",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "image_url",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_available",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "orders": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "order_code",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "customer_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "shipper_id",
+        "type": "CHAR(36)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "delivery_address",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "total_amount",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "shipping_fee",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "discount_amount",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "final_amount",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "order_status",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_method",
+        "type": "VARCHAR(5)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_status",
+        "type": "VARCHAR(8)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "user_addresses": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "recipient_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "phone_number",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "address_line",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "district",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "city",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_default",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "cart_items": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "signature",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "quantity",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "options",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "catalog_facts": [
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "source_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "source_category",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "main_ingredient",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "facts",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "dish_metadata": [
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "categories",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "topping_group",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "dish_options": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_required",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_multiple",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "interactions": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "kind",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "source_key",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "reward",
+        "type": "FLOAT",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "quantity",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "order_details": [
+      {
+        "name": "order_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": [
+          "orders.id"
+        ]
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "request_key",
+        "type": "VARCHAR(80)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "recipient_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "phone_number",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "rejection_reason",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "order_items": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "order_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "orders.id"
+        ]
+      },
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "quantity",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "unit_price",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "options_selected",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "subtotal",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "reviews": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "order_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "orders.id"
+        ]
+      },
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "stars",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "comment",
+        "type": "VARCHAR(1000)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "dish_option_items": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "option_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dish_options.id"
+        ]
+      },
+      {
+        "name": "item_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "extra_price",
+        "type": "NUMERIC(10, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ]
+  },
+  "online_opt_in": {
+    "linucb_decisions": [
+      {
+        "name": "id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "dish_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "dishes.id"
+        ]
+      },
+      {
+        "name": "context",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "schema_id",
+        "type": "VARCHAR(128)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "model_revision",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "model_digest",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "policy_version",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "linucb_learning_generations": [
+      {
+        "name": "generation",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "bundle",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "ledger",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "digest",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "linucb_feedback_bindings": [
+      {
+        "name": "source_key",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "decision_id",
+        "type": "CHAR(36)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "linucb_decisions.id"
+        ]
+      },
+      {
+        "name": "kind",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "source_id",
+        "type": "VARCHAR(128)",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "bound_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ],
+    "linucb_learning_config": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": true,
+        "foreign_keys": []
+      },
+      {
+        "name": "generation",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": [
+          "linucb_learning_generations.generation"
+        ]
+      },
+      {
+        "name": "policy",
+        "type": "JSON",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      },
+      {
+        "name": "lock_version",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "foreign_keys": []
+      }
+    ]
+  }
+}

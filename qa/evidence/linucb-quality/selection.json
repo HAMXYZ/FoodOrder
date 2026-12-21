@@ -1,0 +1,108 @@
+{
+  "sealed_utc": "2026-12-20T15:47:39.476205+00:00",
+  "protocol_sha256": "16990aafdc404d93fb534f74f6b8d7e20b2ff50d71338d3a10f88ad1748dec77",
+  "search_sha256": "d2229081df51c06e7ea14045c49fb29cdf5461d85261fb3d2e159ebb1e1c026f",
+  "chosen": {
+    "Hybrid18_Popularity_tuned": {
+      "spec": {
+        "family": "Hybrid18_Popularity_tuned",
+        "feature": "reduced18",
+        "alpha": 0.0,
+        "regularization": 0.1,
+        "decay": 1.0,
+        "blend": 0.1,
+        "pooled": false
+      },
+      "metrics": {
+        "users": 36,
+        "positive_users": 22,
+        "ndcg_at5": 0.24851089237581966,
+        "hit_rate_at5": 0.5,
+        "recall_at5": 0.3333333333333333,
+        "precision_at5": 0.12727272727272732,
+        "hit_rate_at5_all_users": 0.3055555555555556,
+        "observed_reward_conditional_at5": 0.28846153846153844,
+        "reward_label_coverage_at5": 0.14444444444444443,
+        "observed_reward_labels": 26,
+        "online_reward": null,
+        "cumulative_regret": null
+      }
+    },
+    "Reduced18_tuned": {
+      "spec": {
+        "family": "Reduced18_tuned",
+        "feature": "reduced18",
+        "alpha": 0.0,
+        "regularization": 0.1,
+        "decay": 0.9,
+        "blend": null,
+        "pooled": false
+      },
+      "metrics": {
+        "users": 36,
+        "positive_users": 22,
+        "ndcg_at5": 0.24651890370132648,
+        "hit_rate_at5": 0.5,
+        "recall_at5": 0.3333333333333333,
+        "precision_at5": 0.12727272727272732,
+        "hit_rate_at5_all_users": 0.3055555555555556,
+        "observed_reward_conditional_at5": 0.26851851851851855,
+        "reward_label_coverage_at5": 0.15,
+        "observed_reward_labels": 27,
+        "online_reward": null,
+        "cumulative_regret": null
+      }
+    },
+    "Regularized91_tuned": {
+      "spec": {
+        "family": "Regularized91_tuned",
+        "feature": "v2",
+        "alpha": 1.0,
+        "regularization": 0.1,
+        "decay": 1.0,
+        "blend": null,
+        "pooled": false
+      },
+      "metrics": {
+        "users": 36,
+        "positive_users": 22,
+        "ndcg_at5": 0.20989409461662722,
+        "hit_rate_at5": 0.5,
+        "recall_at5": 0.34469696969696967,
+        "precision_at5": 0.10909090909090911,
+        "hit_rate_at5_all_users": 0.3055555555555556,
+        "observed_reward_conditional_at5": 0.16379310344827586,
+        "reward_label_coverage_at5": 0.16111111111111112,
+        "observed_reward_labels": 29,
+        "online_reward": null,
+        "cumulative_regret": null
+      }
+    }
+  },
+  "champion": {
+    "spec": {
+      "family": "Hybrid18_Popularity_tuned",
+      "feature": "reduced18",
+      "alpha": 0.0,
+      "regularization": 0.1,
+      "decay": 1.0,
+      "blend": 0.1,
+      "pooled": false
+    },
+    "metrics": {
+      "users": 36,
+      "positive_users": 22,
+      "ndcg_at5": 0.24851089237581966,
+      "hit_rate_at5": 0.5,
+      "recall_at5": 0.3333333333333333,
+      "precision_at5": 0.12727272727272732,
+      "hit_rate_at5_all_users": 0.3055555555555556,
+      "observed_reward_conditional_at5": 0.28846153846153844,
+      "reward_label_coverage_at5": 0.14444444444444443,
+      "observed_reward_labels": 26,
+      "online_reward": null,
+      "cumulative_regret": null
+    }
+  },
+  "test_read_for_tuning": false
+}

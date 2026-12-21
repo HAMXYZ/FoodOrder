@@ -31,6 +31,7 @@ import {
 } from "@/lib/menu-data";
 import {
   request,
+  ApiError,
   money,
   statuses,
   emptyCart,
@@ -62,7 +63,9 @@ function clearSession(token: string) {
 }
 const Feedback = createContext({ error: "", notice: "" });
 const text = (form: HTMLFormElement, key: string) =>
-  String(new FormData(form).get(key) || "").trim();
+  key.includes("password")
+    ? String(new FormData(form).get(key) || "")
+    : String(new FormData(form).get(key) || "").trim();
 const date = (value: string) =>
   new Date(value.endsWith("Z") ? value : value + "Z").toLocaleString("vi-VN");
 
@@ -318,7 +321,7 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
   }, [search, category, ingredient, sort, priceLimit, onlyAvailable]);
   const loadPrivate = useCallback(
     async (t: string, u: User) => {
-      const [c, o, r] = await Promise.all([
+      const [c, o, r] = await Promise.allSettled([
         request<Cart>("/api/cart", t),
         request<Order[]>(
           admin && u.role === "admin" ? "/api/admin/orders" : "/api/orders",
@@ -327,12 +330,21 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
         request<Suggestions>("/api/recommendations", t),
       ]);
       if (t !== activeToken.current) return;
-      setCart(c);
-      setOrders(o);
-      setSuggestions(r);
-      setOrderDetail((old) =>
-        old ? o.find((item) => item.id === old.id) || old : null,
-      );
+      for (const result of [c, o, r]) {
+        if (result.status === "rejected") {
+          if (result.reason instanceof ApiError && result.reason.status === 401)
+            throw result.reason;
+          setError(result.reason instanceof Error ? result.reason.message : "Không tải được dữ liệu. Vui lòng thử lại.");
+        }
+      }
+      if (c.status === "fulfilled") setCart(c.value);
+      if (r.status === "fulfilled") setSuggestions(r.value);
+      if (o.status === "fulfilled") {
+        setOrders(o.value);
+        setOrderDetail((old) =>
+          old ? o.value.find((item) => item.id === old.id) || old : null,
+        );
+      }
     },
     [admin],
   );
@@ -421,6 +433,7 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
       .catch((e) => {
         if (cancelled) return;
         setError(e.message);
+        if (!(e instanceof ApiError) || e.status !== 401) return;
         clearSession(token);
         setToken("");
         setUser(null);
@@ -601,7 +614,7 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
         `/api/admin/orders/${order.id}/status`,
         token,
         "PATCH",
-        { status, reason },
+        { status, reason, payment_received: status === "completed" && order.payment_method === "COD" },
       );
       setOrderDetail(o);
       if (user) await loadPrivate(token, user);
@@ -786,6 +799,7 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
               {!admin && (
                 <button
                   className="fo-cart-button"
+                  aria-label="Giỏ hàng"
                   onClick={() => {
                     setPreview(null);
                     setPanel(user ? "cart" : "auth");
@@ -1465,7 +1479,10 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
                     <option value="name">Theo tên</option>
                     <option value="price_asc">Giá tăng dần</option>
                     <option value="price_desc">Giá giảm dần</option>
-                    <option value="demo_rating">Điểm mẫu cao</option>
+                    <option value="rating">Đánh giá cao</option>
+                    {dishes.some((dish) => dish.demo_rating_source === "sample") && (
+                      <option value="demo_rating">Điểm mẫu cao</option>
+                    )}
                   </select>
                 </label>
                 <label className="fo-filter-check">
@@ -1823,6 +1840,11 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
                             Món đã hết bán. Vui lòng xóa khỏi giỏ.
                           </p>
                         )}
+                        {i.invalid_reason && (
+                          <p className="fo-danger">
+                            Lựa chọn món đã thay đổi. Vui lòng xóa và chọn lại món. {i.invalid_reason}
+                          </p>
+                        )}
                         <div className="fo-actions">
                           <button
                             aria-label={`Giảm ${i.dish.name}`}
@@ -2115,7 +2137,9 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
                     disabled={busy}
                     onClick={() => updateStatus(orderDetail, "completed")}
                   >
-                    Đánh dấu hoàn thành
+                    {orderDetail.payment_method === "COD"
+                      ? "Hoàn thành · Đã thu tiền COD"
+                      : "Đánh dấu hoàn thành"}
                   </button>
                 )}
               </div>
@@ -2128,6 +2152,11 @@ export function FoodOrderApp({ admin = false }: { admin?: boolean }) {
               {user.email} ·{" "}
               {user.role === "admin" ? "Quản trị viên" : "Khách hàng"}
             </p>
+            {!admin && (
+              <button className="fo-secondary" onClick={() => setPanel("history")}>
+                Đơn hàng của tôi
+              </button>
+            )}
             <form
               className="fo-form"
               onSubmit={(e) => {

@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-12-21T04:43:25.339620+00:00",
+  "remote": "https://github.com/HAMXYZ/FoodOrder.git",
+  "method": "git ls-remote --symref; read-only, no fetch/pull/push",
+  "default_branch": "main",
+  "published_main_commit": "a8e3f3505c5d89461396eacdef2c00afb7b16e3a",
+  "release_branch": "fix/full-project-qa-20261220",
+  "release_branch_published": false,
+  "accepted_patches_committed": false,
+  "conclusion": "Current remote main does not contain the accepted uncommitted worktree patches; deployed Render SHA remains unknown"
+}

@@ -1,0 +1,17 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+BE/.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10
+  /home/giang/FoodOrder-new/BE/.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+BE/tests/test_linucb_personalization.py::test_migration_backup_rollback_and_mixed_schema_preserve_data
+BE/tests/test_linucb_personalization.py::test_backup_failure_cannot_change_active_generation
+  /home/giang/FoodOrder-new/BE/tests/test_linucb_personalization.py:135: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created_at=datetime.utcnow())
+
+BE/tests/test_linucb_personalization.py::test_migration_backup_rollback_and_mixed_schema_preserve_data
+  /home/giang/FoodOrder-new/BE/tests/test_linucb_personalization.py:181: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created_at=datetime.utcnow())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 4 warnings in 0.88s

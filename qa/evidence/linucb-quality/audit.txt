@@ -1,0 +1,36 @@
+{
+  "protected_files": 58,
+  "changed": [],
+  "legacy_overlap": [
+    {
+      "original_role": "train",
+      "new_temporal_role": "train",
+      "rows": 211
+    },
+    {
+      "original_role": "test",
+      "new_temporal_role": "train",
+      "rows": 74
+    },
+    {
+      "original_role": "train",
+      "new_temporal_role": "validation",
+      "rows": 80
+    },
+    {
+      "original_role": "test",
+      "new_temporal_role": "validation",
+      "rows": 16
+    },
+    {
+      "original_role": "train",
+      "new_temporal_role": "test",
+      "rows": 75
+    },
+    {
+      "original_role": "test",
+      "new_temporal_role": "test",
+      "rows": 18
+    }
+  ]
+}

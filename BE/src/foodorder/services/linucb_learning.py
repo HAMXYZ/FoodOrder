@@ -33,6 +33,10 @@ from foodorder.services.recommendation_model import (
     CONTEXT_SCHEMA_ID,
 )
 from foodorder.utils.time import utcnow
+from foodorder.services.linucb_personalization import (
+    ONLINE_FEATURE_SIZE, ONLINE_SCHEMA_ID, LEARNING_SETTINGS,
+    PreferenceProfile, fit_personalized,
+)
 
 
 class LearningError(RuntimeError):
@@ -161,27 +165,42 @@ def bundle_for(model: SharedLinUCB) -> dict:
     }
 
 
-def model_from_bundle(bundle: dict) -> SharedLinUCB:
-    if (
-        not isinstance(bundle, dict)
-        or set(bundle) != {"bundle_version", "schema_id", "model"}
-        or type(bundle["bundle_version"]) is not int
-        or bundle["bundle_version"] != 1
-        or bundle["schema_id"] != CONTEXT_SCHEMA_ID
-    ):
+def model_from_bundle(bundle: dict, user_id=None) -> SharedLinUCB:
+    if not isinstance(bundle, dict) or type(bundle.get("bundle_version")) is not int:
+        raise LearningError("Serving bundle schema mismatch")
+    version = bundle["bundle_version"]
+    if version == 1:
+        dimension, schema = CONTEXT_FEATURE_SIZE, CONTEXT_SCHEMA_ID
+        fields = {"bundle_version", "schema_id", "model"}
+        state = bundle.get("model")
+    elif version == 2:
+        dimension, schema = ONLINE_FEATURE_SIZE, ONLINE_SCHEMA_ID
+        fields = {"bundle_version", "schema_id", "model", "users", "learning"}
+        if not isinstance(bundle.get("users"), dict) or bundle.get("learning") != LEARNING_SETTINGS:
+            raise LearningError("Invalid personalized learning settings")
+        entry = bundle["users"].get(str(user_id)) if user_id is not None else None
+        if entry is not None:
+            if not isinstance(entry, dict) or set(entry) != {"model", "preferences", "observations"}:
+                raise LearningError("Invalid personalized model entry")
+            try:
+                PreferenceProfile.restore(entry["preferences"])
+            except (LinUCBError, TypeError, KeyError) as error:
+                raise LearningError("Invalid published preference profile") from error
+            if type(entry["observations"]) is not int or not 1 <= entry["observations"] <= LEARNING_SETTINGS['max_observations']:
+                raise LearningError("Invalid personalized observation count")
+        state = entry["model"] if entry is not None else bundle.get("model")
+    else:
+        raise LearningError("Serving bundle schema mismatch")
+    if set(bundle) != fields or bundle.get("schema_id") != schema:
         raise LearningError("Serving bundle schema mismatch")
     try:
-        return SharedLinUCB.from_state(
-            bundle["model"],
-            expected_dimension=CONTEXT_FEATURE_SIZE,
-            expected_schema_id=CONTEXT_SCHEMA_ID,
-            expected_purpose="serving",
-        )
-    except LinUCBError as error:
+        return SharedLinUCB.from_state(state, expected_dimension=dimension,
+                                      expected_schema_id=schema, expected_purpose="serving")
+    except (LinUCBError, TypeError, KeyError) as error:
         raise LearningError("Published LinUCB model is invalid") from error
 
 
-async def provision_state(db, policy: RewardPolicy = RewardPolicy()) -> None:
+async def provision_state(db, policy: RewardPolicy = RewardPolicy(), *, version: int = 2) -> None:
     """Seed generation zero inside the caller's explicit migration transaction."""
     row = (
         await db.execute(select(config).where(config.c.id == 1))
@@ -190,17 +209,18 @@ async def provision_state(db, policy: RewardPolicy = RewardPolicy()) -> None:
         if row["policy"] != policy.payload():
             raise LearningError("Existing reward policy differs; rebuild explicitly")
         return
-    model = SharedLinUCB(
-        CONTEXT_FEATURE_SIZE,
-        CONTEXT_SCHEMA_ID,
-        alpha=0.25,
-        regularization=1.0,
-        purpose="learner",
-    )
+    if version not in (1, 2):
+        raise LearningError("Unsupported provisioning version")
+    if version == 2:
+        bundle, _ = fit_personalized([])
+    else:
+        model = SharedLinUCB(CONTEXT_FEATURE_SIZE, CONTEXT_SCHEMA_ID,
+                             alpha=.25, purpose="learner")
+        bundle = bundle_for(model)
     await db.execute(
         insert(generations).values(
             generation=0,
-            bundle=bundle_for(model),
+            bundle=bundle,
             ledger=[],
             digest=digest([]),
             created_at=_now(),
@@ -216,7 +236,7 @@ async def provision_state(db, policy: RewardPolicy = RewardPolicy()) -> None:
     )
 
 
-async def load_published(db) -> tuple[SharedLinUCB, int]:
+async def load_serving_state(db, user_id=None):
     try:
         row = (
             await db.execute(
@@ -225,13 +245,22 @@ async def load_published(db) -> tuple[SharedLinUCB, int]:
                 .where(config.c.id == 1)
             )
         ).mappings().one()
-        return model_from_bundle(row["bundle"]), row["generation"]
+        bundle = row["bundle"]
+        model = model_from_bundle(bundle, user_id)
+        entry = bundle.get("users", {}).get(str(user_id), {})
+        profile = PreferenceProfile.restore(entry["preferences"]) if entry else PreferenceProfile()
+        return model, row["generation"], profile
     except LearningError:
         raise
     except (SQLAlchemyError, ValueError, TypeError, KeyError) as error:
         raise LearningStorageError(
             "Published LinUCB model unavailable; no fallback is permitted"
         ) from error
+
+
+async def load_published(db, user_id=None) -> tuple[SharedLinUCB, int]:
+    model, generation, _profile = await load_serving_state(db, user_id)
+    return model, generation
 
 
 async def log_decisions(
@@ -247,8 +276,10 @@ async def log_decisions(
     state = model.to_state()
     if (
         state["purpose"] != "serving"
-        or state["dimension"] != CONTEXT_FEATURE_SIZE
-        or state["schema_id"] != CONTEXT_SCHEMA_ID
+        or (state["dimension"], state["schema_id"]) not in (
+            (CONTEXT_FEATURE_SIZE, CONTEXT_SCHEMA_ID),
+            (ONLINE_FEATURE_SIZE, ONLINE_SCHEMA_ID),
+        )
     ):
         raise LearningError("Expected the published serving model")
     model_digest = digest(state)
@@ -451,6 +482,8 @@ async def _current_reward(db, binding, decision, policy: RewardPolicy):
         decision_at = _as_utc_naive(decision["created_at"])
         if updated_at < decision_at or updated_at > _now():
             return None, None, "invalid_rating_time"
+        if (updated_at - decision_at).total_seconds() > policy.rating_window:
+            return None, None, "expired"
         if not 1 <= review.stars <= 5:
             return None, None, "invalid_rating"
         return (
@@ -476,139 +509,138 @@ async def _current_reward(db, binding, decision, policy: RewardPolicy):
     return None, None, "unsupported"
 
 
-async def run_learning_cycle(
-    sessions,
-    *,
-    policy: RewardPolicy = RewardPolicy(),
-    enabled: bool | None = None,
-) -> int:
-    """Reconcile bound sources and atomically publish one immutable generation."""
+async def _reconcile(db, policy: RewardPolicy, version: int):
+    sources = (await db.execute(select(bindings).order_by(bindings.c.source_key))).mappings().all()
+    grouped = {}
+    for source in sources:
+        decision = (await db.execute(select(decisions).where(
+            decisions.c.id == source["decision_id"]))).mappings().one()
+        group = grouped.setdefault(str(decision["id"]),
+                                   dict(decision=decision, eligible=[], sources=[]))
+        reward, revision, status = await _current_reward(db, source, decision, policy)
+        if decision['policy_version'] != policy.version:
+            reward, status = None, 'policy_mismatch'
+        group["sources"].append([source["source_key"], revision, status])
+        if reward is not None:
+            event = await db.get(Interaction, UUID(source['source_id']))
+            feedback_at = revision or _as_utc_naive(event.created_at).isoformat()
+            # Prefer latest feedback of the strongest kind, not a hash tie-break.
+            group['eligible'].append((reward[0], feedback_at, source['source_key'],
+                                      reward[1], source['kind']))
+
+    learner = SharedLinUCB(CONTEXT_FEATURE_SIZE, CONTEXT_SCHEMA_ID,
+                           alpha=.25, purpose='learner') if version == 1 else None
+    ledger, records = [], []
+    for key, group in sorted(grouped.items()):
+        winner = max(group['eligible'], default=None)
+        decision = group['decision']
+        context = DecisionContext(str(decision['dish_id']), decision['schema_id'],
+                                  tuple(decision['context']))
+        reward = winner[3] if winner else None
+        applied = winner is not None and (reward != 0 or winner[4] == 'rating')
+        entry = dict(decision_id=key, sources=group['sources'], reward=reward,
+                     applied=applied, context_digest=digest(list(context.values)))
+        if version == 1:
+            if context.schema_id == CONTEXT_SCHEMA_ID:
+                learner.score(context)
+                if applied:
+                    learner.update(context, reward)
+            elif context.schema_id == ONLINE_SCHEMA_ID:
+                # Logical rollback keeps V2 data but must not fit it as V1.
+                entry['applied'] = False
+                entry['excluded'] = 'requires_v2_schema'
+            else:
+                raise LearningError('Unknown decision schema')
+        elif applied:
+            records.append(dict(decision_id=key, user_id=decision['user_id'], context=context,
+                                reward=reward, feedback_at=winner[1],
+                                decision_at=_as_utc_naive(decision['created_at']).isoformat()))
+        ledger.append(entry)
+    if version == 2:
+        bundle, weights = fit_personalized(records)
+        for entry in ledger:
+            entry['weight'] = weights.get(entry['decision_id'], 0.)
+            if entry['applied'] and entry['weight'] == 0:
+                entry['applied'] = False
+                entry['excluded'] = 'outside_recent_window'
+    else:
+        bundle = bundle_for(learner)
+    return bundle, ledger
+
+
+async def _locked_config(db):
+    await db.execute(update(config).where(config.c.id == 1).values(
+        lock_version=config.c.lock_version + 1))
+    cfg = (await db.execute(select(config).where(config.c.id == 1)
+                            .with_for_update())).mappings().one_or_none()
+    if cfg is None:
+        raise LearningError('Learning schema/state is not provisioned')
+    return cfg
+
+
+async def _published_row(db, generation):
+    row = (await db.execute(select(generations).where(
+        generations.c.generation == generation))).mappings().one_or_none()
+    if row is None:
+        raise LearningError('Current generation is missing')
+    model_from_bundle(row['bundle'])
+    return row
+
+
+async def _publish(db, cfg, bundle, ledger):
+    # MAX rather than current+1: rollback must not overwrite future generations.
+    next_generation = (await db.scalar(select(func.max(generations.c.generation)))) + 1
+    await db.execute(insert(generations).values(generation=next_generation,
+        bundle=bundle, ledger=ledger, digest=digest(ledger), created_at=_now()))
+    changed = await db.execute(update(config).where(
+        config.c.id == 1, config.c.generation == cfg['generation']
+    ).values(generation=next_generation))
+    if changed.rowcount != 1:
+        raise LearningError('Concurrent generation conflict; retry cycle')
+    return next_generation
+
+
+async def upgrade_personalization(db, policy: RewardPolicy = RewardPolicy()):
+    """Caller owns backup and transaction. Preserve every V1 row and generation."""
+    cfg = await _locked_config(db)
+    previous = await _published_row(db, cfg['generation'])
+    if cfg['policy'] != policy.payload():
+        raise LearningError('Migration policy differs from provisioned lineage')
+    if previous['bundle']['bundle_version'] == 2:
+        return cfg['generation']
+    bundle, ledger = await _reconcile(db, policy, 2)
+    return await _publish(db, cfg, bundle, ledger)
+
+
+async def restore_generation(db, generation: int):
+    """Logical rollback only; never restore/drop customer data or delete V2 rows."""
+    if type(generation) is not int or generation < 0:
+        raise LearningError('Invalid rollback generation')
+    cfg = await _locked_config(db)
+    await _published_row(db, generation)
+    await db.execute(update(config).where(config.c.id == 1,
+        config.c.generation == cfg['generation']).values(generation=generation))
+    return generation
+
+
+async def run_learning_cycle(sessions, *, policy: RewardPolicy = RewardPolicy(),
+                             enabled: bool | None = None) -> int:
+    """Reconcile verified sources and atomically publish immutable V1/V2 state."""
     _require_enabled(enabled)
     try:
         async with sessions.begin() as db:
-            await db.execute(
-                update(config)
-                .where(config.c.id == 1)
-                .values(lock_version=config.c.lock_version + 1)
-            )
-            cfg = (
-                await db.execute(
-                    select(config).where(config.c.id == 1).with_for_update()
-                )
-            ).mappings().one_or_none()
-            if cfg is None:
-                raise LearningError("Learning schema/state is not provisioned")
-            if cfg["policy"] != policy.payload():
-                raise LearningError("Worker policy differs from provisioned lineage")
-
-            source_rows = (
-                await db.execute(
-                    select(bindings).order_by(bindings.c.source_key)
-                )
-            ).mappings().all()
-            grouped: dict[str, dict] = {}
-            for source in source_rows:
-                decision = (
-                    await db.execute(
-                        select(decisions)
-                        .where(decisions.c.id == source["decision_id"])
-                    )
-                ).mappings().one()
-                key = str(decision["id"])
-                group = grouped.setdefault(
-                    key,
-                    {"decision": decision, "eligible": [], "sources": []},
-                )
-                reward, revision, status = await _current_reward(
-                    db, source, decision, policy
-                )
-                group["sources"].append(
-                    [source["source_key"], revision, status]
-                )
-                if reward is not None:
-                    group["eligible"].append(
-                        (reward[0], source["source_key"], reward[1])
-                    )
-
-            learner = SharedLinUCB(
-                CONTEXT_FEATURE_SIZE,
-                CONTEXT_SCHEMA_ID,
-                alpha=0.25,
-                regularization=1.0,
-                purpose="learner",
-            )
-            ledger = []
-            for key, group in sorted(grouped.items()):
-                winner = max(group["eligible"], default=None)
-                reward = winner[2] if winner else None
-                decision = group["decision"]
-                context = DecisionContext(
-                    str(decision["dish_id"]),
-                    decision["schema_id"],
-                    tuple(decision["context"]),
-                )
-                learner.score(context)
-                is_rating = winner is not None and any(
-                    source["kind"] == "rating"
-                    and digest(["interaction", source["source_id"]]) == winner[1]
-                    for source in source_rows
-                    if str(source["decision_id"]) == key
-                )
-                applied = winner is not None and (
-                    reward != 0 or is_rating
-                )
-                if applied:
-                    learner.update(context, reward)
-                ledger.append(
-                    {
-                        "decision_id": key,
-                        "sources": group["sources"],
-                        "reward": reward,
-                        "applied": applied,
-                        "context_digest": digest(list(context.values)),
-                    }
-                )
-
-            ledger_digest = digest(ledger)
-            previous = (
-                await db.execute(
-                    select(generations)
-                    .where(generations.c.generation == cfg["generation"])
-                )
-            ).mappings().one_or_none()
-            if previous is None:
-                raise LearningError("Current generation is missing")
-            bundle = bundle_for(learner)
-            if previous["digest"] == ledger_digest:
-                model_from_bundle(previous["bundle"])
-                if previous["bundle"] != bundle:
-                    raise LearningError("Published model differs from its ledger")
-                return cfg["generation"]
-
-            next_generation = cfg["generation"] + 1
-            await db.execute(
-                insert(generations).values(
-                    generation=next_generation,
-                    bundle=bundle,
-                    ledger=ledger,
-                    digest=ledger_digest,
-                    created_at=_now(),
-                )
-            )
-            changed = await db.execute(
-                update(config)
-                .where(
-                    config.c.id == 1,
-                    config.c.generation == cfg["generation"],
-                )
-                .values(generation=next_generation)
-            )
-            if changed.rowcount != 1:
-                raise LearningError("Concurrent generation conflict; retry cycle")
-            return next_generation
+            cfg = await _locked_config(db)
+            if cfg['policy'] != policy.payload():
+                raise LearningError('Worker policy differs from provisioned lineage')
+            previous = await _published_row(db, cfg['generation'])
+            version = previous['bundle']['bundle_version']
+            bundle, ledger = await _reconcile(db, policy, version)
+            if previous['digest'] == digest(ledger):
+                if previous['bundle'] != bundle:
+                    raise LearningError('Published model differs from its ledger')
+                return cfg['generation']
+            return await _publish(db, cfg, bundle, ledger)
     except LearningError:
         raise
     except (SQLAlchemyError, LinUCBError) as error:
-        raise LearningStorageError(
-            "Learning transaction failed and was rolled back"
-        ) from error
+        raise LearningStorageError('Learning transaction failed and was rolled back') from error

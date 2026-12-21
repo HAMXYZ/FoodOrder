@@ -1,0 +1,23 @@
+
+> foodorder-frontend@0.2.0 test:e2e
+> playwright test
+
+[WebServer] <frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/giang/FoodOrder-new/BE/.venv, got /home/giang/FoodOrder-new/FE/../BE/.venv
+[WebServer] <frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/giang/FoodOrder-new/BE/.venv, got /home/giang/FoodOrder-new/FE/../BE/.venv
+[WebServer] (node:61778) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:62090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout (6.7s)
+  ✓  2 [desktop] › tests/e2e/foodorder.spec.ts:132:1 › recommendation outage preserves authenticated cart and orders (1.8s)
+  ✓  3 [desktop] › tests/e2e/foodorder.spec.ts:146:1 › cart remains usable when admin removes selected options (2.4s)
+(node:66007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [mobile] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout (4.9s)
+  ✓  5 [mobile] › tests/e2e/foodorder.spec.ts:132:1 › recommendation outage preserves authenticated cart and orders (1.6s)
+  ✓  6 [mobile] › tests/e2e/foodorder.spec.ts:146:1 › cart remains usable when admin removes selected options (1.8s)
+
+  6 passed (22.7s)

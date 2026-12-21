@@ -1,0 +1,8 @@
+{
+  "files": [
+    "qa/run_acceptance_e2e.py",
+    "qa/audit_final_acceptance.py",
+    "qa/smoke_render_configuration.py"
+  ],
+  "exit_code": 0
+}

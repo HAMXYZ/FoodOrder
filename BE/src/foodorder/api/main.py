@@ -372,6 +372,16 @@ async def add_cart(data: CartAdd, user=USER, db=DB):
     _, options = await priced_options(db,dish,data.model_dump())
     signature = digest(json.dumps([str(dish.id),options],sort_keys=True,ensure_ascii=False))
     item = await db.scalar(select(CartItem).where(CartItem.user_id == user.id,CartItem.signature == signature))
+    if data.request_key:
+        previous = await db.scalar(select(Interaction).where(
+            Interaction.user_id == user.id,
+            Interaction.source_key == 'cart:' + data.request_key,
+        ))
+        if previous:
+            if (previous.kind != 'cart' or previous.dish_id != dish.id
+                    or previous.quantity != data.quantity or item is None):
+                raise HTTPException(409, 'Mã yêu cầu thêm giỏ đã được sử dụng. Vui lòng tải lại giỏ hàng.')
+            return await cart_dict(db, user.id)
     if item:
         if item.quantity + data.quantity > 99:
             raise HTTPException(422,'Số lượng tối đa là 99')
@@ -494,7 +504,12 @@ async def change_status(order_id: UUID,data: StatusChange,user=ADMIN,db=DB):
         raise HTTPException(409,'Không thể chuyển trạng thái đơn theo yêu cầu')
     if data.status == 'cancelled' and not data.reason:
         raise HTTPException(422,'Vui lòng nhập lý do từ chối')
-    result = await db.execute(update(Order).where(Order.id == order_id,Order.order_status == previous).values(order_status=OrderStatus(data.status)))
+    values = dict(order_status=OrderStatus(data.status))
+    if data.payment_received:
+        if data.status != 'completed' or order.payment_method != PaymentMethod.COD:
+            raise HTTPException(422, 'Chỉ xác nhận thu tiền khi hoàn thành đơn COD')
+        values['payment_status'] = PaymentStatus.PAID
+    result = await db.execute(update(Order).where(Order.id == order_id,Order.order_status == previous).values(**values))
     if result.rowcount != 1:
         raise HTTPException(409,'Đơn đã được xử lý bởi phiên khác')
     details = await db.get(OrderDetails,order_id)

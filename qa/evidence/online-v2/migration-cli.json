@@ -1,0 +1,136 @@
+{
+  "local_only": true,
+  "fixture_database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+  "commands": [
+    {
+      "command": [
+        "/home/giang/FoodOrder-new/BE/scripts/migrate_linucb_personalization.py",
+        "--database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--confirm-database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--action",
+        "status"
+      ],
+      "result": {
+        "action": "status",
+        "database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "from_generation": 1,
+        "from_version": 1,
+        "to_generation": 1,
+        "to_version": 1
+      }
+    },
+    {
+      "command": [
+        "/home/giang/FoodOrder-new/BE/scripts/migrate_linucb_personalization.py",
+        "--database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--confirm-database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--action",
+        "upgrade",
+        "--backup-dir",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups"
+      ],
+      "result": {
+        "action": "upgrade",
+        "database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "from_generation": 1,
+        "from_version": 1,
+        "backup": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups/legacy-fixture-before-upgrade-20261220T153331734783Z-b61b2b73.db",
+        "backup_sha256": "7a895b411efd6b587fed96f7a98cac8935f6b8ace849ef7ddff1c299c8776a75",
+        "to_generation": 2,
+        "to_version": 2,
+        "state": "committed"
+      }
+    },
+    {
+      "command": [
+        "/home/giang/FoodOrder-new/BE/scripts/migrate_linucb_personalization.py",
+        "--database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--confirm-database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--action",
+        "rollback",
+        "--backup-dir",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups",
+        "--target-generation",
+        "1"
+      ],
+      "result": {
+        "action": "rollback",
+        "database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "from_generation": 2,
+        "from_version": 2,
+        "backup": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups/legacy-fixture-before-rollback-20261220T153332540196Z-a32669a5.db",
+        "backup_sha256": "57be6d16068b2c8e511b454103cc6c975cc6bf8dd632c683b5cad8b5c05bdbbe",
+        "to_generation": 1,
+        "to_version": 1,
+        "state": "committed"
+      }
+    },
+    {
+      "command": [
+        "/home/giang/FoodOrder-new/BE/scripts/migrate_linucb_personalization.py",
+        "--database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--confirm-database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--action",
+        "upgrade",
+        "--backup-dir",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups"
+      ],
+      "result": {
+        "action": "upgrade",
+        "database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "from_generation": 1,
+        "from_version": 1,
+        "backup": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups/legacy-fixture-before-upgrade-20261220T153333281846Z-37ea7757.db",
+        "backup_sha256": "e38cc820289dd525bc533a8d028606e20b64e1e1b9faf547da978d1462b2bc51",
+        "to_generation": 3,
+        "to_version": 2,
+        "state": "committed"
+      }
+    },
+    {
+      "command": [
+        "/home/giang/FoodOrder-new/BE/scripts/migrate_linucb_personalization.py",
+        "--database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--confirm-database",
+        "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "--action",
+        "status"
+      ],
+      "result": {
+        "action": "status",
+        "database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+        "from_generation": 3,
+        "from_version": 2,
+        "to_generation": 3,
+        "to_version": 2
+      }
+    }
+  ],
+  "backup_integrity": [
+    {
+      "path": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups/legacy-fixture-before-upgrade-20261220T153331734783Z-b61b2b73.db",
+      "quick_check": "ok"
+    },
+    {
+      "path": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups/legacy-fixture-before-rollback-20261220T153332540196Z-a32669a5.db",
+      "quick_check": "ok"
+    },
+    {
+      "path": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/backups/legacy-fixture-before-upgrade-20261220T153333281846Z-37ea7757.db",
+      "quick_check": "ok"
+    }
+  ],
+  "post_migration_orders_preserved": 2,
+  "users_preserved": 1,
+  "no_ddl": true,
+  "final_version": 2
+}

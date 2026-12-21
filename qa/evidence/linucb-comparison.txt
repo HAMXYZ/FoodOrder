@@ -1,0 +1,52 @@
+{
+  "training_rows": 366,
+  "holdout_rows": 108,
+  "users_evaluated": 29,
+  "users_with_train_after_test": 40,
+  "metrics": {
+    "full_unseen_catalog": {
+      "Random": {
+        "ndcg_at_5": 0.239615,
+        "recall_at_5": 0.390805,
+        "precision_at_5": 0.103448
+      },
+      "Popularity": {
+        "ndcg_at_5": 0.222034,
+        "recall_at_5": 0.304598,
+        "precision_at_5": 0.103448
+      },
+      "Greedy": {
+        "ndcg_at_5": 0.204045,
+        "recall_at_5": 0.33908,
+        "precision_at_5": 0.103448
+      },
+      "LinUCB": {
+        "ndcg_at_5": 0.247222,
+        "recall_at_5": 0.390805,
+        "precision_at_5": 0.117241
+      }
+    },
+    "judged_holdout_only": {
+      "Random": {
+        "ndcg_at_5": 0.825525,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      },
+      "Popularity": {
+        "ndcg_at_5": 0.793402,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      },
+      "Greedy": {
+        "ndcg_at_5": 0.837954,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      },
+      "LinUCB": {
+        "ndcg_at_5": 0.835799,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.517241
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-21T05:01:43.183202+00:00",
+  "reason": "Remove runtime test credentials before authorized GitHub publication",
+  "data_scope": "Historical failure logs from disposable local test databases; no production credentials identified",
+  "results_and_metrics_changed": false,
+  "historical_manifests_rewritten": false,
+  "original_reports_preserved_privately": true,
+  "files": {
+    "qa/evidence/cart-options-before.txt": {
+      "original_sha256": "65b73d0b40ab8990f6cc10fc860d0b043772dd700acc26a4b4afcd674ae76ebd",
+      "published_sha256": "12d377366edfae06f69a8a97a3bbbedba90fc07b8d8e365841f10dea68bc613e",
+      "bearer_value_occurrences_removed": 2,
+      "password_field_occurrences_removed": 1
+    },
+    "qa/evidence/regressions-before.txt": {
+      "original_sha256": "c8ffbb0d4bd883d5463918a733244bf030155d986dc544a112674f4c78a80ab5",
+      "published_sha256": "4513aab7ff6c47d8c072c890521947a92bcd9e8f2c90e57a79767a1c03f010c2",
+      "bearer_value_occurrences_removed": 9,
+      "password_field_occurrences_removed": 6
+    },
+    "qa/evidence/shared-personalization-known-failure.txt": {
+      "original_sha256": "4076adb303d8826f5cf323f3dbe2f47f8a6c8b848d6164121e20cd1bae39e243",
+      "published_sha256": "336289fbbebc95bfe91c01ab3af84f2c20370cb3dd594f5b07311529fc32a29a",
+      "bearer_value_occurrences_removed": 1,
+      "password_field_occurrences_removed": 0
+    }
+  }
+}

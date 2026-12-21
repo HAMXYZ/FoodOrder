@@ -1,0 +1,1 @@
+Local BE root/start/PORT, health DB query, 34 catalog items and HTTPS-origin CORS: verified

@@ -1,0 +1,33 @@
+{
+  "updated_utc": "2026-12-21T04:49:35.845110+00:00",
+  "decision": "NO-GO pending actual Render and production data checks",
+  "render_connection_available": false,
+  "render_cli_or_credentials_available": false,
+  "user_read_only_connection_intent_received": true,
+  "production_configuration_changed": false,
+  "production_database_inspected": false,
+  "production_migration_executed": false,
+  "accepted_manifest_entries_unchanged": 61,
+  "existing_workspace_files_unchanged": 414,
+  "added_read_only_preflight_tests_passed": 9,
+  "preflight_scope": "synthetic local SQLite snapshots only",
+  "public_frontend_status": 429,
+  "public_request_attempts": 1,
+  "retry_performed": false,
+  "algorithm_or_application_code_changed": false,
+  "docs": "docs/RENDER_RELEASE_PLAN.md",
+  "pending": [
+    "active Render connection/service IDs and deployed SHA",
+    "database vendor/schema/backup/mount",
+    "real model lineage/contexts and migration rehearsal",
+    "learner process/schedule on the same DB",
+    "Render429 account root cause",
+    "approved backup/rollback window and release commit"
+  ],
+  "production_push_deploy_restart_learner_or_migration_performed": false,
+  "last_connection_check": {
+    "plugin_installed": false,
+    "render_tools_exposed": 0
+  },
+  "local_fixture_migrations_and_learning_used_only_by_tests": true
+}

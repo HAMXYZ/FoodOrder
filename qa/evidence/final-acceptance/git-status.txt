@@ -1,0 +1,36 @@
+ M BE/.env.example
+ M BE/requirements-lock.txt
+ M BE/requirements.txt
+ M BE/scripts/migrate_linucb_learning.py
+ M BE/src/foodorder/api/main.py
+ M BE/src/foodorder/core/database.py
+ M BE/src/foodorder/services/assistant_logic.py
+ M BE/src/foodorder/services/chat.py
+ M BE/src/foodorder/services/commerce.py
+ M BE/src/foodorder/services/demo_ratings.py
+ M BE/src/foodorder/services/linucb_core.py
+ M BE/src/foodorder/services/linucb_learning.py
+ M BE/src/foodorder/validators/contracts.py
+ M BE/tests/test_backlog.py
+ M FE/package-lock.json
+ M FE/package.json
+ M FE/src/app/foodorder.css
+ M FE/src/components/food/full-app.tsx
+ M FE/src/lib/api.ts
+ M README.md
+?? BE/experiments/
+?? BE/scripts/compare_linucb.py
+?? BE/scripts/compare_online_linucb.py
+?? BE/scripts/migrate_linucb_personalization.py
+?? BE/src/foodorder/services/linucb_migration.py
+?? BE/src/foodorder/services/linucb_personalization.py
+?? BE/tests/test_bandit_simulation.py
+?? BE/tests/test_linucb_personalization.py
+?? BE/tests/test_linucb_quality_experiments.py
+?? BE/tests/test_qa_units.py
+?? FE/playwright.config.ts
+?? FE/playwright.online.config.ts
+?? FE/tests/
+?? QA_REPORT.md
+?? docs/
+?? qa/

@@ -1,0 +1,10 @@
+{
+  "candidate": "Hybrid18_Popularity_tuned",
+  "replace_v2": false,
+  "evidence_gate": {
+    "simultaneous_ci_and_effect": false,
+    "nondegenerate_linucb": false,
+    "functionality": true,
+    "core_latency": true
+  }
+}

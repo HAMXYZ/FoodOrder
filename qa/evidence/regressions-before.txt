@@ -1,0 +1,173 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_QA_cart_retry_is_idempotent _______________________
+
+client = <starlette.testclient.TestClient object at 0x7df43b6f5550>
+customer = ({'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}, {'id': 'f7021a24-7a25-4e80-9cc3-2ba1823235f9...: '944a19810dbf48189c6978cf0f150a54@example.com', 'phone_number': '0901234567', 'password': '[REDACTED_TEST_PASSWORD]', ...})
+
+    def test_QA_cart_retry_is_idempotent(client, customer):
+        h, u, _ = customer
+        d = dish(client)
+        key = uuid.uuid4().hex
+        first = ok(add(client, h, d, quantity=2, request_key=key))
+        second = ok(add(client, h, d, quantity=2, request_key=key))
+>       assert second == first
+E       AssertionError: assert {'items': [{'...ount': 0, ...} == {'items': [{'...ount': 0, ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'final_amount': 100000.0} != {'final_amount': 50000.0}
+E         {'total_amount': 100000.0} != {'total_amount': 50000.0}
+E         {'items': [{'id': '029fe8ac-6a10-48fd-b88d-a7567caadbf0', 'dish': {'id': 'f10e6aca-2d05-57b7-b744-6b63647d0b7a', 'name...price': 25000.0, ...}, 'quantity': 4, 'options': {'size': 'S', 'toppings': [], 'topping_names': [], 'note': ''}, ...}]} != {'items': [{'id': '029fe8ac-6a10-48fd-b88d-a7567caadbf0', 'dish': {'id': 'f10e6aca-2d05-57b7-b744-6b63647d0b7a', 'name...price': 25000.0, ...}, 'quantity': 2, 'opt...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+BE/tests/test_backlog.py:826: AssertionError
+___________ test_QA_cart_retry_after_checkout_cannot_recreate_items ____________
+
+client = <starlette.testclient.TestClient object at 0x7df43b6f5550>
+customer = ({'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}, {'id': '7fc88c7a-ce67-4b6e-a171-3c28eeac7ba4...: 'd07b4c4cf66941d7aa0bbeef3065da90@example.com', 'phone_number': '0901234567', 'password': '[REDACTED_TEST_PASSWORD]', ...})
+
+    def test_QA_cart_retry_after_checkout_cannot_recreate_items(client, customer):
+        h, _, _ = customer
+        d = dish(client)
+        key = uuid.uuid4().hex
+        ok(add(client, h, d, request_key=key))
+        ok(checkout(client, h), 201)
+>       assert add(client, h, d, request_key=key).status_code == 409
+E       AssertionError: assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = add(<starlette.testclient.TestClient object at 0x7df43b6f5550>, {'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}, {'id': 'f10e6aca-2d05-57b7-b744-6b63647d0b7a', 'name': 'Bánh mì thịt nướng', 'description': 'Vỏ giòn rụm, thịt nướng sả, đồ chua, dưa leo, ngò và tương ớt nhà làm.', 'base_price': 25000.0, ...}, request_key='964f9cc34b3c4a83a111bb2e146015c1')
+
+BE/tests/test_backlog.py:839: AssertionError
+___________________ test_QA_cod_completion_confirms_payment ____________________
+
+client = <starlette.testclient.TestClient object at 0x7df43b6f5550>
+customer = ({'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}, {'id': '2ee81e8b-1b70-4507-8b26-ef928c84e4c3...: '9e23d15d5e244eda95d03b629995b385@example.com', 'phone_number': '0901234567', 'password': '[REDACTED_TEST_PASSWORD]', ...})
+admin = {'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}
+
+    def test_QA_cod_completion_confirms_payment(client, customer, admin):
+        h, _, _ = customer
+        order, _ = completed(client, h, admin)
+        current = ok(client.get('/api/orders/' + order['id'], headers=h))
+>       assert current['payment_status'] == 'paid'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'payment_status'
+
+BE/tests/test_backlog.py:847: KeyError
+____________ test_QA_catalog_change_changes_recommendation_revision ____________
+
+client = <starlette.testclient.TestClient object at 0x7df43b6f5550>
+customer = ({'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}, {'id': '146ff0bd-1d3f-4e14-b027-83013a87e8a2...: 'fe74a43d04f341819f5b7c68d119f30f@example.com', 'phone_number': '0901234567', 'password': '[REDACTED_TEST_PASSWORD]', ...})
+admin = {'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}
+
+    def test_QA_catalog_change_changes_recommendation_revision(client, customer, admin):
+        h, _, _ = customer
+        before = ok(client.get('/api/recommendations?limit=50', headers=h))
+        d = before['items'][0]
+        ok(client.patch('/api/admin/dishes/' + d['id'] + '/availability',
+                        headers=admin, json={'is_available': False}))
+        try:
+            after = ok(client.get('/api/recommendations?limit=50', headers=h))
+>           assert after['revision'] != before['revision']
+E           AssertionError: assert '4f53cda18c2baa0c' != '4f53cda18c2baa0c'
+
+BE/tests/test_backlog.py:858: AssertionError
+_____________ test_QA_online_cod_purchase_and_rating_reach_learner _____________
+
+client = <starlette.testclient.TestClient object at 0x7df43b6f5550>
+customer = ({'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}, {'id': '5e50614b-897f-482f-a71c-77d56984bdc8...: 'da5708c3b2444c619f78a037f2730709@example.com', 'phone_number': '0901234567', 'password': '[REDACTED_TEST_PASSWORD]', ...})
+admin = {'Authorization': 'Bearer [REDACTED_TEST_TOKEN]'}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7df43a470d60>
+
+    def test_QA_online_cod_purchase_and_rating_reach_learner(client, customer, admin, monkeypatch):
+        h, _, _ = customer
+        async def provision():
+            async with engine.begin() as connection:
+                await connection.run_sync(learning_metadata.create_all)
+            async with AsyncSessionLocal.begin() as db:
+                await provision_state(db)
+        client.portal.call(provision)
+        monkeypatch.setenv('FOODORDER_ONLINE_LEARNING', '1')
+        recommendation = ok(client.get('/api/recommendations?limit=1', headers=h))
+        d = recommendation['items'][0]
+        ok(add(client, h, d, request_key=uuid.uuid4().hex, decision_id=d['decision_id']))
+        order = ok(checkout(client, h), 201)
+        path = '/api/admin/orders/' + order['id'] + '/status'
+        ok(client.patch(path, headers=admin, json={'status': 'preparing'}))
+        ok(client.patch(path, headers=admin, json={'status': 'completed'}))
+        ok(client.put('/api/dishes/' + d['id'] + '/reviews', headers=h,
+                      json={'order_id': order['id'], 'stars': 1}))
+        async def verify():
+            async with AsyncSessionLocal() as db:
+                kinds = (await db.scalars(select(bindings.c.kind).where(
+                    bindings.c.decision_id == uuid.UUID(d['decision_id'])))).all()
+                assert set(kinds) == {'cart', 'purchase', 'rating'}
+            generation = await run_learning_cycle(AsyncSessionLocal, enabled=True)
+            from foodorder.models.linucb_learning_store import generations
+            async with AsyncSessionLocal() as db:
+                ledger = await db.scalar(select(generations.c.ledger).where(
+                    generations.c.generation == generation))
+                entry = next(e for e in ledger if e['decision_id'] == d['decision_id'])
+                assert entry['reward'] == -.5 and entry['applied']
+>       client.portal.call(verify)
+
+BE/tests/test_backlog.py:895: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+BE/.venv/lib/python3.14/site-packages/anyio/from_thread.py:340: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:450: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/concurrent/futures/_base.py:395: in __get_result
+    raise self._exception
+BE/.venv/lib/python3.14/site-packages/anyio/from_thread.py:265: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def verify():
+        async with AsyncSessionLocal() as db:
+            kinds = (await db.scalars(select(bindings.c.kind).where(
+                bindings.c.decision_id == uuid.UUID(d['decision_id'])))).all()
+>           assert set(kinds) == {'cart', 'purchase', 'rating'}
+E           AssertionError: assert {'cart'} == {'cart', 'purchase', 'rating'}
+E             
+E             Extra items in the right set:
+E             'rating'
+E             'purchase'
+E             Use -v to get more diff
+
+BE/tests/test_backlog.py:887: AssertionError
+___________________ test_QA_login_preserves_password_spaces ____________________
+
+client = <starlette.testclient.TestClient object at 0x7df43b6f5550>
+
+    def test_QA_login_preserves_password_spaces(client):
+        data = dict(full_name='QA spaces', email=uuid.uuid4().hex + '@example.com',
+                    phone_number='0901234567', password='  password with spaces  ',
+                    confirm_password='  password with spaces  ')
+        ok(client.post('/api/auth/register', json=data), 201)
+>       assert client.post('/api/auth/login', json={'email': data['email'],
+                                                   'password': data['password'].strip()}).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = post('/api/auth/login', json={'email': '2f021b2e0cad4cdcaa7839dcad53b093@example.com', 'password': '[REDACTED_TEST_PASSWORD]'})
+E        +      where post = <starlette.testclient.TestClient object at 0x7df43b6f5550>.post
+
+BE/tests/test_backlog.py:903: AssertionError
+=============================== warnings summary ===============================
+BE/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/giang/FoodOrder-new/BE/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED BE/tests/test_backlog.py::test_QA_cart_retry_is_idempotent - Assertion...
+FAILED BE/tests/test_backlog.py::test_QA_cart_retry_after_checkout_cannot_recreate_items
+FAILED BE/tests/test_backlog.py::test_QA_cod_completion_confirms_payment - Ke...
+FAILED BE/tests/test_backlog.py::test_QA_catalog_change_changes_recommendation_revision
+FAILED BE/tests/test_backlog.py::test_QA_online_cod_purchase_and_rating_reach_learner
+FAILED BE/tests/test_backlog.py::test_QA_login_preserves_password_spaces - As...
+6 failed, 98 deselected, 1 warning in 2.83s

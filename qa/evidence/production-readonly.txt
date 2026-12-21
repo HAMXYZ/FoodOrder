@@ -1,0 +1,18 @@
+GET https://foodorder-frontend-q7hn.onrender.com/
+HTTP/2 429 
+date: Sun, 20 Dec 2026 14:50:55 GMT
+content-type: text/plain; charset=utf-8
+rndr-id: 71f9bcb6-9c8f-457e
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-render-routing: hibernate-rate-limited
+cf-cache-status: DYNAMIC
+server: cloudflare
+cf-ray: a6cf764f9d4185e9-HKG
+alt-svc: h3=":443"; ma=86400
+
+
+Body:
+Too Many Requests
+
+No credentials or production mutations used.

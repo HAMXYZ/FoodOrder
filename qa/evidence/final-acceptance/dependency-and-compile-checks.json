@@ -1,0 +1,14 @@
+[
+  {
+    "check": "pip-check",
+    "exit_code": 0
+  },
+  {
+    "check": "npm-ls",
+    "exit_code": 0
+  },
+  {
+    "check": "python-build-check",
+    "exit_code": 0
+  }
+]
