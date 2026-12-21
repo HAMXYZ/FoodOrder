@@ -1,0 +1,120 @@
+
+> foodorder-frontend@0.2.0 test:e2e
+> playwright test --project=mobile --grep real browser
+
+[WebServer] <frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/giang/FoodOrder-new/BE/.venv, got /home/giang/FoodOrder-new/FE/../BE/.venv
+[WebServer] <frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/giang/FoodOrder-new/BE/.venv, got /home/giang/FoodOrder-new/FE/../BE/.venv
+[WebServer] (node:56443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:56460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Admin viewport {"innerWidth":743,"innerHeight":1514,"clientWidth":412,"scrollWidth":743,"visualViewport":{"width":412,"height":839,"scale":1},"overflow":[{"tag":"BUTTON","cls":"","rect":{"x":650.828125,"y":466,"width":92.234375,"height":41.5,"top":466,"right":743.0625,"bottom":507.5,"left":650.828125}}]}
+Admin dialog geometry [
+  {
+    rect: {
+      x: 46.5,
+      y: 385.875,
+      width: 650,
+      height: 742.25,
+      top: 385.875,
+      right: 696.5,
+      bottom: 1128.125,
+      left: 46.5
+    },
+    scrollTop: 0,
+    scrollHeight: 742,
+    clientHeight: 742,
+    buttons: [ [Object], [Object], [Object] ]
+  }
+]
+  ✘  1 [mobile] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout (11.4s)
+
+
+  1) [mobile] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout 
+
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Xác nhận và chế biến', exact: true })
+        - locator resolved to <button class="fo-primary">Xác nhận và chế biến</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h2>Đơn FD261220BB0BB3237D</h2> from <div class="fo-dialog-head">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="fo-between fo-order-total">…</div> intercepts pointer events
+      - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h2>Đơn FD261220BB0BB3237D</h2> from <div class="fo-dialog-head">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" class="fo-dialog">…</dialog> intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="fo-between fo-order-total">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <h2>Đơn FD261220BB0BB3237D</h2> from <div class="fo-dialog-head">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" class="fo-dialog">…</dialog> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" class="fo-dialog">…</dialog> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      101 |   }))));
+      102 |   try {
+    > 103 |     await adminPage.getByRole('button', { name: 'Xác nhận và chế biến', exact: true }).click({ timeout: 5000 });
+          |                                                                                        ^
+      104 |   } catch (error) {
+      105 |     await adminPage.screenshot({ path: `../qa/evidence/${info.project.name}-admin-failure.png`, fullPage: true });
+      106 |     console.log('Admin dialog geometry', await adminPage.locator('dialog').evaluateAll(dialogs => dialogs.map(dialog => ({
+        at /home/giang/FoodOrder-new/FE/tests/e2e/foodorder.spec.ts:103:88
+
+    Error Context: test-results/foodorder-real-browser-com-e362a--recommendations-and-logout-mobile/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/foodorder-real-browser-com-e362a--recommendations-and-logout-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/foodorder-real-browser-com-e362a--recommendations-and-logout-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [mobile] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout 

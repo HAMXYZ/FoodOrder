@@ -1,0 +1,11 @@
+model,core_score_us_p50,core_score_us_p95,fit_cohort_ms,feature_build_cohort_ms,microbenchmark_samples,excludes
+Random,1.7715,2.0566999999999984,,,570,Precomputed train popularity; DB/HTTP/auth/JSON excluded as for model kernels
+Popularity,1.142,1.4471999999999998,,,570,Precomputed train popularity; DB/HTTP/auth/JSON excluded as for model kernels
+LinUCB_v1,28.347,39.48045,1.581393,6.154303,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+LinUCB_v2,55.0,104.47144999999996,9.184942,31.062633,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+Greedy,52.960499999999996,73.6351,9.410486,31.17426,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+Catalog35_ablation,17.222,23.952099999999998,1.456062,1.635997,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+V2_no_decay_ablation,51.588499999999996,80.85999999999989,5.19146,29.22849,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+Hybrid18_Popularity_tuned,12.737,14.534149999999999,1.099809,29.303896,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+Reduced18_tuned,11.8535,17.704549999999998,0.898354,30.386352,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"
+Regularized91_tuned,54.9825,72.8267,5.612788,33.609118,570,"DB, HTTP, auth, decision logging and JSON serialization; batch NumPy kernel for every variant"

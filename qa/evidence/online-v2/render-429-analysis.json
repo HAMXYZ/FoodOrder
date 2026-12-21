@@ -1,0 +1,36 @@
+{
+  "observed_response_utc": "2026-12-20T14:50:55Z",
+  "service_url": "https://foodorder-frontend-q7hn.onrender.com/",
+  "source_evidence": "qa/evidence/production-readonly.txt",
+  "production_requests_in_followup": 0,
+  "observed": {
+    "status": 429,
+    "routing": "hibernate-rate-limited",
+    "cache": "DYNAMIC",
+    "content_type": "text/plain",
+    "body": "Too Many Requests"
+  },
+  "conclusion": "Evidence points to Render routing/hibernation throttling before application HTML is served; exact workspace quota, trigger and current status require owner-side logs/metrics.",
+  "code_evidence": {
+    "application_429_handler": false,
+    "provider_429_mapped_to": 503,
+    "frontend_poll_seconds": 10
+  },
+  "not_confirmed": [
+    "service compute plan",
+    "workspace usage/quota",
+    "spin-up/restart history",
+    "current deployed commit",
+    "current error status"
+  ],
+  "connection_state": "Render connection not confirmed; no private service logs accessed",
+  "next_read_only_checks": [
+    "service events and request logs around observed_response_utc",
+    "instance hours and inbound traffic usage",
+    "startup/restart errors and deployment events"
+  ],
+  "sources": [
+    "https://render.com/docs/troubleshooting-deploys",
+    "https://render.com/docs/free"
+  ]
+}

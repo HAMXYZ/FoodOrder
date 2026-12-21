@@ -1,0 +1,32 @@
+Validation candidates 60/420
+Validation candidates 120/420
+Validation candidates 180/420
+Validation candidates 240/420
+Validation candidates 300/420
+Validation candidates 360/420
+Validation candidates 420/420
+{
+  "spec": {
+    "family": "Hybrid18_Popularity_tuned",
+    "feature": "reduced18",
+    "alpha": 0.0,
+    "regularization": 0.1,
+    "decay": 1.0,
+    "blend": 0.1,
+    "pooled": false
+  },
+  "metrics": {
+    "users": 36,
+    "positive_users": 22,
+    "ndcg_at5": 0.24851089237581966,
+    "hit_rate_at5": 0.5,
+    "recall_at5": 0.3333333333333333,
+    "precision_at5": 0.12727272727272732,
+    "hit_rate_at5_all_users": 0.3055555555555556,
+    "observed_reward_conditional_at5": 0.28846153846153844,
+    "reward_label_coverage_at5": 0.14444444444444443,
+    "observed_reward_labels": 26,
+    "online_reward": null,
+    "cumulative_regret": null
+  }
+}

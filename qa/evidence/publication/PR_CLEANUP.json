@@ -1,0 +1,30 @@
+{
+  "reviewed_commit": "dee46debbe27e049b56a2f318d896ee6f41c8e43",
+  "created_utc": "2026-12-21T05:27:39.445422+00:00",
+  "removed_files": {
+    "qa/evidence/final-acceptance/e2e-environment-failure/e2e-existing-artifacts/.last-run.json": {
+      "original_sha256": "c0d2532de13ef8749e06e29253a284ee7d4a64524f5e2c310397d765b12dafbb",
+      "reason": "Transient Playwright last-run cache; authoritative E2E JSON/logs remain",
+      "published_state": "absent"
+    },
+    "qa/evidence/final-acceptance/e2e-existing-artifacts/.last-run.json": {
+      "original_sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "reason": "Transient Playwright last-run cache; authoritative E2E JSON/logs remain",
+      "published_state": "absent"
+    },
+    "qa/evidence/final-acceptance/e2e-online-artifacts/.last-run.json": {
+      "original_sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "reason": "Transient Playwright last-run cache; authoritative E2E JSON/logs remain",
+      "published_state": "absent"
+    }
+  },
+  "config_changes": {
+    ".gitignore": {
+      "original_sha256": "883504fe06eb819559978759dbd05b96e524125275ac165ee61254a052bd9032",
+      "published_sha256": "6f605fa3701e5c75d9408a61e46781abc9f6a87014637393eea396d9bbd691b3"
+    }
+  },
+  "historical_manifests_rewritten": false,
+  "application_algorithm_or_metrics_changed": false,
+  "experiments_rerun": false
+}

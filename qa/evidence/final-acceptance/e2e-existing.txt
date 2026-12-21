@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [desktop] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout (5.9s)
+  ✓  2 [desktop] › tests/e2e/foodorder.spec.ts:132:1 › recommendation outage preserves authenticated cart and orders (1.6s)
+  ✓  3 [desktop] › tests/e2e/foodorder.spec.ts:146:1 › cart remains usable when admin removes selected options (2.0s)
+  ✓  4 [mobile] › tests/e2e/foodorder.spec.ts:43:1 › real browser commerce, admin, reviews, recommendations and logout (4.7s)
+  ✓  5 [mobile] › tests/e2e/foodorder.spec.ts:132:1 › recommendation outage preserves authenticated cart and orders (1.4s)
+  ✓  6 [mobile] › tests/e2e/foodorder.spec.ts:146:1 › cart remains usable when admin removes selected options (1.7s)
+
+  6 passed (21.1s)

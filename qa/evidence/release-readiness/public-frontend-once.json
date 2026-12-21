@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-21T04:41:59.395002+00:00",
+  "url": "https://foodorder-frontend-q7hn.onrender.com/",
+  "method": "GET",
+  "attempts": 1,
+  "retry_performed": false,
+  "redirect_followed": false,
+  "cookies_or_auth_sent": false,
+  "status": 429,
+  "headers": {
+    "date": "Mon, 21 Dec 2026 04:42:00 GMT",
+    "content-type": "text/plain; charset=utf-8",
+    "server": "cloudflare",
+    "x-render-routing": "hibernate-rate-limited",
+    "cf-cache-status": "DYNAMIC",
+    "rndr-id": "f8a45933-df14-420c"
+  },
+  "body_bytes_read": 18,
+  "body_sha256": "ad718123430d2b7e7eee71a7e96c2357373d1d2d44c66479deb3db26b9fb3944",
+  "body_marker": "Too Many Requests",
+  "account_specific_root_cause_verified": false
+}

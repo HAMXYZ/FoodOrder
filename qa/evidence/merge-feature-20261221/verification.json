@@ -1,0 +1,79 @@
+{
+  "verified_at_utc": "2026-12-21T06:03:10.448724+00:00",
+  "target_branch": "feature/foodorder-full-implementation",
+  "parents": {
+    "HEAD": "db06e7ee9f5a64b40630dc0e2f1ff8a4b6853711",
+    "MERGE_HEAD": "6149c77097a0d47ff6849ef4d69f65060d6a9b5b",
+    "main": "a8e3f3505c5d89461396eacdef2c00afb7b16e3a"
+  },
+  "backend_tests_passed": 148,
+  "backend_excluded": [
+    "BE/tests/test_bandit_simulation.py",
+    "BE/tests/test_linucb_quality_experiments.py"
+  ],
+  "new_backend_regression_cases": 5,
+  "browser_stats": {
+    "existing": {
+      "startTime": "2026-12-21T06:01:23.268Z",
+      "duration": 18144.81,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "online": {
+      "startTime": "2026-12-21T06:01:41.996Z",
+      "duration": 7740.911,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "frontend_typecheck": "passed",
+  "frontend_build": "passed",
+  "npm_ci": "passed",
+  "pip_check": "passed",
+  "preservation": {
+    "protected_linucb_files": [
+      "BE/src/foodorder/models/linucb_learning_store.py",
+      "BE/src/foodorder/services/linucb_core.py",
+      "BE/src/foodorder/services/linucb_learning.py",
+      "BE/src/foodorder/services/linucb_migration.py",
+      "BE/src/foodorder/services/linucb_personalization.py",
+      "BE/src/foodorder/services/recommendation_model.py"
+    ],
+    "feature_only_files_preserved": 21,
+    "qa_only_files_preserved": 261,
+    "qa_only_test_extended": "FE/tests/e2e/foodorder.spec.ts",
+    "lock_consistent": true,
+    "experiments_rerun": false
+  },
+  "initial_attempts": [
+    {
+      "reason": "Browser shared libraries missing; no business steps ran",
+      "failed": 6
+    },
+    {
+      "reason": "New test locator used getByLabel exact lookup; replaced by accessible combobox role; no production code changed",
+      "failed": 2,
+      "passed": 4
+    }
+  ],
+  "local_only": true,
+  "push_performed": false,
+  "auto_deploy_verified": false,
+  "render_cli_or_connector_available": false,
+  "main_modified": false,
+  "production_database_access": false,
+  "linucb_experiments_rerun": false,
+  "source_sha256": {
+    ".gitignore": "148674f3c4a51b1e319ca0f898d5e2ea654881f598ee4ef25550cbf1d04417f2",
+    "BE/src/foodorder/services/commerce.py": "75f6f40f47b91c2420343ca6904b99c189a405fbf9a8611303b85c8c60b645c8",
+    "BE/tests/test_backlog.py": "23a79c9b94fcb4641e37f55797b23472f68323beec800159584950c98b02039b",
+    "FE/package.json": "c1d322fcba7b63cd000b339db3cfbf7801a2c50271c42b7203337aa8531bddb0",
+    "FE/package-lock.json": "dce597e1c9fcd252bd71918e47dbea7d6739706f5938ca361e3dec2fadb47dc4",
+    "FE/src/lib/api.ts": "6b834c92ff380a2dd2f91a38b9cf87809f6cfbdafbd5118f5416ffe36020b671",
+    "FE/tests/e2e/foodorder.spec.ts": "e88bfd937b80c93e9cf94fc9d966e90fccdcabe0427d38b77f2058289510ab7c"
+  }
+}

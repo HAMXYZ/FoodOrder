@@ -1,0 +1,18 @@
+{
+  "README.md": "372161b0eda8a6a9aa6da586107a842d1a3ccf62b068f892d639b150488e7e36",
+  "backend-junit.xml": "46f2e8da1df6a352345960fb08894520d808339f11b10e80b58910bc54fe892e",
+  "backend-tests.txt": "7a1c0f52c22a79f19812ef09a5c6ce77321703db7b66f44eada20e43b3a06fa9",
+  "e2e-existing-results.json": "6c2fda05267314b45f8cb554f02d1a52c836a70a108b2f4a3a6c558e0739d8ca",
+  "e2e-existing-run.json": "9d1bc1d164e5e716026614d5590894e3a68bd53b309e14b2c4ac0d6ec46b28ff",
+  "e2e-existing.txt": "5ad9e33c13f28fd1dc403bc682748bc91bf419748139e066d4e4fdba1f12f454",
+  "e2e-online-results.json": "a87081dc2302914651998f0c2f3bfa0dbfdd76907bde51ba035bec8cf4ad1416",
+  "e2e-online-run.json": "5de5b3156064bd4a9381a4d550aec7d8e60d3e1a1b79d2febd6d753bd07b6c94",
+  "e2e-online.txt": "bd94c9670efc742f62b105ed5b115156b7f654907845048b005806c3a889f5ef",
+  "frontend-build.txt": "be4813a1d220405512b0a07aa713111346a7ae86c45537afaef12e24da4db8a6",
+  "frontend-check.txt": "e5f395eecddd96fd0d8cd6817d6b9a9327928c0f0f5676dd836ccbfc3b63b375",
+  "preservation-result.json": "845c999460cf5c246f88ed2ae92904d90486814292de6d3f80e701d329ef38be",
+  "screenshots/existing-desktop-admin.png": "28e37b7bced8d25b617139d245320381127673915729ad81020ca5e261c12155",
+  "screenshots/existing-desktop.png": "f4fe8226390179b361ec6da20631b535e867c95f66a5e8d4697e3c7ca38d936f",
+  "screenshots/existing-mobile-admin.png": "28b2f8a87ed58c7d6098533634265074780efd3c33782c1f058dc0317bdfeb4a",
+  "verification.json": "e779875752f6ec6ddaa16e93077d632d60ae9870baadf622571d0b7da469361e"
+}

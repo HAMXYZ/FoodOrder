@@ -1,0 +1,8 @@
+{
+  "split_counts": {
+    "train": 285,
+    "validation": 96,
+    "test": 93
+  },
+  "search_candidates": 420
+}

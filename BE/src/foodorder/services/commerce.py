@@ -21,10 +21,11 @@ from foodorder.services.linucb_core import DecisionContext, SharedLinUCB
 from foodorder.services.linucb_learning import (
     LearningError,
     learning_enabled,
-    load_published,
+    load_serving_state,
     log_decisions,
 )
 from foodorder.services.demo_ratings import sample_rating
+from foodorder.services.linucb_personalization import ONLINE_SCHEMA_ID, online_vector
 from foodorder.utils.time import utcnow
 
 BACKEND_ROOT = Path(__file__).resolve().parents[3]
@@ -111,15 +112,30 @@ async def cart_dict(db, user_id, lock=False):
         stmt = stmt.with_for_update()
     rows = list((await db.scalars(stmt)).all())
     items, total = [], Decimal(0)
+    options_valid = True
     for item in rows:
         dish = await required_dish(db, item.dish_id, lock)
-        price, options = await priced_options(db, dish, item.options)
-        subtotal = price * item.quantity
-        total += subtotal
+        invalid_reason = None
+        try:
+            price, options = await priced_options(db, dish, item.options)
+        except HTTPException as error:
+            if error.status_code != 422:
+                raise
+            # Preserve choices after admin edits; require removal/reselection.
+            options_valid = False
+            invalid_reason = str(error.detail)
+            price = None
+            options = {key: item.options.get(key, default) for key, default in (
+                ('size', 'S'), ('toppings', []), ('topping_names', []), ('note', ''))}
+        subtotal = price * item.quantity if price is not None else None
+        if subtotal is not None:
+            total += subtotal
         items.append(dict(id=str(item.id), dish=await dish_dict(db, dish), quantity=item.quantity,
-            options=options, unit_price=float(price), subtotal=float(subtotal)))
-    return dict(items=items, total_amount=float(total), shipping_fee=0, discount_amount=0,
-        final_amount=float(total), can_checkout=bool(items) and all(i["dish"]["is_available"] for i in items))
+            options=options, unit_price=float(price) if price is not None else None,
+            subtotal=float(subtotal) if subtotal is not None else None, invalid_reason=invalid_reason))
+    amount = float(total) if options_valid else None
+    return dict(items=items, total_amount=amount, shipping_fee=0, discount_amount=0,
+        final_amount=amount, can_checkout=bool(items) and options_valid and all(i["dish"]["is_available"] for i in items))
 
 async def record_event(db, user_id, dish_id, kind, source_key, reward, quantity=1):
     old = await db.scalar(select(Interaction).where(Interaction.user_id == user_id, Interaction.source_key == source_key))
@@ -175,7 +191,8 @@ async def order_dict(db, order):
         rejection_reason=details.rejection_reason if details else None,
         total_amount=float(order.total_amount), shipping_fee=float(order.shipping_fee),
         discount_amount=float(order.discount_amount), final_amount=float(order.final_amount),
-        payment_method=order.payment_method.value, payment_status=order.payment_status.value, created_at=order.created_at.isoformat(),
+        payment_method=order.payment_method.value, payment_status=order.payment_status.value,
+        created_at=order.created_at.isoformat(),
         items=[dict(id=str(i.id), dish_id=str(i.dish_id), name=i.options_selected.get("dish_name", "Món ăn"),
             quantity=i.quantity, unit_price=float(i.unit_price), subtotal=float(i.subtotal),
             options={key:value for key,value in i.options_selected.items() if not key.startswith("_linucb_")}) for i in items])
@@ -207,8 +224,9 @@ async def recommendations(db, user_id, limit, *, record_decisions=False):
     profile = history_profile(history)
     learning_is_enabled = learning_enabled()
     generation = None
+    preferences = None
     if learning_is_enabled:
-        model, generation = await load_published(db)
+        model, generation, preferences = await load_serving_state(db, user_id)
     else:
         model = SharedLinUCB(
             CONTEXT_FEATURE_SIZE, CONTEXT_SCHEMA_ID, alpha=.25, purpose="learner"
@@ -222,6 +240,8 @@ async def recommendations(db, user_id, limit, *, record_decisions=False):
                     DecisionContext(str(dish.id), CONTEXT_SCHEMA_ID, tuple(x)),
                     event.reward,
                 )
+
+    serving_schema = model.to_state()['schema_id']
 
     async def rank_available():
         available = list((await db.scalars(
@@ -252,9 +272,14 @@ async def recommendations(db, user_id, limit, *, record_decisions=False):
             snapshot = feature_snapshot(
                 dish, current_metas.get(dish.id), current_facts.get(dish.id)
             )
-            x = contextual_vector(snapshot, profile)
+            if learning_is_enabled and serving_schema == ONLINE_SCHEMA_ID:
+                x = online_vector(snapshot, profile, preferences)
+                schema_id = ONLINE_SCHEMA_ID
+            else:
+                x = contextual_vector(snapshot, profile)
+                schema_id = CONTEXT_SCHEMA_ID
             decision = DecisionContext(
-                str(dish.id), CONTEXT_SCHEMA_ID, tuple(x)
+                str(dish.id), schema_id, tuple(x)
             )
             result = model.score(decision)
             reference = current_facts.get(dish.id)
@@ -296,10 +321,16 @@ async def recommendations(db, user_id, limit, *, record_decisions=False):
         cold_start_source="LinUCB kết hợp điểm tham khảo từ ratings_train.csv",
         training_ratings=sum(s["count"] for s in stats.values()),
         revision=hashlib.sha256(
-            json.dumps([(str(e.id), e.reward, e.quantity) for e in events]).encode()
+            json.dumps(dict(
+                events=[(str(e.id), e.reward, e.quantity) for e in events],
+                generation=generation,
+                ranking=[(str(dish.id), score, dish.name, str(dish.base_price))
+                         for score, dish, _arm in scored],
+            ), sort_keys=True).encode()
         ).hexdigest()[:16],
         items=items,
     )
     if generation is not None:
         result["model_generation"] = generation
+        result["feature_schema"] = serving_schema
     return result

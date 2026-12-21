@@ -69,7 +69,7 @@ def completed(c,h,a,d=None):
     d=d or dish(c)
     ok(add(c,h,d));o=ok(checkout(c,h),201)
     ok(c.patch(f"/api/admin/orders/{o['id']}/status",headers=a,json={'status':'preparing'}))
-    ok(c.patch(f"/api/admin/orders/{o['id']}/status",headers=a,json={'status':'completed'}))
+    ok(c.patch(f"/api/admin/orders/{o['id']}/status",headers=a,json={'status':'completed', 'payment_received': True}))
     return o,d
 
 def new_dish(c,a,**extra):
@@ -731,7 +731,8 @@ def test_food_photographs_are_unique_across_available_menu(client):
     assert len(set(digests))==34
 
 
-def test_sample_ratings_are_aggregates_and_do_not_create_fake_reviews(client):
+def test_sample_ratings_are_aggregates_and_do_not_create_fake_reviews(client, monkeypatch):
+    monkeypatch.setenv('DEMO_RATINGS', '1')
     async def review_count():
         async with AsyncSessionLocal() as db:
             return await db.scalar(select(func.count()).select_from(Review))
@@ -821,3 +822,346 @@ def test_admin_overview_accounts_categories_and_customer_access(client,customer,
     assert client.patch('/api/admin/users/'+current['id'],headers=admin,json={'role':'customer','status':'active'}).status_code==409
     categories=ok(client.get('/api/admin/categories',headers=admin))
     assert categories and all(c['dish_count']>=0 for c in categories)
+
+
+def test_QA_cart_retry_is_idempotent(client, customer):
+    h, u, _ = customer
+    d = dish(client)
+    key = uuid.uuid4().hex
+    first = ok(add(client, h, d, quantity=2, request_key=key))
+    second = ok(add(client, h, d, quantity=2, request_key=key))
+    assert second == first
+    assert len(events(client, u['id'], 'cart')) == 1
+    assert add(client, h, d, quantity=3, request_key=key).status_code == 409
+    assert add(client, h, d, size='L', quantity=2, request_key=key).status_code == 409
+    assert ok(client.get('/api/cart', headers=h)) == first
+
+
+def test_QA_cart_retry_after_checkout_cannot_recreate_items(client, customer):
+    h, _, _ = customer
+    d = dish(client)
+    key = uuid.uuid4().hex
+    ok(add(client, h, d, request_key=key))
+    ok(checkout(client, h), 201)
+    assert add(client, h, d, request_key=key).status_code == 409
+    assert ok(client.get('/api/cart', headers=h))['items'] == []
+
+
+def test_QA_cod_completion_confirms_payment(client, customer, admin):
+    h, _, _ = customer
+    order, _ = completed(client, h, admin)
+    current = ok(client.get('/api/orders/' + order['id'], headers=h))
+    assert current['payment_status'] == 'paid'
+
+
+def test_QA_catalog_change_changes_recommendation_revision(client, customer, admin):
+    h, _, _ = customer
+    before = ok(client.get('/api/recommendations?limit=50', headers=h))
+    d = before['items'][0]
+    ok(client.patch('/api/admin/dishes/' + d['id'] + '/availability',
+                    headers=admin, json={'is_available': False}))
+    try:
+        after = ok(client.get('/api/recommendations?limit=50', headers=h))
+        assert after['revision'] != before['revision']
+        assert d['id'] not in {item['id'] for item in after['items']}
+    finally:
+        ok(client.patch('/api/admin/dishes/' + d['id'] + '/availability',
+                        headers=admin, json={'is_available': True}))
+
+
+def test_QA_online_cod_purchase_and_rating_reach_learner(client, customer, admin, monkeypatch):
+    h, _, _ = customer
+    async def provision():
+        async with engine.begin() as connection:
+            await connection.run_sync(learning_metadata.create_all)
+        async with AsyncSessionLocal.begin() as db:
+            await provision_state(db)
+    client.portal.call(provision)
+    monkeypatch.setenv('FOODORDER_ONLINE_LEARNING', '1')
+    recommendation = ok(client.get('/api/recommendations?limit=1', headers=h))
+    d = recommendation['items'][0]
+    ok(add(client, h, d, request_key=uuid.uuid4().hex, decision_id=d['decision_id']))
+    order = ok(checkout(client, h), 201)
+    path = '/api/admin/orders/' + order['id'] + '/status'
+    ok(client.patch(path, headers=admin, json={'status': 'preparing'}))
+    ok(client.patch(path, headers=admin, json={'status': 'completed', 'payment_received': True}))
+    ok(client.put('/api/dishes/' + d['id'] + '/reviews', headers=h,
+                  json={'order_id': order['id'], 'stars': 1}))
+    async def verify():
+        async with AsyncSessionLocal() as db:
+            kinds = (await db.scalars(select(bindings.c.kind).where(
+                bindings.c.decision_id == uuid.UUID(d['decision_id'])))).all()
+            assert set(kinds) == {'cart', 'purchase', 'rating'}
+        generation = await run_learning_cycle(AsyncSessionLocal, enabled=True)
+        from foodorder.models.linucb_learning_store import generations
+        async with AsyncSessionLocal() as db:
+            ledger = await db.scalar(select(generations.c.ledger).where(
+                generations.c.generation == generation))
+            entry = next(e for e in ledger if e['decision_id'] == d['decision_id'])
+            assert entry['reward'] == -.5 and entry['applied']
+        import numpy as np
+        from foodorder.services.linucb_learning import load_published
+        async with AsyncSessionLocal() as db:
+            published, revision = await load_published(db)
+            assert revision == generation
+            assert published.revision > 0
+            assert not np.array_equal(published.a, np.eye(published.a.shape[0]))
+            assert np.any(published.b != 0)
+            saved = published.to_state()
+        async with AsyncSessionLocal() as db:
+            reloaded, revision = await load_published(db)
+            assert revision == generation and reloaded.to_state() == saved
+    client.portal.call(verify)
+
+
+def test_QA_login_preserves_password_spaces(client):
+    data = dict(full_name='QA spaces', email=uuid.uuid4().hex + '@example.com',
+                phone_number='0901234567', password='  password with spaces  ',
+                confirm_password='  password with spaces  ')
+    ok(client.post('/api/auth/register', json=data), 201)
+    assert client.post('/api/auth/login', json={'email': data['email'],
+                                               'password': data['password'].strip()}).status_code == 401
+    ok(client.post('/api/auth/login', json={'email': data['email'], 'password': data['password']}))
+
+
+def test_QA_payment_requires_explicit_admin_confirmation(client, customer, admin):
+    h, _, _ = customer
+    ok(add(client, h))
+    order = ok(checkout(client, h), 201)
+    path = '/api/admin/orders/' + order['id'] + '/status'
+    assert client.patch(path, headers=h, json={'status': 'completed', 'payment_received': True}).status_code == 403
+    assert client.patch(path, headers=admin, json={'status': 'preparing', 'payment_received': True}).status_code == 422
+    assert ok(client.get('/api/orders/' + order['id'], headers=h))['status'] == 'pending'
+    ok(client.patch(path, headers=admin, json={'status': 'preparing'}))
+    result = ok(client.patch(path, headers=admin, json={'status': 'completed'}))
+    assert result['payment_status'] == 'unpaid'
+
+
+def test_QA_sample_ratings_disabled_by_default(client, monkeypatch):
+    monkeypatch.delenv('DEMO_RATINGS', raising=False)
+    dishes = ok(client.get('/api/dishes'))
+    assert all(row['demo_rating'] is None and row['demo_review_count'] == 0 for row in dishes)
+
+
+def test_QA_opposite_preferences_produce_different_rankings(client, admin):
+    # Identical viewed categories and purchases, opposite explicit rewards.
+    # The resulting profile/candidate set is the same, so feedback must matter.
+    first, _, _ = account(client)
+    second, _, _ = account(client)
+    rice = new_dish(client, admin, category='com', main_ingredient='Heo')
+    drink = new_dish(client, admin, category='do-uong', main_ingredient='Trà')
+    for headers, stars in [(first, (5, 1)), (second, (1, 5))]:
+        for item, value in zip((rice, drink), stars):
+            order, _ = completed(client, headers, admin, item)
+            ok(client.put('/api/dishes/' + item['id'] + '/reviews', headers=headers,
+                          json={'order_id': order['id'], 'stars': value}))
+    ids = (rice['id'], drink['id'])
+    def scores(headers):
+        result = ok(client.get('/api/recommendations?limit=50', headers=headers))
+        assert len({row['id'] for row in result['items']}) == len(result['items'])
+        return {row['id']: row['score'] for row in result['items']}
+    a, b = scores(first), scores(second)
+    assert a[ids[0]] > a[ids[1]]
+    assert b[ids[1]] > b[ids[0]]
+    before = scores(first)
+    with TestClient(app) as restarted:
+        after = {row['id']: row['score'] for row in ok(restarted.get(
+            '/api/recommendations?limit=50', headers=first))['items']}
+    assert after == before
+
+
+def test_QA_admin_option_changes_leave_cart_recoverable(client, customer, admin):
+    h, _, _ = customer
+    d = new_dish(client, admin)
+    item = ok(add(client, h, d, size='L'))['items'][0]
+    payload = {key: d[key] for key in ['name', 'description', 'base_price', 'image_url']}
+    ok(client.put('/api/admin/dishes/' + d['id'], headers=admin,
+                  json={**payload, 'customizable': False}))
+    cart = ok(client.get('/api/cart', headers=h))
+    assert not cart['can_checkout']
+    assert cart['total_amount'] is None and cart['final_amount'] is None
+    assert cart['items'][0]['invalid_reason']
+    assert cart['items'][0]['unit_price'] is None
+    assert checkout(client, h).status_code == 409
+    assert ok(client.delete('/api/cart/items/' + item['id'], headers=h))['items'] == []
+
+
+def test_QA_shared_online_distinguishes_opposite_preferences(client, admin, monkeypatch):
+    first, _, _ = account(client)
+    second, _, _ = account(client)
+    rice = new_dish(client, admin, category='com', main_ingredient='Heo')
+    drink = new_dish(client, admin, category='do-uong', main_ingredient='Trà')
+    async def provision():
+        async with engine.begin() as connection:
+            await connection.run_sync(learning_metadata.create_all)
+        async with AsyncSessionLocal.begin() as db:
+            await provision_state(db)
+    client.portal.call(provision)
+    monkeypatch.setenv('FOODORDER_ONLINE_LEARNING', '1')
+    for headers, stars in [(first, (5, 1)), (second, (1, 5))]:
+        for item, value in zip((rice, drink), stars):
+            ranking = ok(client.get('/api/recommendations?limit=50', headers=headers))
+            decision = next(row['decision_id'] for row in ranking['items'] if row['id'] == item['id'])
+            ok(add(client, headers, item, decision_id=decision, request_key=uuid.uuid4().hex))
+            order = ok(checkout(client, headers), 201)
+            path = '/api/admin/orders/' + order['id'] + '/status'
+            ok(client.patch(path, headers=admin, json={'status': 'preparing'}))
+            ok(client.patch(path, headers=admin, json={'status': 'completed', 'payment_received': True}))
+            ok(client.put('/api/dishes/' + item['id'] + '/reviews', headers=headers,
+                          json={'order_id': order['id'], 'stars': value}))
+    client.portal.call(lambda: run_learning_cycle(AsyncSessionLocal, enabled=True))
+    def scores(headers):
+        result = ok(client.get('/api/recommendations?limit=50', headers=headers))
+        return {row['id']: row['score'] for row in result['items']}
+    a, b = scores(first), scores(second)
+    # Same histories with opposite rewards must produce different personalized scores.
+    assert (a[rice['id']], a[drink['id']]) != (b[rice['id']], b[drink['id']])
+    assert a[rice['id']] > a[drink['id']]
+    assert b[drink['id']] > b[rice['id']]
+    # Scores, rather than only different metadata/revisions, are compared above.
+
+
+def test_QA_online_v2_cold_start_feedback_drift_restart_and_refresh(client, admin, monkeypatch):
+    from foodorder.services.linucb_personalization import ONLINE_SCHEMA_ID
+    h, _, _ = account(client)
+    async def provision():
+        async with engine.begin() as connection:
+            await connection.run_sync(learning_metadata.create_all)
+        async with AsyncSessionLocal.begin() as db:
+            await provision_state(db)
+    client.portal.call(provision)
+    monkeypatch.setenv('FOODORDER_ONLINE_LEARNING', '1')
+    cold = ok(client.get('/api/recommendations?limit=50', headers=h))
+    assert cold['mode'] == 'cold_start' and cold['feature_schema'] == ONLINE_SCHEMA_ID
+    assert cold['interaction_count'] == 0 and cold['items']
+    rice = new_dish(client, admin, category='com', main_ingredient='Heo')
+    drink = new_dish(client, admin, category='do-uong', main_ingredient='Trà')
+    assert rice['review_count'] == 0 and drink['review_count'] == 0
+    orders = []
+    for item, stars in [(rice, 5), (drink, 1)]:
+        ranking = ok(client.get('/api/recommendations?limit=50', headers=h))
+        decision = next(row['decision_id'] for row in ranking['items'] if row['id'] == item['id'])
+        ok(add(client, h, item, decision_id=decision, request_key=uuid.uuid4().hex))
+        order = ok(checkout(client, h), 201)
+        path = '/api/admin/orders/' + order['id'] + '/status'
+        ok(client.patch(path, headers=admin, json={'status': 'preparing'}))
+        ok(client.patch(path, headers=admin, json={'status': 'completed', 'payment_received': True}))
+        ok(client.put('/api/dishes/' + item['id'] + '/reviews', headers=h,
+                      json={'order_id': order['id'], 'stars': stars}))
+        orders.append((item, order))
+    generation = client.portal.call(lambda: run_learning_cycle(AsyncSessionLocal, enabled=True))
+    def snapshot(c):
+        result = ok(c.get('/api/recommendations?limit=50', headers=h))
+        return result, {row['id']: row['score'] for row in result['items']}
+    first, scores = snapshot(client)
+    assert first['model_generation'] == generation
+    assert scores[rice['id']] > scores[drink['id']]
+    # Changing reviews replaces old rewards rather than adding duplicate events.
+    for (item, order), stars in zip(orders, (1, 5)):
+        ok(client.put('/api/dishes/' + item['id'] + '/reviews', headers=h,
+                      json={'order_id': order['id'], 'stars': stars}))
+    changed_generation = client.portal.call(lambda: run_learning_cycle(AsyncSessionLocal, enabled=True))
+    changed, scores = snapshot(client)
+    assert changed_generation > generation and changed['revision'] != first['revision']
+    assert scores[drink['id']] > scores[rice['id']]
+    refreshed, refreshed_scores = snapshot(client)
+    assert refreshed_scores == scores
+    assert refreshed['interaction_count'] == changed['interaction_count']
+    with TestClient(app) as restarted:
+        restored, restored_scores = snapshot(restarted)
+    assert restored_scores == scores and restored['model_generation'] == changed_generation
+    assert client.portal.call(lambda: run_learning_cycle(AsyncSessionLocal, enabled=True)) == changed_generation
+
+
+def test_QA_online_worker_and_recommendation_logging_can_run_concurrently(client, customer, monkeypatch):
+    from threading import Barrier
+    h, _, _ = customer
+    async def provision():
+        async with engine.begin() as connection:
+            await connection.run_sync(learning_metadata.create_all)
+        async with AsyncSessionLocal.begin() as db:
+            await provision_state(db)
+    client.portal.call(provision)
+    monkeypatch.setenv('FOODORDER_ONLINE_LEARNING', '1')
+    barrier = Barrier(3)
+    def work(index):
+        barrier.wait(timeout=10)
+        if index == 2:
+            return client.portal.call(lambda: run_learning_cycle(AsyncSessionLocal, enabled=True))
+        return client.get('/api/recommendations', headers=h).status_code
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(work, range(3)))
+    assert results[:2] == [200, 200]
+    assert isinstance(results[2], int) and results[2] >= 0
+
+
+def test_merge_bank_transfer_preserves_online_decision_and_payment_confirmation(
+        client, customer, admin, monkeypatch):
+    """Feature payment flow and QA decision attribution must survive together."""
+    h, _, _ = customer
+    for name, value in {'BANK_NAME': 'QA Local Bank', 'BANK_ACCOUNT_NUMBER': '0000000000',
+                        'BANK_ACCOUNT_NAME': 'QA TEST ONLY'}.items():
+        monkeypatch.setenv(name, value)
+
+    async def provision():
+        async with engine.begin() as connection:
+            await connection.run_sync(learning_metadata.create_all)
+        async with AsyncSessionLocal.begin() as db:
+            await provision_state(db)
+    client.portal.call(provision)
+    monkeypatch.setenv('FOODORDER_ONLINE_LEARNING', '1')
+    recommendation = ok(client.get('/api/recommendations?limit=1', headers=h))
+    assert recommendation['feature_schema'] == 'foodorder.personalized-catalog-v2'
+    selected = recommendation['items'][0]
+    ok(add(client, h, selected, request_key=uuid.uuid4().hex,
+           decision_id=selected['decision_id']))
+    config = ok(client.get('/api/payments/config'))
+    assert config['methods']['BANK_TRANSFER']['enabled'] is True
+    order = ok(checkout(client, h, payment_method='BANK_TRANSFER'), 201)
+    assert (order['payment_method'], order['payment_status']) == ('BANK_TRANSFER', 'unpaid')
+    payment_path = '/api/admin/orders/' + order['id'] + '/payment'
+    assert client.patch(payment_path, headers=h).status_code == 403
+    paid = ok(client.patch(payment_path, headers=admin))
+    assert paid['payment_status'] == 'paid'
+    assert ok(client.patch(payment_path, headers=admin)) == paid
+    status_path = '/api/admin/orders/' + order['id'] + '/status'
+    ok(client.patch(status_path, headers=admin, json={'status': 'preparing'}))
+    completed_order = ok(client.patch(status_path, headers=admin, json={'status': 'completed'}))
+    assert completed_order['payment_status'] == 'paid'
+    assert ok(client.get('/api/orders', headers=h))[0]['payment_method'] == 'BANK_TRANSFER'
+
+    async def verify_bindings():
+        async with AsyncSessionLocal() as db:
+            kinds = (await db.scalars(select(bindings.c.kind).where(
+                bindings.c.decision_id == uuid.UUID(selected['decision_id'])))).all()
+            assert set(kinds) == {'cart', 'purchase'}
+    client.portal.call(verify_bindings)
+
+
+@pytest.mark.parametrize('method', ['BANK_TRANSFER', 'VNPAY', 'MOMO'])
+def test_merge_unavailable_payments_preserve_cart_and_create_no_order(
+        client, customer, monkeypatch, method):
+    h, _, _ = customer
+    for name in ('BANK_NAME', 'BANK_ACCOUNT_NUMBER', 'BANK_ACCOUNT_NAME'):
+        monkeypatch.delenv(name, raising=False)
+    config = ok(client.get('/api/payments/config'))
+    assert config['methods'][method]['enabled'] is False
+    original_cart = ok(add(client, h))
+    assert checkout(client, h, payment_method=method).status_code == 503
+    assert ok(client.get('/api/cart', headers=h)) == original_cart
+    assert ok(client.get('/api/orders', headers=h)) == []
+
+
+def test_merge_cod_manual_confirmation_requires_completion(client, customer, admin):
+    h, _, _ = customer
+    ok(add(client, h))
+    order = ok(checkout(client, h), 201)
+    payment_path = '/api/admin/orders/' + order['id'] + '/payment'
+    assert client.patch(payment_path, headers=admin).status_code == 409
+    status_path = '/api/admin/orders/' + order['id'] + '/status'
+    ok(client.patch(status_path, headers=admin, json={'status': 'preparing'}))
+    completed_order = ok(client.patch(status_path, headers=admin, json={'status': 'completed'}))
+    assert completed_order['payment_status'] == 'unpaid'
+    paid = ok(client.patch(payment_path, headers=admin))
+    assert paid['payment_method'] == 'COD' and paid['payment_status'] == 'paid'
+    assert ok(client.patch(payment_path, headers=admin)) == paid

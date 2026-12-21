@@ -1,0 +1,50 @@
+{
+  "LinUCB_v1": {
+    "opposite_preferences": false,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "LinUCB_v2": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "Greedy": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "Catalog35_ablation": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "V2_no_decay_ablation": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "Hybrid18_Popularity_tuned": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "Reduced18_tuned": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  },
+  "Regularized91_tuned": {
+    "opposite_preferences": true,
+    "cold_user_finite": true,
+    "new_item_finite": true,
+    "fixture_only": true
+  }
+}

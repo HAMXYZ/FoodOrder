@@ -27,7 +27,10 @@ async def init_db():
 async def get_db(request: Request):
     async with AsyncSessionLocal() as session:
         # Lock before reads in mutations: SQLite has no SELECT FOR UPDATE.
-        if DATABASE_URL.startswith('sqlite') and request.method not in ('GET', 'HEAD', 'OPTIONS'):
+        # Online recommendations also write decision logs despite using GET.
+        decision_read = (request.method == 'GET' and request.url.path == '/api/recommendations'
+                         and os.getenv('FOODORDER_ONLINE_LEARNING') == '1')
+        if DATABASE_URL.startswith('sqlite') and (decision_read or request.method not in ('GET', 'HEAD', 'OPTIONS')):
             await session.execute(text('BEGIN IMMEDIATE'))
         try:
             yield session

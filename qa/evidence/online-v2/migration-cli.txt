@@ -1,0 +1,6 @@
+{
+  "fixture_database": "/home/giang/FoodOrder-new/BE/.local/qa-online-v2-a545stkj/legacy-fixture.db",
+  "post_migration_orders_preserved": 2,
+  "users_preserved": 1,
+  "final_version": 2
+}

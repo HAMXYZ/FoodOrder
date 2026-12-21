@@ -1,0 +1,15 @@
+{
+  "protected_linucb_files": [
+    "BE/src/foodorder/models/linucb_learning_store.py",
+    "BE/src/foodorder/services/linucb_core.py",
+    "BE/src/foodorder/services/linucb_learning.py",
+    "BE/src/foodorder/services/linucb_migration.py",
+    "BE/src/foodorder/services/linucb_personalization.py",
+    "BE/src/foodorder/services/recommendation_model.py"
+  ],
+  "feature_only_files_preserved": 21,
+  "qa_only_files_preserved": 261,
+  "qa_only_test_extended": "FE/tests/e2e/foodorder.spec.ts",
+  "lock_consistent": true,
+  "experiments_rerun": false
+}

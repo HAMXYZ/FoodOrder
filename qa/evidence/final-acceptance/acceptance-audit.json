@@ -1,0 +1,71 @@
+{
+  "audited_utc": "2026-12-21T04:16:11.199347+00:00",
+  "branch": "fix/full-project-qa-20261220",
+  "baseline_files": 354,
+  "authorized_existing_changes": [
+    "QA_REPORT.md",
+    "README.md"
+  ],
+  "unexpected_changes": [],
+  "earlier_evidence_files_unchanged": 153,
+  "model_source_and_original_data_hashes_valid": true,
+  "historical_document_hash_drift": [
+    {
+      "path": "QA_REPORT.md",
+      "recorded_sha256": "53f1023e63d6ab413978736afff32ea236d24538a8a52d45ae21421afd174ea3",
+      "current_sha256": "971f98098c00b0ce04321b6eb1ec866a24fbdf7b459ba7f6be2c0f362e326618"
+    }
+  ],
+  "historical_manifests_modified": false,
+  "simulation_checkpoints_verified": 175,
+  "independent_ci_rows_verified": 1050,
+  "backend": {
+    "total": 151,
+    "failures": [],
+    "skipped": []
+  },
+  "backend_modules": {
+    "BE.tests.test_backlog": 111,
+    "BE.tests.test_bandit_simulation": 9,
+    "BE.tests.test_linucb_core": 6,
+    "BE.tests.test_linucb_learning": 2,
+    "BE.tests.test_linucb_personalization": 8,
+    "BE.tests.test_linucb_quality_experiments": 7,
+    "BE.tests.test_qa_units": 8
+  },
+  "e2e": {
+    "existing": {
+      "startTime": "2026-12-20T18:39:56.519Z",
+      "duration": 21148.725000000002,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "online": {
+      "startTime": "2026-12-20T18:41:55.309Z",
+      "duration": 6646.2919999999995,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "publication_files_scanned": 412,
+  "forbidden_publication_paths": [],
+  "sensitive_pattern_findings": [],
+  "secret_scan_limit": "Targeted regex publication scan, not exhaustive secret detection or penetration testing",
+  "merge_conflict_markers": [],
+  "large_files": [
+    {
+      "path": "qa/evidence/bandit-simulation/seed-curves.csv",
+      "bytes": 12838704
+    }
+  ],
+  "missing_ignore_rules": [],
+  "git_diff_check_exit_code": 0,
+  "broken_document_links": [],
+  "staged_files": [],
+  "production_requests": 0,
+  "push_deploy_migration_performed": false
+}

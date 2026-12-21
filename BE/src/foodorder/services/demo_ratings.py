@@ -25,7 +25,7 @@ STORE_BY_ID = {uuid.uuid5(uuid.NAMESPACE_URL, "foodorder:"+key): value
 
 
 def sample_rating(dish_id, source_id=None):
-    if os.getenv("DEMO_RATINGS", "1") != "1":
+    if os.getenv("DEMO_RATINGS", "0") != "1":
         return None, 0
     curated = CSV_RATINGS.get(source_id) or STORE_BY_ID.get(dish_id)
     if curated:

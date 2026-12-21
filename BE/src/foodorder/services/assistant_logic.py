@@ -118,7 +118,9 @@ def ordered(candidates,filters):
     candidates=list(candidates)
     sort=filters.get("sort")
     if sort in {"price_asc","price_desc"}:candidates.sort(key=lambda d:d["base_price"],reverse=sort=="price_desc")
-    if sort=="rating":candidates.sort(key=lambda d:(d.get("demo_rating") or 0,d.get("demo_review_count",0)),reverse=True)
+    if sort=="rating":candidates.sort(key=lambda d:(
+        d['average_rating'] if d.get('average_rating') is not None else d.get('reference_rating') or 0,
+        d.get('review_count',0) + d.get('reference_count',0)),reverse=True)
     return candidates
 
 def combo_reply(query,candidates,filters):

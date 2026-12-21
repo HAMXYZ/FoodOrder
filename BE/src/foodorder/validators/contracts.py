@@ -1,12 +1,14 @@
 import re
 from decimal import Decimal
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator, model_validator
 from foodorder.config.catalog import CATEGORIES
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
+
+PasswordText = Annotated[str, StringConstraints(strip_whitespace=False, min_length=1, max_length=128)]
 
 def phone(value):
     if not re.fullmatch(r"0[0-9]{9,10}", value):
@@ -17,8 +19,8 @@ class Register(Input):
     full_name: str = Field(min_length=1, max_length=100)
     email: EmailStr = Field(max_length=100)
     phone_number: str
-    password: str = Field(min_length=8, max_length=128)
-    confirm_password: str
+    password: PasswordText = Field(min_length=8)
+    confirm_password: PasswordText
     _phone = field_validator("phone_number")(phone)
     @model_validator(mode="after")
     def matching(self):
@@ -28,7 +30,7 @@ class Register(Input):
 
 class Login(Input):
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+    password: PasswordText
 
 class Profile(Input):
     full_name: str = Field(min_length=1, max_length=100)
@@ -36,9 +38,9 @@ class Profile(Input):
     _phone = field_validator("phone_number")(phone)
 
 class Password(Input):
-    current_password: str
-    new_password: str = Field(min_length=8, max_length=128)
-    confirm_new_password: str
+    current_password: PasswordText
+    new_password: PasswordText = Field(min_length=8)
+    confirm_new_password: PasswordText
     @model_validator(mode="after")
     def matching(self):
         if self.new_password != self.confirm_new_password:
@@ -107,6 +109,7 @@ class Checkout(Recipient):
 class StatusChange(Input):
     status: Literal["preparing", "completed", "cancelled"]
     reason: str = Field(default="", max_length=1000)
+    payment_received: bool = Field(default=False, strict=True)
 
 class Rating(Input):
     order_id: UUID

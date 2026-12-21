@@ -1,0 +1,11 @@
+{
+  "scope": "existing",
+  "started_utc": "2026-12-21T06:01:22.807521+00:00",
+  "finished_utc": "2026-12-21T06:01:41.446773+00:00",
+  "exit_code": 0,
+  "temporary_config_removed": true,
+  "earlier_screenshots_restored": true,
+  "results": "qa/evidence/merge-feature-20261221/e2e-existing-results.json",
+  "production_requests": 0,
+  "database": "original disposable SQLite browser harness"
+}
