@@ -180,10 +180,11 @@
   align-items: center;
 }
 .fo-hero h1 {
+  font-family: "Segoe UI", Arial, sans-serif;
   font-size: 49px;
-  line-height: 1.13;
-  letter-spacing: -1.8px;
-  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: normal;
+  font-weight: 700;
   margin: 20px 0;
 }
 .fo-hero h1 span {
